@@ -55,4 +55,3 @@ jasypt.properties
 # Local reference material and UI prototype (not versioned)
 /reference.md
 *instructions.md
-/prototype/

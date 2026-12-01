@@ -1,0 +1,642 @@
+/* ==========================================================================
+   會員經營・個人會員 / 家庭會員 原型共用樣式（A / B 兩版共用）
+   依賴：tokens.css、base.css、member-rule.css（.mr / .mr-card / .mr-table / .mr-filter /
+   .mr-steps / .mr-banner / .mr-actionbar / .mr-info / .mr-note / .mr-toast）、
+   customer-360.css（.tier / .meter / .c360-kv / .perks）。
+   新增元件一律 ms- 前綴；標註「→ 抽共用」的區塊，轉 Vue 時建議做成 icrm-* 共用元件。
+   ========================================================================== */
+
+/* -------------------------------------------------------------------------
+   頁內分頁（→ 抽共用 icrm-page-tabs；明細頁的 個人 / 家庭 tab 也用它）
+   ------------------------------------------------------------------------- */
+
+.ms-tabs {
+  display: flex;
+  gap: var(--space-1);
+  margin-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+.ms-tabs > button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.ms-tabs > button:hover { color: var(--color-text); }
+.ms-tabs > button[aria-selected="true"] { color: var(--green-700); }
+.ms-tabs > button[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-primary);
+}
+.ms-tabs__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--red-600);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* 次層：膠囊式（名單上傳子分頁、家庭會員 / 家庭戶切換） */
+.ms-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--gray-50);
+  border: 1px solid var(--color-border);
+}
+.ms-seg > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.ms-seg > button[aria-selected="true"] {
+  background: var(--color-surface);
+  color: var(--green-700);
+  box-shadow: var(--shadow-sm);
+}
+
+.ms-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.ms-toolbar__spacer { flex: 1; }
+
+/* -------------------------------------------------------------------------
+   會員等級徽章（→ 抽共用 member-level-badge）
+   個人 1→5 由淺到深的綠；家庭加框線；極致 / 私銀用 teal；非會員灰。
+   ------------------------------------------------------------------------- */
+
+.lv {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+.lv--1 { background: var(--gray-50); color: var(--green-700); border-color: var(--green-100); }
+.lv--2 { background: var(--green-50); color: var(--green-700); border-color: var(--green-100); }
+.lv--3 { background: var(--green-100); color: var(--green-700); border-color: var(--green-200); }
+.lv--4 { background: var(--green-500); color: #fff; }
+.lv--5 { background: var(--green-800); color: #fff; }
+html.dark .lv--5 { background: var(--green-700); color: var(--gray-0); }
+.lv--x { background: var(--gradient-ai); color: #fff; }
+.lv--0 { background: transparent; color: var(--color-text-subtle); border-color: var(--color-border-strong); border-style: dashed; }
+.lv--fam::before { content: "⌂"; font-size: 12px; }
+
+/* 本次異動 */
+.ms-chg { display: inline-flex; align-items: center; gap: 3px; font-size: var(--text-sm); font-weight: 600; white-space: nowrap; }
+.ms-chg--up { color: var(--green-700); }
+.ms-chg--down { color: var(--red-700); }
+.ms-chg--none { color: var(--color-text-subtle); font-weight: 400; }
+
+/* 金額：數字等寬、單位淡色 */
+.ms-amt { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ms-amt small { margin-left: 2px; font-size: var(--text-xs); color: var(--color-text-subtle); }
+.ms-rate { font-variant-numeric: tabular-nums; font-weight: 700; }
+.ms-rate.is-low { color: var(--red-700); }
+.ms-rate.is-ok { color: var(--green-700); }
+
+.ms-who { display: flex; flex-direction: column; line-height: 1.3; white-space: nowrap; }
+.ms-who strong { color: var(--color-text-strong); }
+.ms-who small { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-subtle); }
+
+.ms-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--blue-50);
+  color: var(--blue-700);
+}
+.ms-tag--block { background: var(--gray-50); color: var(--gray-600); border: 1px solid var(--color-border-strong); }
+.ms-tag small { font-weight: 400; opacity: 0.85; }
+
+/* -------------------------------------------------------------------------
+   寬表格：第一欄固定、可橫向捲動
+   ------------------------------------------------------------------------- */
+
+.ms-wide { overflow-x: auto; }
+.ms-wide .mr-table th,
+.ms-wide .mr-table td { white-space: nowrap; }
+.ms-sticky th:first-child,
+.ms-sticky td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--color-surface);
+  box-shadow: 1px 0 0 var(--color-border);
+}
+.ms-sticky th:first-child { background: var(--color-surface-alt); }
+.ms-sticky th:last-child,
+.ms-sticky td:last-child {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  background: var(--color-surface);
+  box-shadow: -1px 0 0 var(--color-border);
+}
+.ms-sticky th:last-child { background: var(--color-surface-alt); }
+.mr-table tbody tr.is-clickable { cursor: pointer; }
+.mr-table tbody tr.is-clickable:hover td { background: var(--gray-25); }
+.mr-table tbody tr.is-active td { background: var(--green-50); }
+.mr-table .is-center { text-align: center; }
+
+/* -------------------------------------------------------------------------
+   檢核結果統計（→ 抽共用 icrm-check-summary；數字可點，點了篩選）
+   ------------------------------------------------------------------------- */
+
+.ms-summary { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.ms-summary > button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 112px;
+  padding: 8px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font: inherit;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  text-align: left;
+}
+.ms-summary > button strong { font-size: var(--text-xl); font-variant-numeric: tabular-nums; color: var(--color-text-strong); }
+.ms-summary > button span { font-size: var(--text-sm); }
+.ms-summary > button[aria-pressed="true"] { border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-focus-ring); }
+.ms-summary > button[data-sev="err"] strong { color: var(--red-700); }
+.ms-summary > button[data-sev="pick"] strong { color: var(--orange-700); }
+.ms-summary > button[data-sev="warn"] strong { color: var(--amber-700); }
+.ms-summary > button[data-sev="ok"] strong { color: var(--green-700); }
+.ms-summary > button.is-zero { opacity: 0.55; }
+
+/* -------------------------------------------------------------------------
+   檢核結果格（→ 抽共用 icrm-check-cell）：圖示＋文字，不只靠顏色
+   ------------------------------------------------------------------------- */
+
+.ms-check { display: flex; flex-direction: column; gap: 2px; min-width: 220px; white-space: normal; }
+.ms-check__line { display: flex; align-items: flex-start; gap: 6px; font-size: var(--text-sm); }
+.ms-check__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+}
+.ms-check--ok .ms-check__icon { background: var(--color-primary); }
+.ms-check--warn .ms-check__icon { background: var(--amber-500); }
+.ms-check--err .ms-check__icon { background: var(--red-600); }
+.ms-check--pick .ms-check__icon { background: var(--orange-700); }
+.ms-check--ok { color: var(--green-700); }
+.ms-check--warn { color: var(--amber-700); }
+.ms-check--err { color: var(--red-700); }
+.ms-check--pick { color: var(--orange-700); }
+.ms-check__more { padding: 0; border: 0; background: none; font: inherit; font-size: var(--text-xs); color: var(--color-text-muted); cursor: pointer; text-align: left; text-decoration: underline; }
+.ms-check__rest[hidden] { display: none; }
+.ms-check .btn { align-self: flex-start; margin-top: 4px; }
+
+/* 列底色用不透明色票：固定欄（sticky）才不會透出後方欄位 */
+.mr-table tr.sev-err td { background: var(--red-50); }
+.mr-table tr.sev-pick td { background: var(--orange-50); }
+.mr-table tr.sev-warn td { background: var(--amber-50); }
+.mr-table td.is-bad {
+  outline: 2px solid var(--red-600);
+  outline-offset: -3px;
+  border-radius: 4px;
+  color: var(--red-700);
+  font-weight: 700;
+}
+.ms-arrow { color: var(--color-text-subtle); margin: 0 2px; }
+
+/* -------------------------------------------------------------------------
+   檔案上傳（→ 抽共用 icrm-file-drop）
+   ------------------------------------------------------------------------- */
+
+.ms-drop {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: var(--space-8) var(--space-5);
+  border: 2px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-alt);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+.ms-drop__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--green-50); color: var(--green-700); font-size: 22px; }
+.ms-drop strong { color: var(--color-text-strong); font-size: var(--text-md); }
+.ms-drop small { font-size: var(--text-xs); }
+.ms-drop__actions { display: flex; gap: var(--space-2); margin-top: 4px; }
+.ms-drop.is-error { border-color: var(--red-600); background: var(--red-50); }
+
+.ms-file {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-alt);
+}
+.ms-file__icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: var(--green-50); color: var(--green-700); font-weight: 700; font-size: 11px; }
+.ms-file__name { font-weight: 700; color: var(--color-text-strong); }
+.ms-file__meta { font-size: var(--text-xs); color: var(--color-text-muted); }
+.ms-file__actions { margin-left: auto; display: flex; gap: var(--space-2); }
+
+.ms-progress { display: grid; gap: 8px; padding: var(--space-5); }
+.ms-progress__track { height: 8px; border-radius: 4px; background: var(--gray-100); overflow: hidden; }
+.ms-progress__bar { height: 100%; width: 32%; border-radius: 4px; background: var(--color-primary); }
+.ms-progress__text { display: flex; justify-content: space-between; font-size: var(--text-sm); color: var(--color-text-muted); }
+
+/* -------------------------------------------------------------------------
+   對話框
+   ------------------------------------------------------------------------- */
+
+.ms-dialog {
+  width: min(560px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-lg);
+}
+.ms-dialog--wide { width: min(760px, calc(100vw - 32px)); }
+.ms-dialog::backdrop { background: rgba(10, 20, 16, 0.45); }
+.ms-dialog__head { padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--color-border); }
+.ms-dialog__head h2 { font-size: var(--text-lg); color: var(--color-text-strong); }
+.ms-dialog__head p { margin-top: 2px; font-size: var(--text-sm); color: var(--color-text-muted); }
+.ms-dialog__body { padding: var(--space-4) var(--space-5); display: grid; gap: var(--space-3); max-height: 60vh; overflow-y: auto; }
+.ms-dialog__foot { display: flex; justify-content: flex-end; gap: var(--space-2); padding: var(--space-3) var(--space-5); border-top: 1px solid var(--color-border); }
+
+.ms-pick { display: grid; gap: var(--space-2); }
+.ms-pick label {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.ms-pick label:has(input:checked) { border-color: var(--color-primary); background: var(--green-50); }
+.ms-pick small { color: var(--color-text-muted); font-size: var(--text-xs); }
+
+.ms-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px var(--space-4); }
+.ms-cols label { display: flex; align-items: center; gap: 6px; font-size: var(--text-sm); }
+
+.ms-list { padding-left: 18px; font-size: var(--text-sm); }
+.ms-list li + li { margin-top: 4px; }
+
+/* -------------------------------------------------------------------------
+   覆核面板（→ 抽共用 icrm-review-panel）
+   ------------------------------------------------------------------------- */
+
+.ms-review { display: grid; gap: var(--space-3); }
+.ms-review__btns { display: flex; justify-content: flex-end; gap: var(--space-2); }
+.ms-ack {
+  padding: 10px 14px;
+  border-left: 3px solid var(--amber-500);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--amber-50);
+  font-size: var(--text-sm);
+}
+.ms-ack small { display: block; margin-bottom: 2px; font-size: var(--text-xs); color: var(--color-text-muted); }
+
+/* -------------------------------------------------------------------------
+   資格檢核列（→ 抽共用 qualification-check）
+   ------------------------------------------------------------------------- */
+
+.ms-quals { display: grid; gap: var(--space-3); }
+.ms-qual {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.1fr) minmax(0, 2fr) auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-alt);
+}
+.ms-qual__label { font-size: var(--text-sm); font-weight: 700; color: var(--color-text-strong); }
+.ms-qual__label small { display: block; font-weight: 400; font-size: var(--text-xs); color: var(--color-text-muted); }
+.ms-qual__bar { display: grid; gap: 4px; padding-top: 16px; }
+.ms-drawer .ms-qual { grid-template-columns: 1fr; }
+.ms-drawer .ms-qual__val { text-align: left; }
+.ms-qual__track { position: relative; height: 10px; border-radius: 5px; background: var(--gray-100); }
+.ms-qual__fill { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: var(--series-1); }
+.ms-qual__fill.is-low { background: var(--red-600); }
+.ms-qual__mark { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--color-text-strong); }
+.ms-qual__mark::after { content: attr(data-label); position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--color-text-muted); white-space: nowrap; }
+.ms-qual__scale { display: flex; justify-content: space-between; font-size: var(--text-xs); color: var(--color-text-muted); }
+.ms-qual__val { text-align: right; }
+.ms-qual__val strong { display: block; font-size: var(--text-lg); color: var(--color-text-strong); font-variant-numeric: tabular-nums; }
+.ms-qual__val small { font-size: var(--text-xs); color: var(--color-text-muted); }
+.ms-qual--na { opacity: 0.7; }
+
+/* -------------------------------------------------------------------------
+   等級進度條補充：tooltip 顯示該等級權益（→ 抽共用 member-tier-progress）
+   ------------------------------------------------------------------------- */
+
+.ms-tier-wrap { padding: var(--space-6) var(--space-2) var(--space-2); }
+.tier--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tier--3::before { left: 16.6%; right: 16.6%; }
+.tier--3 .tier__fill { left: 16.6%; width: calc(66.8% * var(--tier-progress) / 100); }
+.ms-tipbtn { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: help; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.ms-tipbtn strong { color: var(--color-text-muted); font-size: var(--text-sm); border-bottom: 1px dotted var(--color-border-strong); }
+.tier__step.is-current .ms-tipbtn strong { color: var(--green-700); }
+.ms-tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 20;
+  width: 220px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--gray-900);
+  color: var(--gray-0);
+  font-size: var(--text-xs);
+  text-align: left;
+  box-shadow: var(--shadow-md);
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast);
+}
+.ms-tip b { display: block; margin-bottom: 4px; font-size: var(--text-sm); }
+.ms-tip ul { padding-left: 16px; }
+.ms-tip em { display: block; margin-top: 6px; font-style: normal; opacity: 0.7; }
+.tier__step:hover .ms-tip,
+.tier__step:focus-within .ms-tip { opacity: 1; }
+
+/* -------------------------------------------------------------------------
+   明細頁
+   ------------------------------------------------------------------------- */
+
+.ms-namecard { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4); }
+.ms-namecard .avatar { width: 48px; height: 48px; font-size: 20px; }
+.ms-namecard h1 { font-size: var(--text-2xl); font-weight: 700; color: var(--color-text-strong); line-height: 1.2; }
+.ms-namecard__meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: var(--text-sm); color: var(--color-text-muted); }
+.ms-namecard__actions { margin-left: auto; display: flex; gap: var(--space-2); }
+
+.ms-grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.ms-grid2 > .mr-card { margin-bottom: 0; }
+.ms-stack { display: grid; gap: var(--space-5); }
+.ms-remind { margin: var(--space-4) 0 0; }
+
+/* 家庭成員列（家庭明細 A）：Avatar｜姓名 / 關係 */
+.ms-person { display: flex; align-items: center; gap: 10px; }
+.ms-person .avatar { width: 34px; height: 34px; font-size: 14px; }
+.ms-person b { display: block; color: var(--color-text-strong); }
+.ms-person small { font-size: var(--text-xs); color: var(--color-text-muted); }
+.ms-person__head { font-size: 10px; padding: 0 5px; border-radius: var(--radius-pill); background: var(--green-50); color: var(--green-700); font-weight: 700; margin-left: 4px; }
+
+/* 家庭成員資產概況：合計放在成員表上方、放大（12/01 決議） */
+.ms-totals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-primary-subtle);
+  border-bottom: 1px solid var(--color-border);
+}
+.ms-totals dt { font-size: var(--text-xs); color: var(--color-text-muted); }
+.ms-totals dd { margin: 4px 0 0; font-size: var(--text-2xl); font-weight: 700; line-height: 1.2; color: var(--color-text-strong); font-variant-numeric: tabular-nums; }
+.ms-totals dd small { font-size: var(--text-sm); font-weight: 400; color: var(--color-text-muted); }
+.ms-totals .is-key dd { color: var(--green-700); }
+@media (max-width: 1100px) { .ms-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 家庭貢獻堆疊條＋門檻線（家庭明細 B、家庭列表 B 縮小版） */
+.ms-stackbar { position: relative; display: flex; height: 26px; border-radius: 6px; overflow: visible; background: var(--gray-100); }
+.ms-stackbar__seg { height: 100%; border-right: 2px solid var(--color-surface); background: var(--c, var(--series-1)); }
+.ms-stackbar__seg:first-child { border-radius: 6px 0 0 6px; }
+.ms-stackbar__line { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--color-text-strong); }
+.ms-stackbar__line span { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: var(--text-xs); color: var(--color-text-strong); white-space: nowrap; font-weight: 600; }
+.ms-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: var(--space-3); font-size: var(--text-xs); color: var(--color-text-muted); }
+.ms-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 2px; background: var(--c); vertical-align: -1px; }
+.ms-mini { display: flex; width: 120px; height: 8px; border-radius: 4px; overflow: hidden; background: var(--gray-100); }
+.ms-mini > span { height: 100%; background: var(--c); border-right: 1px solid var(--color-surface); }
+.s1 { --c: var(--cat-1); } .s2 { --c: var(--cat-2); } .s3 { --c: var(--cat-3); } .s4 { --c: var(--cat-4); } .s5 { --c: var(--cat-5); }
+
+.ms-members { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-3); }
+.ms-member {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--c);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.ms-member dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0; font-size: var(--text-sm); }
+.ms-member dt { color: var(--color-text-muted); font-size: var(--text-xs); align-self: center; }
+.ms-member dd { margin: 0; text-align: right; }
+
+/* B 版：解說式頭條 */
+.ms-hero { padding: var(--space-5); border-radius: var(--radius-lg); background: var(--gradient-soft); border: 1px solid var(--color-border); }
+.ms-hero__lead { font-size: var(--text-xl); line-height: 1.5; color: var(--color-text-strong); }
+.ms-hero__lead b { color: var(--green-700); }
+.ms-hero__lead .is-down { color: var(--red-700); }
+.ms-hero__sub { margin-top: 6px; color: var(--color-text-muted); font-size: var(--text-sm); }
+
+.ms-checklist { list-style: none; padding: 0; display: grid; gap: 8px; }
+.ms-checklist li { display: grid; grid-template-columns: 20px 1fr auto; gap: 8px; align-items: start; font-size: var(--text-sm); }
+.ms-checklist li::before { content: "✓"; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--color-primary); color: #fff; font-size: 11px; font-weight: 700; }
+.ms-checklist li.is-no::before { content: "✕"; background: var(--red-600); }
+.ms-checklist li.is-na::before { content: "–"; background: var(--gray-300); }
+.ms-checklist li span:last-child { color: var(--color-text-muted); font-variant-numeric: tabular-nums; text-align: right; }
+
+.ms-timeline { list-style: none; padding: 0; margin: 0; }
+.ms-timeline li { position: relative; display: grid; grid-template-columns: 96px 1fr; gap: var(--space-3); padding: 0 0 var(--space-4) 0; }
+.ms-timeline li::before { content: ""; position: absolute; left: 103px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--color-surface); border: 2px solid var(--color-primary); }
+.ms-timeline li::after { content: ""; position: absolute; left: 108px; top: 18px; bottom: 0; width: 2px; background: var(--color-border); }
+.ms-timeline li:last-child::after { display: none; }
+.ms-timeline time { font-size: var(--text-sm); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.ms-timeline div { padding-left: 24px; font-size: var(--text-sm); }
+.ms-timeline div b { color: var(--color-text-strong); }
+.ms-timeline div small { display: block; color: var(--color-text-muted); font-size: var(--text-xs); }
+
+/* -------------------------------------------------------------------------
+   B 版：抽屜、左右分欄、案件面板、問題分組
+   ------------------------------------------------------------------------- */
+
+.ms-drawer {
+  position: fixed;
+  top: 56px;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  width: min(460px, 100vw);
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+}
+.ms-drawer__head { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--color-border); }
+.ms-drawer__body { flex: 1; overflow-x: hidden; overflow-y: auto; padding: var(--space-5); display: grid; gap: var(--space-4); align-content: start; }
+.ms-drawer__foot { display: flex; gap: var(--space-2); justify-content: space-between; padding: var(--space-3) var(--space-5); border-top: 1px solid var(--color-border); }
+
+.ms-split { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.ms-split--right { grid-template-columns: minmax(0, 1fr) 320px; }
+.ms-side { position: sticky; top: 72px; display: grid; gap: var(--space-4); }
+.ms-side > .card { padding: var(--space-4); }
+.ms-side h3 { margin-bottom: var(--space-2); font-size: var(--text-sm); color: var(--color-text-strong); }
+
+.ms-issues { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.ms-issues__group { margin: var(--space-3) 0 4px; font-size: var(--text-xs); font-weight: 700; color: var(--color-text-muted); letter-spacing: 0.04em; }
+.ms-issues button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-left: 3px solid var(--c, var(--color-border-strong));
+  border-radius: var(--radius-sm);
+  background: none;
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+.ms-issues button:hover { background: var(--gray-50); }
+.ms-issues button[aria-pressed="true"] { background: var(--green-50); border-color: var(--green-200); border-left-color: var(--c, var(--color-primary)); }
+.ms-issues b { font-variant-numeric: tabular-nums; color: var(--color-text-strong); }
+.ms-issues .sev-err { --c: var(--red-600); }
+.ms-issues .sev-pick { --c: var(--orange-700); }
+.ms-issues .sev-warn { --c: var(--amber-500); }
+.ms-issues .sev-ok { --c: var(--color-primary); }
+
+.ms-wizard { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-5); }
+.ms-wizard li { display: flex; align-items: center; gap: 8px; list-style: none; font-size: var(--text-sm); font-weight: 600; color: var(--color-text-subtle); }
+.ms-wizard li + li::before { content: ""; width: 40px; height: 2px; background: var(--color-border-strong); margin-right: 8px; }
+.ms-wizard i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--color-border-strong); font-style: normal; font-size: 12px; }
+.ms-wizard .is-done { color: var(--color-text); }
+.ms-wizard .is-done i { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+.ms-wizard .is-current { color: var(--color-text-strong); }
+.ms-wizard .is-current i { border-color: var(--color-primary); color: var(--green-700); box-shadow: 0 0 0 4px var(--color-focus-ring); }
+
+/* -------------------------------------------------------------------------
+   家庭：平坦表格的家庭色帶（上傳 A）、家庭卡片（上傳 B）、展開列（列表 A）
+   ------------------------------------------------------------------------- */
+
+.mr-table tr.ms-fam-head td {
+  padding: 8px 12px;
+  background: var(--gray-50);
+  border-top: 1px solid var(--color-border-strong);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-text-strong);
+}
+.ms-sticky tr.ms-fam-head td:first-child { background: var(--gray-50); }
+.mr-table tr.ms-fam-head.sev-err td { background: var(--red-50); color: var(--red-700); }
+.mr-table tr.ms-fam-row td:first-child { border-left: 4px solid var(--band, var(--gray-200)); }
+.mr-table tr.is-existing td { color: var(--color-text-subtle); background: var(--gray-25); }
+.mr-table tr.is-new td:first-child { border-left: 4px solid var(--color-primary); }
+.ms-new { font-size: 10px; padding: 1px 6px; border-radius: var(--radius-pill); background: var(--green-500); color: #fff; font-weight: 700; margin-left: 6px; }
+
+.ms-famcards { display: grid; gap: var(--space-4); }
+.ms-famcard { border: 1px solid var(--color-border); border-left: 4px solid var(--c, var(--color-primary)); border-radius: var(--radius-md); background: var(--color-surface); }
+.ms-famcard.sev-err { --c: var(--red-600); }
+.ms-famcard.sev-pick { --c: var(--orange-700); }
+.ms-famcard.sev-warn { --c: var(--amber-500); }
+.ms-famcard > summary { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); padding: 12px 16px; cursor: pointer; list-style: none; }
+.ms-famcard > summary::-webkit-details-marker { display: none; }
+.ms-famcard > summary::before { content: "▸"; color: var(--color-text-subtle); transition: transform var(--duration-fast); }
+.ms-famcard[open] > summary::before { transform: rotate(90deg); }
+.ms-famcard > summary h3 { font-size: var(--text-md); color: var(--color-text-strong); }
+.ms-famcard__body { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--space-4); padding: 0 16px 16px; }
+.ms-famcard__body h4 { margin: 0 0 6px; font-size: var(--text-xs); color: var(--color-text-muted); letter-spacing: 0.04em; }
+.ms-famcard .ms-checklist li { font-size: var(--text-xs); }
+
+.ms-expander { padding: 0 6px; border: 0; background: none; font: inherit; color: var(--color-text-subtle); cursor: pointer; }
+.ms-expander[aria-expanded="true"] { color: var(--green-700); }
+.mr-table tr.ms-sub td { background: var(--gray-25); font-size: var(--text-sm); }
+.mr-table tr.ms-sub td:first-child { padding-left: 40px; }
+
+/* 家庭戶基本明細 */
+.ms-household { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4); }
+.ms-household dt { font-size: var(--text-xs); color: var(--color-text-muted); }
+.ms-household dd { margin: 4px 0 0; font-size: var(--text-lg); font-weight: 700; color: var(--color-text-strong); }
+
+/* 歷程：展開列明細（個人 B） */
+.ms-detailrow td { background: var(--gray-25); }
+.ms-detailrow .mr-info { grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 4px 0; }
+
+/* 卡控解控：單筆搜尋結果 */
+.ms-found { display: grid; grid-template-columns: repeat(4, minmax(0, auto)) minmax(200px, 1fr) auto; align-items: end; gap: var(--space-4); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-alt); }
+.ms-found dt { font-size: var(--text-xs); color: var(--color-text-muted); }
+.ms-found dd { margin: 2px 0 0; font-weight: 600; }
+
+/* 筆數 / 篩選提示 */
+.ms-filterhint { display: flex; align-items: center; gap: var(--space-2); padding: 8px var(--space-5); font-size: var(--text-sm); color: var(--color-text-muted); background: var(--gray-25); border-bottom: 1px solid var(--color-border); }
+
+/* 頁面切換時的淡入 */
+[data-screen-view] { animation: ms-in var(--duration-normal) var(--ease-out); }
+@keyframes ms-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 1100px) {
+  .ms-split { grid-template-columns: 240px minmax(0, 1fr); }
+  .ms-split--right { grid-template-columns: minmax(0, 1fr) 280px; }
+}
+@media (max-width: 960px) {
+  .ms-split, .ms-split--right { grid-template-columns: minmax(0, 1fr); }
+  .ms-side { position: static; }
+}
+@media (max-width: 1100px) {
+  .ms-grid2, .ms-famcard__body { grid-template-columns: minmax(0, 1fr); }
+  .ms-household { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ms-qual { grid-template-columns: 1fr; }
+  .ms-qual__val { text-align: left; }
+  .ms-found { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

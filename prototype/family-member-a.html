@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>家庭會員 A — 家庭樹狀表</title>
+  <script src="scripts/theme.js"></script>
+  <script src="scripts/membership.js"></script>
+  <script>MS.init({ page: 'family', variant: 'a', defaults: { cust: 'A', dtab: 'family', drawer: 'none', fam: 'F1', found: 'none', ut: 'family', rel: 'ok', relresult: 'none', returned: 'n', docstate: 'err', hmode: 'member', sub: 'mine' } });</script>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/prototype-controls.css">
+  <link rel="stylesheet" href="styles/member-rule.css">
+  <link rel="stylesheet" href="styles/customer-360.css">
+  <link rel="stylesheet" href="styles/membership.css">
+</head>
+<body>
+
+  <!-- ===== 原型切換（不屬於正式 UI） ===== -->
+  <aside class="proto-controls" aria-label="原型狀態切換">
+    <span class="proto-controls__title">家庭會員 A・家庭樹狀表</span>
+    <div class="proto-controls__group">
+      <span>角色</span>
+      <button type="button" data-set="role=maker" data-default>總行經辦</button>
+      <button type="button" data-set="role=checker">總行覆核</button>
+      <button type="button" data-set="role=branch">分行</button>
+    </div>
+    <div class="proto-controls__group">
+      <span>畫面</span>
+      <button type="button" data-set="screen=main;tab=query" data-default>會員查詢</button>
+      <button type="button" data-set="screen=main;tab=upload;sub=mine">名單上傳</button>
+      <button type="button" data-set="screen=main;tab=history">異動歷程</button>
+      <button type="button" data-set="screen=detail">會員明細</button>
+    </div>
+    <div class="proto-controls__group" data-if="screen=doc&doc=upload">
+      <span>上傳類別</span>
+      <button type="button" data-set="ut=family">家庭會員</button>
+      <button type="button" data-set="ut=supp">家庭會員補件</button>
+    </div>
+    <div class="proto-controls__group" data-if="screen=doc&doc=upload">
+      <span>上傳單據</span>
+      <button type="button" data-set="docstate=empty">未選檔</button>
+      <button type="button" data-set="docstate=err">有錯誤</button>
+      <button type="button" data-set="docstate=ok">全數通過</button>
+    </div>
+    <div class="proto-controls__group" data-if="screen=doc&doc=review">
+      <span>覆核再檢核</span>
+      <button type="button" data-set="rel=ok;relresult=none">通過</button>
+      <button type="button" data-set="rel=fail;relresult=none">未通過</button>
+    </div>
+    <div class="proto-controls__group" data-if="screen=detail">
+      <span>家庭</span>
+      <button type="button" data-set="cust=A;fam=F1">王家・家庭4</button>
+      <button type="button" data-set="cust=C;fam=F2">李家・升等</button>
+      <button type="button" data-set="cust=G;fam=F3">周家・極致</button>
+      <button type="button" data-set="cust=E;fam=none;dtab=family">林俊傑・無家庭</button>
+    </div>
+    <div class="proto-controls__group">
+      <span>設計說明</span>
+      <button type="button" data-set="notes=on" data-default>顯示</button>
+      <button type="button" data-set="notes=off">隱藏</button>
+    </div>
+    <a class="proto-controls__link" href="family-member-b.html">B 版 →</a>
+    <a class="proto-controls__link" href="individual-member-a.html">← 個人 A</a>
+    <a class="proto-controls__link" href="index.html">← 索引</a>
+    <button type="button" data-proto-collapse>收合</button>
+  </aside>
+
+  <!-- ===== 平台外殼 ===== -->
+  <header class="app-header">
+    <a class="app-header__brand" href="index.html"><span class="app-header__logo">✦</span>平台</a>
+    <div class="app-header__spacer"></div>
+    <button class="app-header__icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切換深色模式" aria-pressed="false">
+      <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <div class="app-header__user">
+      <span class="badge badge--info badge--plain" data-if="role=maker">總行經辦</span>
+      <span class="badge badge--info badge--plain" data-if="role=checker">總行覆核</span>
+      <span class="badge badge--info badge--plain" data-if="role=branch">分行</span>
+      <span class="app-header__user-name">王小明</span>
+      <span class="avatar">王</span>
+    </div>
+  </header>
+
+  <div class="app-shell">
+  <nav class="app-sidebar" aria-label="主選單">
+    <div class="app-sidebar__group">
+      <div class="app-sidebar__heading">會員經營</div>
+      <ul class="app-sidebar__items">
+        <li><a href="member-rule.html">計算引擎</a></li>
+        <li><a href="individual-member-a.html">個人會員</a></li>
+        <li><a href="family-member-a.html" aria-current="page">家庭會員</a></li>
+        <li><a href="#">權益查詢</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="mr app-main">
+
+    <!-- ================= 主畫面 ================= -->
+    <div data-if="screen=main" data-screen-view>
+      <div class="mr-head">
+        <div>
+          <h1>家庭會員</h1>
+          <p>查詢家庭會員等級與成員、上傳家庭名單與補件、查詢家庭會員／家庭戶異動歷程。</p>
+        </div>
+        <div style="display:flex;gap:var(--space-2)">
+          <button class="btn btn--secondary" type="button" data-open="dlg-export" data-if="tab=query">匯出報表</button>
+          <button class="btn btn--primary" type="button" data-if="tab=upload&sub=mine&role=maker" data-set="screen=doc;doc=upload;docstate=empty;ut=family;returned=n" data-noactive>＋ 新增上傳名單</button>
+        </div>
+      </div>
+
+      <div class="ms-tabs" role="tablist" aria-label="家庭會員功能">
+        <button type="button" role="tab" data-set="tab=query">會員查詢</button>
+        <button type="button" role="tab" data-set="tab=upload" data-if="role!=branch">名單上傳 <span class="ms-tabs__count" data-if="role=checker">1</span></button>
+        <button type="button" role="tab" data-set="tab=history">異動歷程</button>
+      </div>
+
+      <!-- 會員查詢：一列一個家庭，可展開成員 -->
+      <section class="card mr-card" data-if="tab=query" aria-label="會員查詢">
+        <form class="mr-filter" style="grid-template-columns: minmax(0,1.4fr) repeat(2, minmax(0,1fr)) auto" onsubmit="return false">
+          <label class="field"><span class="field__label">顧客ID／主戶ID</span><input class="input" type="text" placeholder="任一成員 ID 都可查到所屬家庭"></label>
+          <label class="field"><span class="field__label">家庭會員等級</span><select class="input select"><option>全部</option><option>家庭會員5</option><option>家庭會員4</option><option>極致家庭</option></select></label>
+          <label class="field"><span class="field__label">本次異動</span><select class="input select"><option>全部</option><option>升等</option><option>降等</option><option>無異動</option></select></label>
+          <div class="mr-filter__btns"><button class="btn btn--ghost" type="reset">清除</button><button class="btn btn--primary" type="submit">查詢</button></div>
+        </form>
+        <div class="ms-filterhint">▸ 展開可看成員的個人會員等級、往來總額與貢獻；點列進入家庭會員明細。</div>
+        <div class="ms-wide" data-render="memberTable"></div>
+        <div class="mr-pager"><span>共 5 戶・資料更新日期 2026/11/05</span><span>第 1 / 1 頁</span></div>
+      </section>
+
+      <!-- 名單上傳 -->
+      <div data-if="tab=upload">
+        <div class="ms-toolbar">
+          <div class="ms-seg" role="tablist" aria-label="名單上傳">
+            <button type="button" role="tab" data-set="sub=mine">上傳名單</button>
+            <button type="button" role="tab" data-set="sub=review">放行作業 <span class="ms-tabs__count" data-if="role=checker">1</span></button>
+          </div>
+          <span class="ms-toolbar__spacer"></span>
+          <span class="mr-muted" style="font-size:var(--text-sm)" data-if="sub=mine">下載範本：</span>
+          <a class="mr-link" href="#" data-if="sub=mine">家庭會員</a>
+          <a class="mr-link" href="#" data-if="sub=mine">家庭會員補件</a>
+        </div>
+        <section class="card mr-card">
+          <form class="mr-filter" data-if="sub=mine" style="grid-template-columns: repeat(4, minmax(0,1fr)) minmax(0,1.6fr) auto" onsubmit="return false">
+            <label class="field"><span class="field__label">申請編號</span><input class="input" type="text" placeholder="APP-"></label>
+            <label class="field"><span class="field__label">顧客ID</span><input class="input" type="text"></label>
+            <label class="field"><span class="field__label">上傳類型</span><select class="input select"><option>全部</option><option>家庭會員</option><option>家庭會員補件</option></select></label>
+            <label class="field"><span class="field__label">案件狀態</span><select class="input select"><option>全部</option><option>暫存中</option><option>覆核中</option><option>退回經辦</option><option>已生效</option><option>取消</option></select></label>
+            <div class="field"><span class="field__label">申請日期</span><div class="mr-range"><input class="input" type="date" value="2026-07-01" aria-label="起"><span>～</span><input class="input" type="date" value="2026-11-30" aria-label="迄"></div></div>
+            <div class="mr-filter__btns"><button class="btn btn--primary" type="submit">查詢</button></div>
+          </form>
+          <form class="mr-filter" data-if="sub=review" style="grid-template-columns: minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto" onsubmit="return false">
+            <label class="field"><span class="field__label">關鍵字</span><input class="input" type="text" placeholder="系統編號／申請單位／經辦人"></label>
+            <label class="field"><span class="field__label">申請類型</span><select class="input select"><option>全部</option><option>家庭會員</option><option>家庭會員補件</option></select></label>
+            <label class="field"><span class="field__label">狀態</span><select class="input select"><option>全部</option><option>覆核中</option><option>已生效</option></select></label>
+            <div class="mr-filter__btns"><button class="btn btn--primary" type="submit">查詢</button></div>
+          </form>
+          <div class="mr-table-wrap" style="border-top:1px solid var(--color-border)" data-render="caseTable"></div>
+          <div class="mr-pager"><span data-if="sub=mine">預設顯示上傳人員＝本人的案件，依申請日期新到舊</span><span data-if="sub!=mine"></span><span>第 1 / 1 頁</span></div>
+        </section>
+      </div>
+
+      <!-- 異動歷程：家庭會員（BY 顧客ID）／家庭戶（BY 主戶ID） -->
+      <div data-if="tab=history">
+        <div class="ms-toolbar">
+          <div class="ms-seg" role="tablist" aria-label="查詢維度">
+            <button type="button" role="tab" data-set="hmode=member">依家庭會員查詢</button>
+            <button type="button" role="tab" data-set="hmode=household">依家庭戶查詢</button>
+          </div>
+          <span class="mr-muted" style="font-size:var(--text-sm)" data-if="hmode=member">以顧客 ID 查詢該成員的家庭會員等級異動</span>
+          <span class="mr-muted" style="font-size:var(--text-sm)" data-if="hmode=household">以主戶 ID 查詢整個家庭戶，並顯示家庭戶基本明細</span>
+        </div>
+        <section class="card mr-card">
+          <form class="mr-filter" data-if="hmode=member" style="grid-template-columns: repeat(4, minmax(0,1fr)) minmax(0,1.6fr) auto" onsubmit="return false">
+            <label class="field"><span class="field__label">顧客ID</span><input class="input" type="text"></label>
+            <label class="field"><span class="field__label">主戶ID</span><input class="input" type="text"></label>
+            <label class="field"><span class="field__label">異動來源</span><select class="input select"><option>全部</option><option>系統異動</option><option>上傳名單</option></select></label>
+            <label class="field"><span class="field__label">制度別</span><select class="input select"><option>新會員制度</option><option>舊會員制度</option></select></label>
+            <div class="field"><span class="field__label">異動日期</span><div class="mr-range"><input class="input" type="date" value="2025-01-01" aria-label="起"><span>～</span><input class="input" type="date" value="2026-11-30" aria-label="迄"></div></div>
+            <div class="mr-filter__btns"><button class="btn btn--primary" type="submit">查詢</button></div>
+          </form>
+          <form class="mr-filter" data-if="hmode=household" style="grid-template-columns: minmax(0,1.2fr) repeat(2, minmax(0,1fr)) minmax(0,1.6fr) auto" onsubmit="return false">
+            <label class="field"><span class="field__label">主戶ID <span style="color:var(--red-700)">*</span></span><input class="input" type="text" value="A123***789"></label>
+            <label class="field"><span class="field__label">異動來源</span><select class="input select"><option>全部</option><option>系統異動</option><option>上傳名單</option></select></label>
+            <label class="field"><span class="field__label">制度別</span><select class="input select"><option>新會員制度</option><option>舊會員制度</option></select></label>
+            <div class="field"><span class="field__label">異動日期</span><div class="mr-range"><input class="input" type="date" value="2025-01-01" aria-label="起"><span>～</span><input class="input" type="date" value="2026-11-30" aria-label="迄"></div></div>
+            <div class="mr-filter__btns"><button class="btn btn--primary" type="submit">查詢</button></div>
+          </form>
+        </section>
+        <div data-if="hmode=household" data-render="household"></div>
+        <section class="card mr-card">
+          <div class="mr-card__head"><h2 data-if="hmode=member">異動歷程</h2><h2 data-if="hmode=household">家庭戶成員異動歷程</h2><p data-if="role=branch">分行檢視：不顯示上傳申請編號、上傳／放行人員</p></div>
+          <div data-render="historyTable"></div>
+          <div class="mr-pager"><span data-if="hmode=member">共 6 筆</span><span data-if="hmode=household">共 3 筆</span><span>第 1 / 1 頁</span></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ================= 上傳單據（經辦） ================= -->
+    <div data-if="screen=doc&doc=upload" data-screen-view>
+      <div class="ms-toolbar"><button class="mr-link" type="button" data-set="screen=main;tab=upload;sub=mine" data-noactive>← 返回上傳名單</button></div>
+      <div class="mr-head">
+        <div>
+          <h1><span data-if="ut=family">家庭會員名單上傳</span><span data-if="ut=supp">家庭會員補件上傳</span> <span class="badge badge--draft">暫存中</span></h1>
+          <p><span data-if="ut=family">APP-202611-011</span><span data-if="ut=supp">APP-202611-013</span>・申請日期 2026/11/30・上傳人員 10512 王小明</p>
+        </div>
+      </div>
+
+      <section class="card mr-card" style="padding: var(--space-5) var(--space-4)" aria-label="案件進度">
+        <ol class="mr-steps">
+          <li class="mr-step is-current"><span class="mr-step__dot"></span><span class="mr-step__label">建立名單</span><span class="mr-step__meta">2026/11/30・王小明</span></li>
+          <li class="mr-step"><span class="mr-step__dot"></span><span class="mr-step__label">系統檢核</span><span class="mr-step__meta">送出時再檢核一次</span></li>
+          <li class="mr-step"><span class="mr-step__dot"></span><span class="mr-step__label">覆核放行</span><span class="mr-step__meta">—</span></li>
+          <li class="mr-step"><span class="mr-step__dot"></span><span class="mr-step__label">生效</span><span class="mr-step__meta">放行日即生效</span></li>
+        </ol>
+      </section>
+
+      <section class="card mr-card" aria-labelledby="up-file">
+        <div class="mr-card__head"><h2 id="up-file">1. 上傳類別與檔案</h2>
+          <a class="mr-link" href="#" data-if="ut=family">下載上傳範本（家庭會員）</a><a class="mr-link" href="#" data-if="ut=supp">下載上傳範本（家庭會員補件）</a></div>
+        <div class="mr-card__body" style="display:grid;gap:var(--space-4)">
+          <div style="display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap">
+            <span class="field__label">上傳類別</span>
+            <div class="ms-seg" role="tablist" aria-label="上傳類別" data-if="docstate=empty|badfile">
+              <button type="button" role="tab" data-set="ut=family">家庭會員</button>
+              <button type="button" role="tab" data-set="ut=supp">家庭會員補件</button>
+            </div>
+            <strong data-if="docstate!=empty&docstate!=badfile"><span data-if="ut=family">家庭會員</span><span data-if="ut=supp">家庭會員補件</span> <span class="mr-muted" style="font-weight:400;font-size:var(--text-xs)">（上傳檔案後不可變更）</span></strong>
+          </div>
+          <div class="mr-banner mr-banner--info" style="margin:0" data-if="ut=supp">
+            <span class="mr-banner__icon">i</span>
+            <div><strong>補件只上傳「新增成員」</strong>（主戶ID｜顧客ID｜生日｜親屬關係｜備註）。既有成員由系統帶入，合併後檢核整戶；會員資格、升降等資格、截止日沿用該家庭戶。刪除成員或變更等級請改用「家庭會員」上傳完整家庭戶。</div>
+          </div>
+          <div class="ms-drop" data-if="docstate=empty|badfile">
+            <span class="ms-drop__icon">⇪</span>
+            <strong>拖曳檔案到這裡，或選擇檔案</strong>
+            <small>支援 .txt／.csv／.xlsx・筆數不限・同一家庭以<span data-if="ut=family">「家庭編號」</span><span data-if="ut=supp">「主戶ID」</span>歸戶</small>
+            <div class="ms-drop__actions"><button class="btn btn--primary" type="button" data-action="choose-file">選擇檔案</button></div>
+          </div>
+          <div class="ms-progress" data-if="docstate=checking">
+            <div class="ms-progress__text"><span data-progress-text>檢核中 0 / 10,000 筆</span><span>格式 → 家庭結構 → 主機資料</span></div>
+            <div class="ms-progress__track"><div class="ms-progress__bar" style="width:0"></div></div>
+          </div>
+          <div class="ms-file" data-if="docstate=err|ok">
+            <span class="ms-file__icon">XLSX</span>
+            <div><div class="ms-file__name"><span data-if="ut=family">家庭會員名單_202611.xlsx</span><span data-if="ut=supp">家庭補件_202611.xlsx</span></div>
+              <div class="ms-file__meta"><span data-if="ut=family">5 戶・12 筆</span><span data-if="ut=supp">3 戶・新增 3 人</span>・2026/11/30 10:42 上傳</div></div>
+            <div class="ms-file__actions"><button class="btn btn--ghost btn--sm" type="button" data-action="toast" data-msg="已下載檢核結果（含錯誤訊息）">下載檢核結果</button><button class="btn btn--secondary btn--sm" type="button" data-action="choose-file">重新上傳</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card mr-card" aria-labelledby="up-check" data-if="docstate=err|ok">
+        <div class="mr-card__head"><h2 id="up-check">2. 檢核結果</h2><p>家庭層級檢核標在每戶標題列；成員層級標在各列</p></div>
+        <div class="mr-card__body" style="display:grid;gap:var(--space-4)">
+          <div class="mr-banner mr-banner--error" style="margin:0" data-if="docstate=err">
+            <span class="mr-banner__icon">✕</span>
+            <div><strong>有錯誤的家庭不可送出。</strong>家庭層級錯誤會讓該戶所有成員一起算成錯誤；請修正檔案後重新上傳。</div>
+          </div>
+          <div class="ms-summary" data-render="summary"></div>
+        </div>
+        <div style="border-top:1px solid var(--color-border)" data-render="preview"></div>
+      </section>
+
+      <div class="mr-actionbar">
+        <span class="mr-actionbar__hint" data-render="submitHint"></span>
+        <button class="btn btn--ghost" type="button" data-set="screen=main;tab=upload;sub=mine" data-noactive>取消</button>
+        <button class="btn btn--secondary" type="button" data-action="save">暫存</button>
+        <button class="btn btn--primary" type="button" data-action="submit">送出覆核</button>
+      </div>
+    </div>
+
+    <!-- ================= 覆核單據 ================= -->
+    <div data-if="screen=doc&doc=review" data-screen-view>
+      <div class="ms-toolbar"><button class="mr-link" type="button" data-set="screen=main;tab=upload;sub=review" data-noactive>← 返回放行作業</button></div>
+      <div class="mr-head">
+        <div><h1><span data-if="ut!=supp">家庭會員名單覆核</span><span data-if="ut=supp">家庭會員補件覆核</span> <span class="badge badge--info">覆核中</span></h1><p>APP-202611-007・上傳人員 10512 王小明・2026/11/25 10:12 送出</p></div>
+      </div>
+      <div class="mr-banner mr-banner--error" data-if="relresult=fail">
+        <span class="mr-banner__icon">✕</span>
+        <div><strong>再次檢核未通過，案件已退回經辦。</strong>家庭編號 0001「同一家庭之家庭成員須歸屬同一理專」（王小安理專已於 11/27 異動）。</div>
+      </div>
+      <section class="card mr-card" style="padding: var(--space-5) var(--space-4)" aria-label="案件進度">
+        <ol class="mr-steps">
+          <li class="mr-step is-done"><span class="mr-step__dot"></span><span class="mr-step__label">建立名單</span><span class="mr-step__meta">2026/11/25・王小明</span></li>
+          <li class="mr-step is-done"><span class="mr-step__dot"></span><span class="mr-step__label">系統檢核</span><span class="mr-step__meta">送出時通過</span></li>
+          <li class="mr-step is-current"><span class="mr-step__dot"></span><span class="mr-step__label">覆核放行</span><span class="mr-step__meta">放行前再檢核</span></li>
+          <li class="mr-step"><span class="mr-step__dot"></span><span class="mr-step__label">生效</span><span class="mr-step__meta">放行日即生效</span></li>
+        </ol>
+      </section>
+      <section class="card mr-card">
+        <div class="mr-card__head"><h2>申請資訊</h2></div>
+        <div class="mr-card__body" style="display:grid;gap:var(--space-4)">
+          <dl class="mr-info"><div><dt>申請編號</dt><dd>APP-202611-007</dd></div><div><dt>上傳類型</dt><dd><span data-if="ut!=supp">家庭會員</span><span data-if="ut=supp">家庭會員補件</span></dd></div><div><dt>上傳檔案</dt><dd>家庭會員名單_1125.xlsx</dd></div><div><dt>筆數</dt><dd>2 戶・6 筆</dd></div></dl>
+          <div class="ms-ack"><small>經辦送出時確認的提醒（2026/11/25 10:12・王小明）</small>提醒：更新既有家庭戶須上傳完整家庭成員資料 3 筆；顧客存在其他有效白名單 1 筆；重號顧客 1 筆。</div>
+        </div>
+      </section>
+      <section class="card mr-card">
+        <div class="mr-card__head"><h2>名單預覽</h2><p>放行前系統會再檢核一次</p></div>
+        <div class="mr-card__body"><div class="ms-summary" data-render="summary"></div></div>
+        <div style="border-top:1px solid var(--color-border)" data-render="preview" data-readonly></div>
+      </section>
+      <section class="card mr-card" data-if="role=checker">
+        <div class="mr-card__head"><h2>覆核意見</h2><p>退回經辦時必填</p></div>
+        <div class="mr-card__body ms-review"><textarea class="textarea" rows="3" data-opinion placeholder="例：0001 王家請補上王小晴"></textarea></div>
+      </section>
+      <div class="mr-actionbar" data-if="role=checker">
+        <span class="mr-actionbar__hint">覆核通過即生效（家庭會員註記生效日＝放行日）</span>
+        <button class="btn btn--secondary" type="button" data-action="reject">退回經辦</button>
+        <button class="btn btn--primary" type="button" data-action="approve">覆核通過</button>
+      </div>
+      <div class="mr-banner mr-banner--info" data-if="role!=checker" style="margin-top:var(--space-5)"><span class="mr-banner__icon">i</span><div>此案件由覆核人員處理，經辦僅能檢視。</div></div>
+    </div>
+
+    <!-- ================= 會員明細（與個人會員頁共用） ================= -->
+    <div data-if="screen=detail" data-screen-view>
+      <div data-render="detailHead"></div>
+      <div class="ms-tabs" role="tablist" aria-label="會員類型">
+        <button type="button" role="tab" data-set="dtab=personal">個人會員</button>
+        <button type="button" role="tab" data-set="dtab=family">家庭會員</button>
+      </div>
+      <div data-render="detail"></div>
+    </div>
+
+    <!-- ================= 設計說明 ================= -->
+    <aside class="mr-note" data-if="notes=on&screen=main">
+      <h2>A 版設計說明・家庭樹狀表</h2>
+      <ul>
+        <li>會員查詢一列一個家庭（主戶、等級、成員數、家庭往來／貢獻、達成率），▸ 在表格內展開成員，不必離開列表就能看誰是會員幾。輸入任一成員 ID 都能查到所屬家庭。</li>
+        <li>名單上傳子分頁只有「上傳名單｜放行作業」（卡控名單只在個人會員）。上傳類型分「家庭會員」「家庭會員補件」，範本各自下載。</li>
+        <li>異動歷程分「依家庭會員（BY 顧客ID）」與「依家庭戶（BY 主戶ID，必填）」；家庭戶多一塊「家庭戶基本明細」：主戶ID／整體家庭會員等級／家庭往來總額／家庭貢獻價值／理專，顯示目前值。</li>
+      </ul>
+    </aside>
+    <aside class="mr-note" data-if="notes=on&screen=doc&doc=upload">
+      <h2>上傳單據說明（A：平坦表格＋家庭色帶）</h2>
+      <ul>
+        <li>同一家庭用左側色帶與標題列框起來；家庭層級檢核（人數、主戶唯一、資料一致、理專一致）寫在標題列，不在每位成員重複。家庭層級錯誤會讓整戶算成錯誤。</li>
+        <li>補件：每戶先列「既有成員」（灰色、系統帶入、唯讀），再列「補件」成員（綠色標記）；標題列顯示合併後整戶檢核結果，沿用的家庭會員資格直接顯示在列上。</li>
+        <li>上傳類別在選檔前可切換，上傳後鎖定（要換類別就重新建立案件），避免同一案件混用兩種範本。</li>
+      </ul>
+    </aside>
+    <aside class="mr-note" data-if="notes=on&screen=detail">
+      <h2>家庭明細說明（A）</h2>
+      <ul>
+        <li>依規格排版成員資產表：Avatar｜姓名（主戶標記）／關係｜AuM｜往來總額｜佔家庭往來｜個人貢獻｜個人會員等級｜查看 Profile →；家庭合計移到表格上方並放大（12/01 決議）。</li>
+        <li>等級呈現與個人明細一致：頭條一句話＋進度條＋提醒；下方為家庭資格檢核｜家庭異動歷程。</li>
+        <li>家庭進度條只有三階（非家庭會員／家庭會員4／家庭會員5）；極致家庭在保護期內不顯示進度，改顯示保護提示。</li>
+      </ul>
+    </aside>
+  </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>個人會員 B — 分步聚焦</title>
+  <script src="scripts/theme.js"></script>
+  <script src="scripts/membership.js"></script>
+  <script>MS.init({ page: 'individual', variant: 'b', defaults: { cust: 'A', dtab: 'personal', drawer: 'none', fam: 'none', found: 'none', ut: 'individual', rel: 'ok', relresult: 'none', returned: 'n', docstate: 'err', wstep: 'result' } });</script>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/prototype-controls.css">
+  <link rel="stylesheet" href="styles/member-rule.css">
+  <link rel="stylesheet" href="styles/customer-360.css">
+  <link rel="stylesheet" href="styles/membership.css">
+  <style>
+    /* B 版：抽屜開啟時主內容留出空間 */
+    body:not([data-drawer="none"])[data-screen="main"] .app-main { padding-right: 480px; }
+    @media (max-width: 1100px) { body:not([data-drawer="none"])[data-screen="main"] .app-main { padding-right: var(--space-6); } }
+  </style>
+</head>
+<body>
+
+  <!-- ===== 原型切換（不屬於正式 UI） ===== -->
+  <aside class="proto-controls" aria-label="原型狀態切換">
+    <span class="proto-controls__title">個人會員 B・分步聚焦</span>
+    <div class="proto-controls__group">
+      <span>角色</span>
+      <button type="button" data-set="role=maker" data-default>總行經辦</button>
+      <button type="button" data-set="role=checker">總行覆核</button>
+      <button type="button" data-set="role=branch">分行</button>
+    </div>
+    <div class="proto-controls__group">
+      <span>畫面</span>
+      <button type="button" data-set="screen=main;tab=query" data-default>會員查詢</button>
+      <button type="button" data-set="screen=main;tab=upload;sub=mine">名單上傳</button>
+      <button type="button" data-set="screen=main;tab=history">異動歷程</button>
+      <button type="button" data-set="screen=detail;drawer=none">會員明細</button>
+    </div>
+    <div class="proto-controls__group" data-if="screen=doc&doc=upload">
+      <span>上傳單據</span>
+      <button type="button" data-set="docstate=empty">未選檔</button>
+      <button type="button" data-set="docstate=badfile">格式錯誤</button>
+      <button type="button" data-set="docstate=err">有錯誤</button>
+      <button type="button" data-set="docstate=ok">全數通過</button>
+      <button type="button" data-set="returned=y">退回經辦</button>
+    </div>
+    <div class="proto-controls__group" data-if="screen=doc&doc=review">
+      <span>覆核再檢核</span>
+      <button type="button" data-set="rel=ok;relresult=none">通過</button>
+      <button type="button" data-set="rel=fail;relresult=none">未通過</button>
+    </div>
+    <div class="proto-controls__group" data-if="screen=detail">
+      <span>顧客</span>
+      <button type="button" data-set="cust=A">王大明・升等</button>
+      <button type="button" data-set="cust=E">林俊傑・體驗名單</button>
+      <button type="button" data-set="cust=B">陳美玲・降等</button>
+      <button type="button" data-set="cust=D">張雅婷・會員2</button>
+      <button type="button" data-set="cust=F">吳淑芬・卡控</button>
+    </div>
+    <div class="proto-controls__group">
+      <span>設計說明</span>
+      <button type="button" data-set="notes=on" data-default>顯示</button>
+      <button type="button" data-set="notes=off">隱藏</button>
+    </div>
+    <a class="proto-controls__link" href="individual-member-a.html">← A 版</a>
+    <a class="proto-controls__link" href="family-member-b.html">家庭 B →</a>
+    <a class="proto-controls__link" href="index.html">← 索引</a>
+    <button type="button" data-proto-collapse>收合</button>
+  </aside>
+
+  <!-- ===== 平台外殼 ===== -->
+  <header class="app-header">
+    <a class="app-header__brand" href="index.html"><span class="app-header__logo">✦</span>平台</a>
+    <div class="app-header__spacer"></div>
+    <button class="app-header__icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切換深色模式" aria-pressed="false">
+      <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <div class="app-header__user">
+      <span class="badge badge--info badge--plain" data-if="role=maker">總行經辦</span>
+      <span class="badge badge--info badge--plain" data-if="role=checker">總行覆核</span>
+      <span class="badge badge--info badge--plain" data-if="role=branch">分行</span>
+      <span class="app-header__user-name">王小明</span>
+      <span class="avatar">王</span>
+    </div>
+  </header>
+
+  <div class="app-shell">
+  <nav class="app-sidebar" aria-label="主選單">
+    <div class="app-sidebar__group">
+      <div class="app-sidebar__heading">會員經營</div>
+      <ul class="app-sidebar__items">
+        <li><a href="member-rule.html">計算引擎</a></li>
+        <li><a href="individual-member-b.html" aria-current="page">個人會員</a></li>
+        <li><a href="family-member-b.html">家庭會員</a></li>
+        <li><a href="#">權益查詢</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="mr app-main">
+
+    <!-- ================= 主畫面 ================= -->
+    <div data-if="screen=main" data-screen-view>
+      <div class="mr-head">
+        <div>
+          <h1>個人會員</h1>
+          <p>查詢個人會員等級與資格、上傳白名單／卡控名單、查詢等級異動歷程。</p>
+        </div>
+        <div style="display:flex;gap:var(--space-2)">
+          <button class="btn btn--secondary" type="button" data-open="dlg-export" data-if="tab=query">匯出報表</button>
+          <button class="btn btn--primary" type="button" data-if="tab=upload&sub=mine&role=maker" data-set="screen=doc;doc=upload;docstate=empty;returned=n;drawer=none" data-noactive>＋ 新增上傳名單</button>
+          <button class="btn btn--primary" type="button" data-if="tab=upload&sub=unlock&role=maker" data-set="screen=doc;doc=unlock;found=none" data-noactive>＋ 新增解控申請</button>
+        </div>
+      </div>
+
+      <div class="ms-tabs" role="tablist" aria-label="個人會員功能">
+        <button type="button" role="tab" data-set="tab=query">會員查詢</button>
+        <button type="button" role="tab" data-set="tab=upload;drawer=none" data-if="role!=branch">名單上傳 <span class="ms-tabs__count" data-if="role=checker">2</span></button>
+        <button type="button" role="tab" data-set="tab=history;drawer=none">異動歷程</button>
+      </div>
+
+      <!-- 會員查詢：點列開右側抽屜 -->
+      <section class="card mr-card" data-if="tab=query" aria-label="會員查詢">
+        <form class="mr-filter" style="grid-template-columns: minmax(0,1.2fr) repeat(3, minmax(0,1fr)) auto" onsubmit="return false">
+          <label class="field"><span class="field__label">顧客ID</span><input class="input" type="text" placeholder="輸入完整 ID"></label>
+          <label class="field"><span class="field__label">會員等級</span><select class="input select"><option>全部</option><option>會員5</option><option>會員4</option><option>會員3</option><option>會員2</option><option>會員1</option><option>極致理財會員</option><option>極致家庭成員</option><option>私銀會員</option><option>私銀關係戶</option><option>非會員</option></select></label>
+          <label class="field"><span class="field__label">本次異動</span><select class="input select"><option>全部</option><option>升等</option><option>降等</option><option>無異動</option></select></label>
+          <label class="field"><span class="field__label">特殊名單</span><select class="input select"><option>全部</option><option>體驗名單</option><option>卡控名單</option><option>無</option></select></label>
+          <div class="mr-filter__btns"><button class="btn btn--ghost" type="reset">清除</button><button class="btn btn--primary" type="submit">查詢</button></div>
+        </form>
+        <div class="ms-filterhint">點選任一列可在右側快速檢視，不離開列表；需要完整資訊再進明細頁。</div>
+        <div class="ms-wide" data-render="memberTable"></div>
+        <div class="mr-pager"><span>共 9 筆・資料更新日期 2026/11/05</span><span>第 1 / 1 頁</span></div>
+      </section>
+
+      <!-- 名單上傳 -->
+      <div data-if="tab=upload">
+        <div class="ms-toolbar">
+          <div class="ms-seg" role="tablist" aria-label="名單上傳">
+            <button type="button" role="tab" data-set="sub=mine" data-default>上傳名單</button>
+            <button type="button" role="tab" data-set="sub=review">放行作業 <span class="ms-tabs__count" data-if="role=checker">2</span></button>
+            <button type="button" role="tab" data-set="sub=unlock">卡控解控</button>
+          </div>
+          <span class="ms-toolbar__spacer"></span>
+          <a class="mr-link" href="#" data-if="sub=mine">下載上傳範本</a>
+        </div>
+        <section class="card mr-card">
+          <form class="mr-filter" data-if="sub=mine" style="grid-template-columns: repeat(3, minmax(0,1fr)) minmax(0,1.6fr) auto" onsubmit="return false">
+            <label class="field"><span class="field__label">申請編號</span><input class="input" type="text" placeholder="APP-"></label>
+            <label class="field"><span class="field__label">顧客ID</span><input class="input" type="text"></label>
+            <label class="field"><span class="field__label">案件狀態</span><select class="input select"><option>全部</option><option>暫存中</option><option>覆核中</option><option>退回經辦</option><option>已生效</option><option>取消</option></select></label>
+            <div class="field"><span class="field__label">申請日期</span><div class="mr-range"><input class="input" type="date" value="2026-09-01" aria-label="起"><span>～</span><input class="input" type="date" value="2026-11-30" aria-label="迄"></div></div>
+            <div class="mr-filter__btns"><button class="btn btn--ghost" type="reset">清除</button><button class="btn btn--primary" type="submit">查詢</button></div>
+          </form>
+          <form class="mr-filter" data-if="sub=review|unlock" style="grid-template-columns: minmax(0,2fr) minmax(0,1fr) auto" onsubmit="return false">
+            <label class="field"><span class="field__label">關鍵字</span><input class="input" type="text" placeholder="系統編號／申請單位／經辦人"></label>
+            <label class="field"><span class="field__label">狀態</span><select class="input select"><option>全部</option><option>覆核中</option><option>已生效</option></select></label>
+            <div class="mr-filter__btns"><button class="btn btn--primary" type="submit">查詢</button></div>
+          </form>
+          <div class="mr-table-wrap" style="border-top:1px solid var(--color-border)" data-render="caseTable"></div>
+          <div class="mr-pager"><span data-if="sub=mine">預設顯示上傳人員＝本人的案件，依申請日期新到舊</span><span data-if="sub!=mine"></span><span>第 1 / 1 頁</span></div>
+        </section>
+      </div>
+
+      <!-- 異動歷程：精簡欄位＋展開 -->
+      <section class="card mr-card" data-if="tab=history" aria-label="異動歷程">
+        <form class="mr-filter" style="grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.6fr) auto" onsubmit="return false">
+          <label class="field"><span class="field__label">顧客ID</span><input class="input" type="text"></label>
+          <label class="field"><span class="field__label">異動來源</span><select class="input select"><option>全部</option><option>系統異動</option><option>上傳名單</option></select></label>
+          <label class="field"><span class="field__label">制度別</span><select class="input select"><option>新會員制度</option><option>舊會員制度</option></select></label>
+          <div class="field"><span class="field__label">異動日期</span><div class="mr-range"><input class="input" type="date" value="2025-01-01" aria-label="起"><span>～</span><input class="input" type="date" value="2026-11-30" aria-label="迄"></div></div>
+          <div class="mr-filter__btns"><button class="btn btn--ghost" type="reset">清除</button><button class="btn btn--primary" type="submit">查詢</button></div>
+        </form>
+        <div class="ms-filterhint">列表只放判讀用欄位；點列展開看 AuM／LuM／貢獻價值與上傳資訊。<span data-if="role=branch">分行檢視不顯示上傳申請編號、上傳／放行人員。</span></div>
+        <div data-render="historyTable"></div>
+        <div class="mr-pager"><span>共 8 筆</span><span>第 1 / 1 頁</span></div>
+      </section>
+    </div>
+
+    <!-- ================= 上傳單據：三步驟 ================= -->
+    <div data-if="screen=doc&doc=upload" data-screen-view>
+      <div class="ms-toolbar"><button class="mr-link" type="button" data-set="screen=main;tab=upload;sub=mine" data-noactive>← 返回上傳名單</button></div>
+      <div class="mr-head">
+        <div>
+          <h1>個人會員名單上傳
+            <span class="badge badge--draft" data-if="returned=n">暫存中</span>
+            <span class="badge badge--error" data-if="returned=y">退回經辦</span>
+          </h1>
+          <p>APP-202611-012・申請日期 2026/11/30・上傳人員 10512 王小明</p>
+        </div>
+      </div>
+      <ol class="ms-wizard" data-render="wizard"></ol>
+
+      <div class="mr-banner mr-banner--error" data-if="returned=y">
+        <span class="mr-banner__icon">↩</span>
+        <div><strong>覆核退回（2026/11/27・陳志豪）：</strong>第 3 列李志強為降等上傳，請與分行確認後再送；如維持請於備註說明。</div>
+      </div>
+
+      <!-- 步驟 1 -->
+      <section class="card mr-card" data-if="docstate=empty|badfile|checking">
+        <div class="mr-card__head"><h2>上傳檔案</h2><a class="mr-link" href="#">下載上傳範本（個人會員）</a></div>
+        <div class="mr-card__body">
+          <div class="ms-drop" data-if="docstate=empty|badfile">
+            <span class="ms-drop__icon">⇪</span>
+            <strong>拖曳檔案到這裡，或選擇檔案</strong>
+            <small>支援 .txt／.csv／.xlsx・筆數不限・欄位須與最新範本一致</small>
+            <div class="ms-drop__actions"><button class="btn btn--primary" type="button" data-action="choose-file">選擇檔案</button><button class="btn btn--ghost btn--sm" type="button" data-action="badfile">（原型）選錯格式</button></div>
+          </div>
+          <div class="mr-banner mr-banner--error" data-if="docstate=badfile" style="margin:var(--space-3) 0 0"><span class="mr-banner__icon">✕</span><div>不支援此檔案格式，請上傳 txt.、csv.、xlsx.。</div></div>
+          <div class="ms-progress" data-if="docstate=checking">
+            <div class="ms-progress__text"><span data-progress-text>檢核中 0 / 10,000 筆</span><span>完成後自動進入「檢核結果」</span></div>
+            <div class="ms-progress__track"><div class="ms-progress__bar" style="width:0"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 步驟 2：左側問題清單、右側只看該類資料 -->
+      <div class="ms-split" data-if="docstate=err|ok&wstep!=confirm">
+        <aside class="ms-side">
+          <div class="card">
+            <h3>檔案</h3>
+            <p style="font-size:var(--text-sm)"><b>個人會員名單_202611.xlsx</b><br><span class="mr-muted">14 筆・2026/11/30 10:42</span></p>
+            <div style="display:flex;gap:6px;margin-top:var(--space-3)"><button class="btn btn--secondary btn--sm" type="button" data-action="choose-file">重新上傳</button><button class="btn btn--ghost btn--sm" type="button" data-action="toast" data-msg="已下載檢核結果（含錯誤訊息）">下載檢核結果</button></div>
+          </div>
+          <div class="card">
+            <h3>問題清單</h3>
+            <p class="mr-muted" style="font-size:var(--text-xs);margin-bottom:var(--space-2)">依訊息分組，點一組只看那幾筆。</p>
+            <div data-render="issues"></div>
+          </div>
+        </aside>
+        <section class="card mr-card" style="margin:0">
+          <div class="mr-card__head"><h2>檢核結果</h2><p>唯讀預覽；錯誤須修正檔案後重新上傳</p></div>
+          <div data-render="preview"></div>
+        </section>
+      </div>
+
+      <!-- 步驟 3：確認送出（提醒在頁面上逐項確認，不另跳視窗） -->
+      <section class="card mr-card" data-if="docstate=err|ok&wstep=confirm">
+        <div class="mr-card__head"><h2>確認送出</h2><p>送出後由覆核人員檢視；放行前系統會再檢核一次</p></div>
+        <div class="mr-card__body" style="display:grid;gap:var(--space-5)">
+          <div data-render="confirmCounts"></div>
+          <div>
+            <h3 class="mr-sub" style="font-size:var(--text-sm)">提醒事項（不阻擋送出）</h3>
+            <div class="ms-ack"><div data-render="ackList"></div></div>
+          </div>
+          <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input class="check" type="checkbox" data-ack-check> 我已確認以上提醒，確認紀錄會附在案件上供覆核檢視</label>
+        </div>
+      </section>
+
+      <div class="mr-actionbar" data-if="docstate=err|ok">
+        <span class="mr-actionbar__hint" data-render="submitHint"></span>
+        <button class="btn btn--ghost" type="button" data-set="screen=main;tab=upload;sub=mine" data-noactive>取消</button>
+        <button class="btn btn--secondary" type="button" data-action="save">暫存</button>
+        <button class="btn btn--secondary" type="button" data-if="wstep=confirm" data-set="wstep=result" data-noactive>← 上一步</button>
+        <button class="btn btn--primary" type="button" data-if="wstep!=confirm" data-action="to-confirm">下一步：確認送出</button>
+        <button class="btn btn--primary" type="button" data-if="wstep=confirm" data-action="submit-final">送出覆核</button>
+      </div>
+    </div>
+
+    <!-- ================= 覆核單據：右側案件面板 ================= -->
+    <div data-if="screen=doc&doc=review" data-screen-view>
+      <div class="ms-toolbar"><button class="mr-link" type="button" data-set="screen=main;tab=upload;sub=review" data-noactive>← 返回放行作業</button></div>
+      <div class="mr-head">
+        <div><h1>個人會員名單覆核 <span class="badge badge--info">覆核中</span></h1><p>APP-202611-010・個人會員名單_1128.xlsx・6 筆</p></div>
+      </div>
+      <div class="mr-banner mr-banner--error" data-if="relresult=fail">
+        <span class="mr-banner__icon">✕</span>
+        <div><strong>再次檢核未通過，案件已退回經辦。</strong>第 2 列「T106***999尚有其他人工上傳名單或家庭會員案件未結案」。</div>
+      </div>
+      <div class="ms-split--right ms-split">
+        <section class="card mr-card" style="margin:0">
+          <div class="mr-card__head"><h2>名單預覽</h2></div>
+          <div class="mr-card__body"><div class="ms-summary" data-render="summary"></div></div>
+          <div style="border-top:1px solid var(--color-border)" data-render="preview" data-readonly></div>
+        </section>
+        <aside class="ms-side">
+          <div class="card">
+            <h3>案件進度</h3>
+            <ol class="mr-steps mr-steps--vertical">
+              <li class="mr-step is-done"><span class="mr-step__dot"></span><span class="mr-step__text"><span class="mr-step__label">建立名單</span><span class="mr-step__meta">2026/11/28・王小明</span></span></li>
+              <li class="mr-step is-done"><span class="mr-step__dot"></span><span class="mr-step__text"><span class="mr-step__label">系統檢核</span><span class="mr-step__meta">送出時通過</span></span></li>
+              <li class="mr-step is-current"><span class="mr-step__dot"></span><span class="mr-step__text"><span class="mr-step__label">覆核放行</span><span class="mr-step__meta">放行前再檢核</span></span></li>
+              <li class="mr-step"><span class="mr-step__dot"></span><span class="mr-step__text"><span class="mr-step__label">生效</span><span class="mr-step__meta">放行日即生效</span></span></li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>經辦確認的提醒</h3>
+            <div class="ms-ack"><small>2026/11/28 10:15・王小明</small>等級高於上傳等級 1 筆、截止日空白 1 筆、其他有效白名單 1 筆、重號顧客 1 筆</div>
+          </div>
+          <div class="card ms-review" data-if="role=checker">
+            <h3>覆核意見 <span class="mr-muted" style="font-weight:400">（退回時必填）</span></h3>
+            <textarea class="textarea" rows="4" data-opinion placeholder="例：第 3 列為降等上傳，請與分行確認"></textarea>
+            <div class="ms-review__btns"><button class="btn btn--secondary" type="button" data-action="reject">退回經辦</button><button class="btn btn--primary" type="button" data-action="approve">覆核通過</button></div>
+          </div>
+          <div class="card" data-if="role!=checker"><p class="mr-muted" style="font-size:var(--text-sm)">此案件由覆核人員處理，經辦僅能檢視。</p></div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ================= 卡控解控單據（與 A 版相同） ================= -->
+    <div data-if="screen=doc&doc=unlock" data-screen-view data-render="unlockDoc"></div>
+
+    <!-- ================= 會員明細 ================= -->
+    <div data-if="screen=detail" data-screen-view>
+      <div data-render="detailHead"></div>
+      <div class="ms-tabs" role="tablist" aria-label="會員類型">
+        <button type="button" role="tab" data-set="dtab=personal">個人會員</button>
+        <button type="button" role="tab" data-set="dtab=family;fam=none">家庭會員</button>
+      </div>
+      <div data-render="detail"></div>
+    </div>
+
+    <!-- ================= 設計說明 ================= -->
+    <aside class="mr-note" data-if="notes=on&screen=main">
+      <h2>B 版設計說明・分步聚焦（抽屜、分組、側欄）</h2>
+      <ul>
+        <li>會員查詢：點列從右側滑出快速檢視（等級、提醒、進度、資格檢核），可用「上一位／下一位」連續瀏覽，需要時再進「完整明細」。適合逐筆檢視名單。</li>
+        <li>異動歷程：主表只留 6 個判讀欄位（顧客、日期、類型、前後等級、原因、來源），其餘 AuM／LuM／貢獻、上傳資訊點列展開，避免 18 欄的寬表。</li>
+        <li>分行看不到「名單上傳」分頁；異動歷程依權限表隱藏欄位。</li>
+      </ul>
+    </aside>
+    <aside class="mr-note" data-if="notes=on&screen=doc&doc=upload">
+      <h2>上傳單據說明（B：三步驟）</h2>
+      <ul>
+        <li>上傳檔案 → 檢核結果 → 確認送出。檢核結果左側是「問題清單」，按訊息分組並標示嚴重度，點一組右邊只顯示那幾筆；適合一次修一類錯誤再重新上傳。</li>
+        <li>預覽唯讀；待選擇（CIP 重號、同檔重複）在列上選擇即可。</li>
+        <li>提醒不跳彈窗：第三步把提醒列在頁面上並要求勾選確認，紀錄附在案件上，覆核側欄看得到。</li>
+        <li>與 A 版共用 icrm-file-drop、icrm-check-cell；問題清單（ms-issues）若只有 B 版採用，先留在頁面內。</li>
+      </ul>
+    </aside>
+    <aside class="mr-note" data-if="notes=on&screen=detail">
+      <h2>會員明細說明（B：解說式）</h2>
+      <ul>
+        <li>頭條一句話回答「為什麼是這個等級、還差多少」，下方接進度條與升降提醒。</li>
+        <li>資格檢核改成條件清單：升等條件（任一達成）、保級條件（任一達成即不降等），每條附實際值，比單看達成率直觀。</li>
+        <li>右側放這位顧客的異動時間軸，可跳到完整異動歷程。</li>
+      </ul>
+    </aside>
+  </main>
+  </div>
+
+  <div data-render="drawer" data-if="screen=main&tab=query"></div>
+</body>
+</html>

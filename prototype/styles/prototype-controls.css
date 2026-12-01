@@ -1,0 +1,75 @@
+/* ==========================================================================
+   原型狀態切換列：只用於 prototype 檢視不同狀態，不屬於正式 UI
+   ========================================================================== */
+
+.proto-controls {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  max-width: calc(100% - 32px);
+  padding: 8px 12px;
+  border-radius: var(--radius-lg);
+  background: rgba(23, 32, 28, 0.88);
+  color: #dfe9e4;
+  font-size: var(--text-xs);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(6px);
+}
+
+.proto-controls__title {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--green-200);
+}
+
+.proto-controls__group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.proto-controls__group > span {
+  margin-right: 4px;
+  color: #9fb3aa;
+}
+
+.proto-controls label {
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+  user-select: none;
+}
+
+.proto-controls label:hover {
+  border-color: var(--green-300);
+}
+
+.proto-controls__link {
+  color: #9fb3aa;
+  text-decoration: none;
+}
+
+.proto-controls__link:hover {
+  color: #fff;
+}
+
+/* 已選取的切換按鈕：對應前方 sr-only input 的 id */
+body:has(#proto-valid-ok:checked) label[for="proto-valid-ok"],
+body:has(#proto-valid-fail:checked) label[for="proto-valid-fail"],
+body:has(#proto-conflict:checked) label[for="proto-conflict"],
+body:has(#proto-state-welcome:checked) label[for="proto-state-welcome"],
+body:has(#proto-state-chat:checked) label[for="proto-state-chat"],
+body:has(#proto-state-limited:checked) label[for="proto-state-limited"],
+body:has(#proto-loading:checked) label[for="proto-loading"],
+body:has(#proto-error:checked) label[for="proto-error"],
+body:has(#proto-areas:checked) label[for="proto-areas"] {
+  background: var(--green-500);
+  border-color: var(--green-500);
+  color: #fff;
+}

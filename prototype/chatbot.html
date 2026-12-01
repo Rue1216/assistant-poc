@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>顧問小幫手 — Prototype</title>
+  <script src="scripts/theme.js"></script>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/prototype-controls.css">
+  <link rel="stylesheet" href="styles/customer-360.css">
+  <link rel="stylesheet" href="styles/chatbot.css">
+</head>
+<body class="c360-page">
+
+  <!-- ===== 原型切換（不屬於正式 UI，Vue 版不實作） ===== -->
+  <input type="radio" name="proto-state" id="proto-state-welcome" class="sr-only">
+  <input type="radio" name="proto-state" id="proto-state-chat" class="sr-only" checked>
+  <input type="radio" name="proto-state" id="proto-state-limited" class="sr-only">
+  <input type="checkbox" id="proto-loading" class="sr-only">
+  <input type="checkbox" id="proto-error" class="sr-only">
+  <input type="checkbox" id="proto-areas" class="sr-only">
+  <aside class="proto-controls" aria-label="原型狀態切換">
+    <span class="proto-controls__title">原型狀態</span>
+    <div class="proto-controls__group">
+      <span>對話</span>
+      <label for="proto-state-welcome">初始</label>
+      <label for="proto-state-chat">對話中</label>
+      <label for="proto-state-limited">LIMITED 身分</label>
+    </div>
+    <div class="proto-controls__group">
+      <label for="proto-loading">查詢中</label>
+      <label for="proto-error">錯誤</label>
+    </div>
+    <div class="proto-controls__group">
+      <span>360</span>
+      <label for="proto-areas">區塊代號 A–M</label>
+    </div>
+    <a class="proto-controls__link" href="index.html">← 回目錄</a>
+  </aside>
+
+  <!-- 對話視窗開關（Vue 版由 store 控制） -->
+  <input type="checkbox" id="ai-open" class="sr-only" checked>
+
+  <!-- ===== 平台外殼（個人 360 頁不顯示左側選單） ===== -->
+  <header class="app-header">
+    <a class="app-header__brand" href="index.html"><span class="app-header__logo">✦</span>平台</a>
+    <div class="app-header__spacer"></div>
+    <button class="app-header__icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切換深色模式" aria-pressed="false">
+      <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <span class="app-header__divider" aria-hidden="true"></span>
+    <div class="app-header__user">
+      <span class="badge badge--info badge--plain">理專經辦</span>
+      <span class="app-header__user-name">fc.officer</span>
+      <span class="avatar">FC</span>
+    </div>
+  </header>
+
+  <!-- ===== 個人 360（平台既有頁面的替身） ===== -->
+  <!-- 版面（reference.md）：A 名片｜C AuM｜D LuM；B 經營（跨 3 列）｜E–M 3×3 卡片 -->
+  <main class="c360">
+    <div class="c360-topbar">
+      <a class="c360-back" href="#"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>返回顧客名單</a>
+      <nav class="breadcrumb" aria-label="麵包屑"><a href="#">顧客經營</a><span aria-hidden="true">/</span><span>個人 360</span></nav>
+      <span class="c360-topbar__time">資料更新 2026/10/20 08:00</span>
+    </div>
+
+    <div class="c360-grid">
+      <section class="card c360-a c360-namecard" data-area="A" aria-label="顧客名片">
+        <div class="c360-namecard__head">
+          <div class="c360-namecard__avatar" aria-hidden="true">王</div>
+          <div class="c360-namecard__who">
+            <div class="c360-namecard__name-row">
+              <h1 class="c360-namecard__name">王小明</h1>
+              <span class="badge badge--published badge--plain">菁英</span>
+            </div>
+            <span class="c360-namecard__id">C001・58 歲・往來 8 年</span>
+          </div>
+        </div>
+        <div class="c360-tags" aria-label="分群標籤">
+          <span class="c360-tag">退休規劃</span><span class="c360-tag">月配息偏好</span><span class="c360-tag">穩健型</span><span class="c360-tag c360-tag--muted">數位低使用</span>
+        </div>
+        <dl class="c360-kv">
+          <div><dt>所屬分行</dt><dd>信義分行</dd></div>
+          <div><dt>理財專員</dt><dd>fc.officer</dd></div>
+          <div><dt>風險屬性</dt><dd>穩健型</dd></div>
+          <div><dt>偏好管道</dt><dd>電話</dd></div>
+        </dl>
+        <div class="c360-namecard__actions">
+          <button class="btn btn--secondary btn--sm" type="button"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>基本資訊詳情</button>
+          <button class="btn btn--secondary btn--sm" type="button"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>互動紀錄</button>
+        </div>
+      </section>
+      <aside class="card c360-b c360-ops" data-area="B" aria-label="關鍵提醒與顧客經營">
+        <section class="c360-section">
+          <h2 class="c360-section__title">關鍵提醒<span class="c360-count">3</span></h2>
+          <ul class="alert-list">
+            <li class="alert-list__item alert-list__item--warn"><span class="alert-list__icon" aria-hidden="true">!</span><div><strong>定存 300 萬將於 11/15 到期</strong><span>剩 26 天，建議提前聯繫續約或資產配置</span></div></li>
+            <li class="alert-list__item"><span class="alert-list__icon" aria-hidden="true">i</span><div><strong>10 月下旬面談尚未排定</strong><span>10/02 電話中約定</span></div></li>
+            <li class="alert-list__item"><span class="alert-list__icon" aria-hidden="true">i</span><div><strong>KYC 將於 2026/12 到期</strong><span>需重新評估風險屬性</span></div></li>
+          </ul>
+        </section>
+
+        <section class="c360-section">
+          <h2 class="c360-section__title">專屬活動</h2>
+          <ul class="campaign-list">
+            <li><div><strong>退休金規劃講座</strong><span>10/26（六）14:00・信義分行</span></div><span class="badge badge--published">已報名</span></li>
+            <li><div><strong>月配息基金專案</strong><span>至 11/30</span></div><span class="badge badge--info">可推薦</span></li>
+            <li><div><strong>菁英年度健檢</strong><span>至 12/31</span></div><span class="badge badge--draft">未邀約</span></li>
+          </ul>
+        </section>
+
+        <section class="c360-section">
+          <h2 class="c360-section__title">經營洞見<span class="c360-section__hint">系統產生</span></h2>
+          <ul class="insight-list">
+            <li><strong>退休現金流需求明確</strong><span>詢問月配息商品，希望每月現金流約 3 萬</span></li>
+            <li><strong>存款占比偏高</strong><span>活存＋定存 51%，高於同客群平均 42%</span></li>
+            <li><strong>定存到期可轉配置</strong><span>海外債意圖 81 分，為資產類最強意圖</span></li>
+            <li><strong>適合電話經營</strong><span>客服／電話回應率最高，數位通路使用低</span></li>
+          </ul>
+        </section>
+      </aside>
+      <section class="card dash-card c360-c" data-area="C" aria-label="資產 AuM">
+        <header class="dash-card__head"><h2 class="dash-card__title">資產 AuM</h2><div class="seg" role="radiogroup" aria-label="比較對象">
+            <input class="sr-only" type="radio" name="aum-cmp" id="aum-cmp-self" checked><label for="aum-cmp-self">顧客</label>
+            <input class="sr-only" type="radio" name="aum-cmp" id="aum-cmp-group"><label for="aum-cmp-group">客群</label>
+            <input class="sr-only" type="radio" name="aum-cmp" id="aum-cmp-top"><label for="aum-cmp-top">Top 10%</label>
+          </div><span class="dash-card__meta">2026/10/19・萬元</span></header>
+        <div class="dash-card__body">
+          <div class="hero-num"><span class="hero-num__value">820</span><span class="hero-num__unit">萬元</span><span class="delta delta--up">較上季 +3.2%</span></div>
+          <div class="aum">
+            <div class="aum__chart"><svg class="chart chart--rings" viewBox="0 0 220 220" role="img" aria-label="資產配置：活存 14.6%、定存 36.6%、基金 30.5%、金融商品 9.8%、保險 6.1%、財金商品 2.4%"><path class="chart__track" d="M110,12 A98,98 0 1 1 12,110" stroke-width="10" pathLength="100"/><path class="chart__arc c1" d="M110,12 A98,98 0 1 1 12,110" stroke-width="10" pathLength="100" stroke-dasharray="36.5 100"><title>活存｜120 萬・14.6%</title></path><text class="chart__tick chart__tick--ring" x="104" y="16" text-anchor="end">活存</text><line class="chart__marker cmp cmp--group" x1="157.5" y1="187.6" x2="164.9" y2="199.5"><title>同客群平均｜活存 22%</title></line><line class="chart__marker cmp cmp--top" x1="194.1" y1="75.2" x2="207" y2="69.8"><title>客群 Top 10%｜活存 10%</title></line><path class="chart__track" d="M110,26 A84,84 0 1 1 26,110" stroke-width="10" pathLength="100"/><path class="chart__arc c2" d="M110,26 A84,84 0 1 1 26,110" stroke-width="10" pathLength="100" stroke-dasharray="91.5 100"><title>定存｜300 萬・36.6%</title></path><text class="chart__tick chart__tick--ring" x="104" y="30" text-anchor="end">定存</text><line class="chart__marker cmp cmp--group" x1="164.4" y1="164.4" x2="174.3" y2="174.3"><title>同客群平均｜定存 20%</title></line><line class="chart__marker cmp cmp--top" x1="185.5" y1="125" x2="199.3" y2="127.8"><title>客群 Top 10%｜定存 15%</title></line><path class="chart__track" d="M110,40 A70,70 0 1 1 40,110" stroke-width="10" pathLength="100"/><path class="chart__arc c3" d="M110,40 A70,70 0 1 1 40,110" stroke-width="10" pathLength="100" stroke-dasharray="76.3 100"><title>基金｜250 萬・30.5%</title></path><text class="chart__tick chart__tick--ring" x="104" y="44" text-anchor="end">基金</text><line class="chart__marker cmp cmp--group" x1="122.3" y1="171.8" x2="125" y2="185.5"><title>同客群平均｜基金 25%</title></line><line class="chart__marker cmp cmp--top" x1="85.9" y1="168.2" x2="80.5" y2="181.1"><title>客群 Top 10%｜基金 30%</title></line><path class="chart__track" d="M110,54 A56,56 0 1 1 54,110" stroke-width="10" pathLength="100"/><path class="chart__arc c4" d="M110,54 A56,56 0 1 1 54,110" stroke-width="10" pathLength="100" stroke-dasharray="24.5 100"><title>金融商品｜80 萬・9.8%</title></path><text class="chart__tick chart__tick--ring" x="104" y="58" text-anchor="end">金融商品</text><line class="chart__marker cmp cmp--group" x1="158.1" y1="119.6" x2="171.8" y2="122.3"><title>同客群平均｜金融商品 15%</title></line><line class="chart__marker cmp cmp--top" x1="119.6" y1="158.1" x2="122.3" y2="171.8"><title>客群 Top 10%｜金融商品 25%</title></line><path class="chart__track" d="M110,68 A42,42 0 1 1 68,110" stroke-width="10" pathLength="100"/><path class="chart__arc c5" d="M110,68 A42,42 0 1 1 68,110" stroke-width="10" pathLength="100" stroke-dasharray="15.3 100"><title>保險｜50 萬・6.1%</title></path><text class="chart__tick chart__tick--ring" x="104" y="72" text-anchor="end">保險</text><line class="chart__marker cmp cmp--group" x1="145" y1="108.6" x2="159" y2="108.1"><title>同客群平均｜保險 13%</title></line><line class="chart__marker cmp cmp--top" x1="144.6" y1="104.5" x2="158.4" y2="102.3"><title>客群 Top 10%｜保險 12%</title></line><path class="chart__track" d="M110,82 A28,28 0 1 1 82,110" stroke-width="10" pathLength="100"/><path class="chart__arc c6" d="M110,82 A28,28 0 1 1 82,110" stroke-width="10" pathLength="100" stroke-dasharray="6 100"><title>財金商品｜20 萬・2.4%</title></path><text class="chart__tick chart__tick--ring" x="104" y="86" text-anchor="end">財金商品</text><line class="chart__marker cmp cmp--group" x1="121.7" y1="92.5" x2="129.4" y2="80.9"><title>同客群平均｜財金商品 5%</title></line><line class="chart__marker cmp cmp--top" x1="127" y1="97.7" x2="138.3" y2="89.4"><title>客群 Top 10%｜財金商品 8%</title></line></svg>
+              <p class="aum__scale">圓弧滿格 = 40%<span class="cmp cmp--group cmp--top">・<i class="aum__tick" aria-hidden="true"></i>比較基準</span></p>
+            </div>
+            <table class="aum-table">
+              <thead><tr><th scope="col">項目</th><th scope="col">金額</th><th scope="col">佔比</th><th scope="col" class="cmp cmp--group">客群</th><th scope="col" class="cmp cmp--top">Top 10%</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="legend__swatch c1"></span>活存</th><td>120</td><td>14.6%</td><td class="cmp cmp--group">22%<small>−7.4</small></td><td class="cmp cmp--top">10%<small>+4.6</small></td></tr>
+                <tr><th scope="row"><span class="legend__swatch c2"></span>定存</th><td>300</td><td>36.6%</td><td class="cmp cmp--group">20%<small>+16.6</small></td><td class="cmp cmp--top">15%<small>+21.6</small></td></tr>
+                <tr><th scope="row"><span class="legend__swatch c3"></span>基金</th><td>250</td><td>30.5%</td><td class="cmp cmp--group">25%<small>+5.5</small></td><td class="cmp cmp--top">30%<small>+0.5</small></td></tr>
+                <tr><th scope="row"><span class="legend__swatch c4"></span>金融商品</th><td>80</td><td>9.8%</td><td class="cmp cmp--group">15%<small>−5.2</small></td><td class="cmp cmp--top">25%<small>−15.2</small></td></tr>
+                <tr><th scope="row"><span class="legend__swatch c5"></span>保險</th><td>50</td><td>6.1%</td><td class="cmp cmp--group">13%<small>−6.9</small></td><td class="cmp cmp--top">12%<small>−5.9</small></td></tr>
+                <tr><th scope="row"><span class="legend__swatch c6"></span>財金商品</th><td>20</td><td>2.4%</td><td class="cmp cmp--group">5%<small>−2.6</small></td><td class="cmp cmp--top">8%<small>−5.6</small></td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">合計</th><td>820</td><td>100%</td><td class="cmp cmp--group">100%</td><td class="cmp cmp--top">100%</td></tr></tfoot>
+            </table>
+          </div></div>
+      </section>
+      <section class="card dash-card c360-d" data-area="D" aria-label="負債 LuM＋信用卡">
+        <header class="dash-card__head"><h2 class="dash-card__title">負債 LuM＋信用卡</h2><span class="dash-card__meta">2026/10/19・萬元</span></header>
+        <div class="dash-card__body">
+          <div class="hero-num"><span class="hero-num__value">682</span><span class="hero-num__unit">萬元</span><span class="delta">負債／資產 0.83</span></div>
+          <div class="stack" role="img" aria-label="房貸・購置 76.2%、房貸・周轉 8.8%、副擔保 5.9%、信貸 5.1%、金融資產融資 2.2%、信用卡已使用 1.8%">
+            <span class="stack__seg c1" style="flex-basis:76.2%" title="房貸・購置 76.2%｜520 萬"></span><span class="stack__seg c2" style="flex-basis:8.8%" title="房貸・周轉 8.8%｜60 萬"></span><span class="stack__seg c3" style="flex-basis:5.9%" title="副擔保 5.9%｜40 萬"></span><span class="stack__seg c4" style="flex-basis:5.1%" title="信貸 5.1%｜35 萬"></span><span class="stack__seg c5" style="flex-basis:2.2%" title="金融資產融資 2.2%｜15 萬"></span><span class="stack__seg c6" style="flex-basis:1.8%" title="信用卡已使用 1.8%｜12 萬"></span>
+          </div>
+          <ul class="legend legend--table">
+            <li><span class="legend__swatch c1"></span>房貸・購置<span class="legend__pct">76.2%</span><strong>520 萬</strong></li>
+            <li><span class="legend__swatch c2"></span>房貸・周轉<span class="legend__pct">8.8%</span><strong>60 萬</strong></li>
+            <li><span class="legend__swatch c3"></span>副擔保<span class="legend__pct">5.9%</span><strong>40 萬</strong></li>
+            <li><span class="legend__swatch c4"></span>信貸<span class="legend__pct">5.1%</span><strong>35 萬</strong></li>
+            <li><span class="legend__swatch c5"></span>金融資產融資<span class="legend__pct">2.2%</span><strong>15 萬</strong></li>
+            <li><span class="legend__swatch c6"></span>信用卡已使用<span class="legend__pct">1.8%</span><strong>12 萬</strong></li>
+          </ul>
+          <div class="meter" title="信用卡已使用 12 萬／額度 30 萬">
+            <div class="meter__head"><span>信用卡額度使用</span><strong>12 / 30 萬・40%</strong></div>
+            <span class="meter__track"><span class="meter__bar" style="width:40%"></span></span>
+          </div></div>
+      </section>
+      <section class="card dash-card c360-e" data-area="E" aria-label="會員等級">
+        <header class="dash-card__head"><h2 class="dash-card__title">會員等級</h2><span class="dash-card__meta">依 AuM 判定</span></header>
+        <div class="dash-card__body">
+          <ol class="tier" aria-label="會員等級：目前為菁英">
+            <li class="tier__step is-done"><span class="tier__dot" aria-hidden="true"></span><strong>無</strong><span>—</span></li>
+            <li class="tier__step is-done"><span class="tier__dot" aria-hidden="true"></span><strong>新富</strong><span>100 萬</span></li>
+            <li class="tier__step is-current" aria-current="step"><span class="tier__dot" aria-hidden="true"></span><strong>菁英</strong><span>300 萬</span></li>
+            <li class="tier__step"><span class="tier__dot" aria-hidden="true"></span><strong>登峰</strong><span>1,000 萬</span></li>
+            <li class="tier__step"><span class="tier__dot" aria-hidden="true"></span><strong>私銀</strong><span>3,000 萬</span></li>
+            <span class="tier__fill" style="--tier-progress:68.5%" aria-hidden="true"></span>
+          </ol>
+          <p class="tier__next">距 <strong>登峰</strong> 尚差 AuM <strong>180 萬</strong>（門檻 1,000 萬，目前 820 萬）</p>
+          <div class="perks">
+            <div><h3>目前權益・菁英</h3><ul><li>專屬理專服務</li><li>跨行轉帳免費 10 次／月</li><li>理財講座優先報名</li></ul></div>
+            <div><h3>升等後・登峰</h3><ul><li>基金申購手續費 5 折</li><li>機場貴賓室 4 次／年</li><li>年度健康檢查</li></ul></div>
+          </div></div>
+      </section>
+      <section class="card dash-card c360-f" data-area="F" aria-label="財富潛力">
+        <header class="dash-card__head"><h2 class="dash-card__title">財富潛力</h2><span class="dash-card__meta">PR 值・同客群比較</span></header>
+        <div class="dash-card__body"><svg class="chart chart--radar" viewBox="0 0 340 250" role="img" aria-label="財富潛力：本顧客 與 同客群平均"><polygon class="chart__grid" points="170,107.5 186.9,117.3 186.9,136.8 170,146.5 153.1,136.8 153.1,117.3"/><polygon class="chart__grid" points="170,88 203.8,107.5 203.8,146.5 170,166 136.2,146.5 136.2,107.5"/><polygon class="chart__grid" points="170,68.5 220.7,97.8 220.7,156.3 170,185.5 119.3,156.3 119.3,97.8"/><polygon class="chart__grid" points="170,49 237.5,88 237.5,166 170,205 102.5,166 102.5,88"/><line class="chart__grid" x1="170" y1="127" x2="170" y2="49"/><text class="chart__tick" x="170" y="35" text-anchor="middle">年收入</text><line class="chart__grid" x1="170" y1="127" x2="237.5" y2="88"/><text class="chart__tick" x="247.9" y="86" text-anchor="start">綜所稅</text><line class="chart__grid" x1="170" y1="127" x2="237.5" y2="166"/><text class="chart__tick" x="247.9" y="176" text-anchor="start">信用卡額度</text><line class="chart__grid" x1="170" y1="127" x2="170" y2="205"/><text class="chart__tick" x="170" y="227" text-anchor="middle">年度刷卡金額</text><line class="chart__grid" x1="170" y1="127" x2="102.5" y2="166"/><text class="chart__tick" x="92.1" y="176" text-anchor="end">不動產估值</text><line class="chart__grid" x1="170" y1="127" x2="102.5" y2="88"/><text class="chart__tick" x="92.1" y="80" text-anchor="end">股利</text><g class="chart__series s2"><polygon class="chart__area" points="170,84.1 203.8,107.5 203.8,146.5 170,166 129.5,150.4 139.6,109.5"/><circle class="chart__dot" cx="170" cy="84.1" r="4"><title>同客群平均｜年收入：55</title></circle><circle class="chart__dot" cx="203.8" cy="107.5" r="4"><title>同客群平均｜綜所稅：50</title></circle><circle class="chart__dot" cx="203.8" cy="146.5" r="4"><title>同客群平均｜信用卡額度：50</title></circle><circle class="chart__dot" cx="170" cy="166" r="4"><title>同客群平均｜年度刷卡金額：50</title></circle><circle class="chart__dot" cx="129.5" cy="150.4" r="4"><title>同客群平均｜不動產估值：60</title></circle><circle class="chart__dot" cx="139.6" cy="109.5" r="4"><title>同客群平均｜股利：45</title></circle></g><g class="chart__series s1"><polygon class="chart__area" points="170,70.8 213.9,101.7 207.2,148.5 170,158.2 112.6,160.1 129.5,103.6"/><circle class="chart__dot" cx="170" cy="70.8" r="4"><title>本顧客｜年收入：72（180 萬）</title></circle><circle class="chart__dot" cx="213.9" cy="101.7" r="4"><title>本顧客｜綜所稅：65（12 萬）</title></circle><circle class="chart__dot" cx="207.2" cy="148.5" r="4"><title>本顧客｜信用卡額度：55（30 萬）</title></circle><circle class="chart__dot" cx="170" cy="158.2" r="4"><title>本顧客｜年度刷卡金額：40（36 萬）</title></circle><circle class="chart__dot" cx="112.6" cy="160.1" r="4"><title>本顧客｜不動產估值：85（2,400 萬）</title></circle><circle class="chart__dot" cx="129.5" cy="103.6" r="4"><title>本顧客｜股利：60（8 萬）</title></circle></g></svg><ul class="legend"><li><span class="legend__swatch s1"></span>本顧客</li><li><span class="legend__swatch s2"></span>同客群平均</li></ul></div>
+      </section>
+      <section class="card dash-card c360-g" data-area="G" aria-label="產品結構">
+        <header class="dash-card__head"><h2 class="dash-card__title">產品結構</h2><span class="dash-card__meta">本顧客 vs 客群</span></header>
+        <div class="dash-card__body">
+          <div class="kpi">
+            <span class="kpi__label">理財顧客存量收益率</span>
+            <span class="kpi__value">1.86%</span>
+            <span class="kpi__cmp">客群 1.42%・<strong>+0.44 pp</strong></span>
+          </div>
+          <ul class="gbars" aria-label="存貸比、活存比、理財 AuM 比：本顧客與客群">
+            <li><span class="gbars__label">存貸比</span><span class="gbars__bars"><span class="gbars__row" title="本顧客｜存貸比 62%"><span class="gbars__bar s1" style="width:62%"></span><span class="gbars__value">62%</span></span><span class="gbars__row" title="客群｜存貸比 48%"><span class="gbars__bar s2" style="width:48%"></span><span class="gbars__value">48%</span></span></span></li>
+            <li><span class="gbars__label">活存比</span><span class="gbars__bars"><span class="gbars__row" title="本顧客｜活存比 29%"><span class="gbars__bar s1" style="width:29%"></span><span class="gbars__value">29%</span></span><span class="gbars__row" title="客群｜活存比 45%"><span class="gbars__bar s2" style="width:45%"></span><span class="gbars__value">45%</span></span></span></li>
+            <li><span class="gbars__label">理財 AuM 比</span><span class="gbars__bars"><span class="gbars__row" title="本顧客｜理財 AuM 比 49%"><span class="gbars__bar s1" style="width:49%"></span><span class="gbars__value">49%</span></span><span class="gbars__row" title="客群｜理財 AuM 比 38%"><span class="gbars__bar s2" style="width:38%"></span><span class="gbars__value">38%</span></span></span></li>
+          </ul>
+          <ul class="legend"><li><span class="legend__swatch s1"></span>本顧客</li><li><span class="legend__swatch s2"></span>客群</li></ul></div>
+      </section>
+      <section class="card dash-card c360-h" data-area="H" aria-label="資產類產品意圖">
+        <header class="dash-card__head"><h2 class="dash-card__title">資產類產品意圖</h2><span class="dash-card__meta">意圖分數 0–100</span></header>
+        <div class="dash-card__body"><svg class="chart chart--radar" viewBox="0 0 340 250" role="img" aria-label="資產類產品意圖，最強為海外債 81 分"><polygon class="chart__grid" points="170,107.5 186.9,117.3 186.9,136.8 170,146.5 153.1,136.8 153.1,117.3"/><polygon class="chart__grid" points="170,88 203.8,107.5 203.8,146.5 170,166 136.2,146.5 136.2,107.5"/><polygon class="chart__grid" points="170,68.5 220.7,97.8 220.7,156.3 170,185.5 119.3,156.3 119.3,97.8"/><polygon class="chart__grid" points="170,49 237.5,88 237.5,166 170,205 102.5,166 102.5,88"/><line class="chart__grid" x1="170" y1="127" x2="170" y2="49"/><text class="chart__tick" x="170" y="35" text-anchor="middle">債券型基金</text><line class="chart__grid" x1="170" y1="127" x2="237.5" y2="88"/><text class="chart__tick" x="247.9" y="86" text-anchor="start">股票型基金</text><line class="chart__grid" x1="170" y1="127" x2="237.5" y2="166"/><text class="chart__tick" x="247.9" y="176" text-anchor="start">平衡型基金</text><line class="chart__grid" x1="170" y1="127" x2="170" y2="205"/><text class="chart__tick" x="170" y="227" text-anchor="middle">儲蓄型保險</text><line class="chart__grid" x1="170" y1="127" x2="102.5" y2="166"/><text class="chart__tick" x="92.1" y="176" text-anchor="end">保障型保險</text><line class="chart__grid" x1="170" y1="127" x2="102.5" y2="88"/><text class="chart__tick chart__tick--hl" x="92.1" y="80" text-anchor="end">海外債</text><g class="chart__series s1"><polygon class="chart__area" points="170,78.6 188.9,116.1 207.2,148.5 170,164.4 146.4,140.7 115.3,95.4"/><circle class="chart__dot" cx="170" cy="78.6" r="4"><title>意圖分數｜債券型基金：62</title></circle><circle class="chart__dot" cx="188.9" cy="116.1" r="4"><title>意圖分數｜股票型基金：28</title></circle><circle class="chart__dot" cx="207.2" cy="148.5" r="4"><title>意圖分數｜平衡型基金：55</title></circle><circle class="chart__dot" cx="170" cy="164.4" r="4"><title>意圖分數｜儲蓄型保險：48</title></circle><circle class="chart__dot" cx="146.4" cy="140.7" r="4"><title>意圖分數｜保障型保險：35</title></circle><circle class="chart__dot chart__dot--hl" cx="115.3" cy="95.4" r="6"><title>意圖分數｜海外債：81</title></circle></g></svg><p class="intent-top"><span class="intent-top__dot" aria-hidden="true"></span>最強意圖<strong>海外債 81</strong><span>次強：債券型基金 62</span></p></div>
+      </section>
+      <section class="card dash-card c360-i" data-area="I" aria-label="負債與外匯類產品意圖">
+        <header class="dash-card__head"><h2 class="dash-card__title">負債與外匯類產品意圖</h2><span class="dash-card__meta">需求強度 0–100</span></header>
+        <div class="dash-card__body"><svg class="chart chart--radar" viewBox="0 0 340 250" role="img" aria-label="負債與外匯類產品意圖，最強為外匯美元 70 分"><polygon class="chart__grid" points="170,107.5 186.9,117.3 186.9,136.8 170,146.5 153.1,136.8 153.1,117.3"/><polygon class="chart__grid" points="170,88 203.8,107.5 203.8,146.5 170,166 136.2,146.5 136.2,107.5"/><polygon class="chart__grid" points="170,68.5 220.7,97.8 220.7,156.3 170,185.5 119.3,156.3 119.3,97.8"/><polygon class="chart__grid" points="170,49 237.5,88 237.5,166 170,205 102.5,166 102.5,88"/><line class="chart__grid" x1="170" y1="127" x2="170" y2="49"/><text class="chart__tick chart__tick--hl" x="170" y="35" text-anchor="middle">外匯・美元</text><line class="chart__grid" x1="170" y1="127" x2="237.5" y2="88"/><text class="chart__tick" x="247.9" y="86" text-anchor="start">外匯・日圓</text><line class="chart__grid" x1="170" y1="127" x2="237.5" y2="166"/><text class="chart__tick" x="247.9" y="176" text-anchor="start">信貸</text><line class="chart__grid" x1="170" y1="127" x2="170" y2="205"/><text class="chart__tick" x="170" y="227" text-anchor="middle">房貸周轉金</text><line class="chart__grid" x1="170" y1="127" x2="102.5" y2="166"/><text class="chart__tick" x="92.1" y="176" text-anchor="end">SB</text><line class="chart__grid" x1="170" y1="127" x2="102.5" y2="88"/><text class="chart__tick" x="92.1" y="80" text-anchor="end">信用卡分期</text><g class="chart__series s1"><polygon class="chart__area" points="170,72.4 198.4,110.6 182.2,134 170,169.9 155.1,135.6 149.7,115.3"/><circle class="chart__dot chart__dot--hl" cx="170" cy="72.4" r="6"><title>需求強度｜外匯・美元：70</title></circle><circle class="chart__dot" cx="198.4" cy="110.6" r="4"><title>需求強度｜外匯・日圓：42</title></circle><circle class="chart__dot" cx="182.2" cy="134" r="4"><title>需求強度｜信貸：18</title></circle><circle class="chart__dot" cx="170" cy="169.9" r="4"><title>需求強度｜房貸周轉金：55</title></circle><circle class="chart__dot" cx="155.1" cy="135.6" r="4"><title>需求強度｜SB：22</title></circle><circle class="chart__dot" cx="149.7" cy="115.3" r="4"><title>需求強度｜信用卡分期：30</title></circle></g></svg><p class="intent-top"><span class="intent-top__dot" aria-hidden="true"></span>最強需求<strong>外匯・美元 70</strong><span>次強：房貸周轉金 55</span></p></div>
+      </section>
+      <section class="card dash-card c360-j" data-area="J" aria-label="帳戶往來深度">
+        <header class="dash-card__head"><h2 class="dash-card__title">帳戶往來深度</h2><span class="dash-card__meta">近 6 個月</span></header>
+        <div class="dash-card__body"><svg class="chart chart--radar" viewBox="0 0 340 250" role="img" aria-label="帳戶往來深度：本顧客 與 同客群平均"><polygon class="chart__grid" points="170,107.5 188.5,121 181.5,142.8 158.5,142.8 151.5,121"/><polygon class="chart__grid" points="170,88 207.1,114.9 192.9,158.6 147.1,158.6 132.9,114.9"/><polygon class="chart__grid" points="170,68.5 225.6,108.9 204.4,174.3 135.6,174.3 114.4,108.9"/><polygon class="chart__grid" points="170,49 244.2,102.9 215.8,190.1 124.2,190.1 95.8,102.9"/><line class="chart__grid" x1="170" y1="127" x2="170" y2="49"/><text class="chart__tick" x="170" y="35" text-anchor="middle">大額淨流出入</text><line class="chart__grid" x1="170" y1="127" x2="244.2" y2="102.9"/><text class="chart__tick" x="255.6" y="103.2" text-anchor="start">房貸自扣與還款</text><line class="chart__grid" x1="170" y1="127" x2="215.8" y2="190.1"/><text class="chart__tick" x="222.9" y="209.8" text-anchor="start">證券自扣與交易</text><line class="chart__grid" x1="170" y1="127" x2="124.2" y2="190.1"/><text class="chart__tick" x="117.1" y="209.8" text-anchor="end">公共事業費自扣</text><line class="chart__grid" x1="170" y1="127" x2="95.8" y2="102.9"/><text class="chart__tick" x="84.4" y="103.2" text-anchor="end">信貸自扣與還款</text><g class="chart__series s2"><polygon class="chart__area" points="170,88 214.5,112.5 190.6,155.4 144.8,161.7 144,118.6"/><circle class="chart__dot" cx="170" cy="88" r="4"><title>同客群平均｜大額淨流出入：50</title></circle><circle class="chart__dot" cx="214.5" cy="112.5" r="4"><title>同客群平均｜房貸自扣與還款：60</title></circle><circle class="chart__dot" cx="190.6" cy="155.4" r="4"><title>同客群平均｜證券自扣與交易：45</title></circle><circle class="chart__dot" cx="144.8" cy="161.7" r="4"><title>同客群平均｜公共事業費自扣：55</title></circle><circle class="chart__dot" cx="144" cy="118.6" r="4"><title>同客群平均｜信貸自扣與還款：35</title></circle></g><g class="chart__series s1"><polygon class="chart__area" points="170,95.8 236.8,105.3 199.8,168 133.3,177.5 147.7,119.8"/><circle class="chart__dot" cx="170" cy="95.8" r="4"><title>本顧客｜大額淨流出入：40</title></circle><circle class="chart__dot" cx="236.8" cy="105.3" r="4"><title>本顧客｜房貸自扣與還款：90</title></circle><circle class="chart__dot" cx="199.8" cy="168" r="4"><title>本顧客｜證券自扣與交易：65</title></circle><circle class="chart__dot" cx="133.3" cy="177.5" r="4"><title>本顧客｜公共事業費自扣：80</title></circle><circle class="chart__dot" cx="147.7" cy="119.8" r="4"><title>本顧客｜信貸自扣與還款：30</title></circle></g></svg><ul class="legend"><li><span class="legend__swatch s1"></span>本顧客</li><li><span class="legend__swatch s2"></span>同客群平均</li></ul><p class="dash-verdict"><span class="badge badge--published badge--plain">主要往來帳戶</span>房貸與公共事業費皆由本行自扣，黏著度高</p></div>
+      </section>
+      <section class="card dash-card c360-k" data-area="K" aria-label="消費行為與場景">
+        <header class="dash-card__head"><h2 class="dash-card__title">消費行為與場景</h2><span class="dash-card__meta">近 3 個月・佔比指數</span></header>
+        <div class="dash-card__body"><svg class="chart chart--radar" viewBox="0 0 340 250" role="img" aria-label="消費行為與場景（近 3 個月）"><polygon class="chart__grid" points="170,107.5 182.5,112.1 189.2,123.6 186.9,136.8 176.7,145.3 163.3,145.3 153.1,136.8 150.8,123.6 157.5,112.1"/><polygon class="chart__grid" points="170,88 195.1,97.1 208.4,120.2 203.8,146.5 183.3,163.6 156.7,163.6 136.2,146.5 131.6,120.2 144.9,97.1"/><polygon class="chart__grid" points="170,68.5 207.6,82.2 227.6,116.8 220.7,156.3 190,182 150,182 119.3,156.3 112.4,116.8 132.4,82.2"/><polygon class="chart__grid" points="170,49 220.1,67.2 246.8,113.5 237.5,166 196.7,200.3 143.3,200.3 102.5,166 93.2,113.5 119.9,67.2"/><line class="chart__grid" x1="170" y1="127" x2="170" y2="49"/><text class="chart__tick" x="170" y="35" text-anchor="middle">生活繳費</text><line class="chart__grid" x1="170" y1="127" x2="220.1" y2="67.2"/><text class="chart__tick" x="227.9" y="56.1" text-anchor="start">美食餐飲</text><line class="chart__grid" x1="170" y1="127" x2="246.8" y2="113.5"/><text class="chart__tick" x="258.6" y="115.4" text-anchor="start">網購</text><line class="chart__grid" x1="170" y1="127" x2="237.5" y2="166"/><text class="chart__tick" x="247.9" y="176" text-anchor="start">3C電信</text><line class="chart__grid" x1="170" y1="127" x2="196.7" y2="200.3"/><text class="chart__tick" x="200.8" y="221.6" text-anchor="start">保險投資</text><line class="chart__grid" x1="170" y1="127" x2="143.3" y2="200.3"/><text class="chart__tick" x="139.2" y="221.6" text-anchor="end">App及小額支付</text><line class="chart__grid" x1="170" y1="127" x2="102.5" y2="166"/><text class="chart__tick" x="92.1" y="176" text-anchor="end">休閒旅遊</text><line class="chart__grid" x1="170" y1="127" x2="93.2" y2="113.5"/><text class="chart__tick" x="81.4" y="115.4" text-anchor="end">百貨購物</text><line class="chart__grid" x1="170" y1="127" x2="119.9" y2="67.2"/><text class="chart__tick" x="112.1" y="56.1" text-anchor="end">其他</text><g class="chart__series s1"><polygon class="chart__area" points="170,72.4 197.6,94.1 189.2,123.6 190.3,138.7 190,182 166,138 129.5,150.4 135.4,120.9 160,115"/><circle class="chart__dot" cx="170" cy="72.4" r="4"><title>本顧客｜生活繳費：70</title></circle><circle class="chart__dot" cx="197.6" cy="94.1" r="4"><title>本顧客｜美食餐飲：55</title></circle><circle class="chart__dot" cx="189.2" cy="123.6" r="4"><title>本顧客｜網購：25</title></circle><circle class="chart__dot" cx="190.3" cy="138.7" r="4"><title>本顧客｜3C電信：30</title></circle><circle class="chart__dot" cx="190" cy="182" r="4"><title>本顧客｜保險投資：75</title></circle><circle class="chart__dot" cx="166" cy="138" r="4"><title>本顧客｜App及小額支付：15</title></circle><circle class="chart__dot" cx="129.5" cy="150.4" r="4"><title>本顧客｜休閒旅遊：60</title></circle><circle class="chart__dot" cx="135.4" cy="120.9" r="4"><title>本顧客｜百貨購物：45</title></circle><circle class="chart__dot" cx="160" cy="115" r="4"><title>本顧客｜其他：20</title></circle></g></svg><div class="persona"><span class="persona__label">消費族群</span><span class="c360-tag">穩健居家型</span><span class="c360-tag">保障規劃族</span><span class="c360-tag">旅遊休閒</span></div></div>
+      </section>
+      <section class="card dash-card c360-l" data-area="L" aria-label="通路行為">
+        <header class="dash-card__head"><h2 class="dash-card__title">通路行為</h2><span class="dash-card__meta">近 6 個月</span></header>
+        <div class="dash-card__body"><svg class="chart chart--radar" viewBox="0 0 340 250" role="img" aria-label="通路行為：使用頻率 與 回應率"><polygon class="chart__grid" points="170,107.5 185.2,114.8 189,131.3 178.5,144.6 161.5,144.6 151,131.3 154.8,114.8"/><polygon class="chart__grid" points="170,88 200.5,102.7 208,135.7 186.9,162.1 153.1,162.1 132,135.7 139.5,102.7"/><polygon class="chart__grid" points="170,68.5 215.7,90.5 227,140 195.4,179.7 144.6,179.7 113,140 124.3,90.5"/><polygon class="chart__grid" points="170,49 231,78.4 246,144.4 203.8,197.3 136.2,197.3 94,144.4 109,78.4"/><line class="chart__grid" x1="170" y1="127" x2="170" y2="49"/><text class="chart__tick" x="170" y="35" text-anchor="middle">分行</text><line class="chart__grid" x1="170" y1="127" x2="231" y2="78.4"/><text class="chart__tick" x="240.4" y="68.9" text-anchor="start">ATM</text><line class="chart__grid" x1="170" y1="127" x2="246" y2="144.4"/><text class="chart__tick" x="257.7" y="151" text-anchor="start">行銀</text><line class="chart__grid" x1="170" y1="127" x2="203.8" y2="197.3"/><text class="chart__tick" x="209" y="218.1" text-anchor="start">網銀</text><line class="chart__grid" x1="170" y1="127" x2="136.2" y2="197.3"/><text class="chart__tick" x="131" y="218.1" text-anchor="end">Wallet</text><line class="chart__grid" x1="170" y1="127" x2="94" y2="144.4"/><text class="chart__tick" x="82.3" y="151" text-anchor="end">客服</text><line class="chart__grid" x1="170" y1="127" x2="109" y2="78.4"/><text class="chart__tick" x="99.6" y="68.9" text-anchor="end">Line</text><g class="chart__series s2"><polygon class="chart__area" points="170,72.4 173,124.6 181.4,129.6 170,127 168.3,130.5 109.2,140.9 151.7,112.4"/><circle class="chart__dot" cx="170" cy="72.4" r="4"><title>回應率｜分行：70</title></circle><circle class="chart__dot" cx="173" cy="124.6" r="4"><title>回應率｜ATM：5</title></circle><circle class="chart__dot" cx="181.4" cy="129.6" r="4"><title>回應率｜行銀：15</title></circle><circle class="chart__dot" cx="170" cy="127" r="4"><title>回應率｜網銀：0</title></circle><circle class="chart__dot" cx="168.3" cy="130.5" r="4"><title>回應率｜Wallet：5</title></circle><circle class="chart__dot" cx="109.2" cy="140.9" r="4"><title>回應率｜客服：80</title></circle><circle class="chart__dot" cx="151.7" cy="112.4" r="4"><title>回應率｜Line：30</title></circle></g><g class="chart__series s1"><polygon class="chart__area" points="170,60.7 194.4,107.5 185.2,130.5 171.7,130.5 166.6,134 116.8,139.1 148.7,110"/><circle class="chart__dot" cx="170" cy="60.7" r="4"><title>使用頻率｜分行：85</title></circle><circle class="chart__dot" cx="194.4" cy="107.5" r="4"><title>使用頻率｜ATM：40</title></circle><circle class="chart__dot" cx="185.2" cy="130.5" r="4"><title>使用頻率｜行銀：20</title></circle><circle class="chart__dot" cx="171.7" cy="130.5" r="4"><title>使用頻率｜網銀：5</title></circle><circle class="chart__dot" cx="166.6" cy="134" r="4"><title>使用頻率｜Wallet：10</title></circle><circle class="chart__dot" cx="116.8" cy="139.1" r="4"><title>使用頻率｜客服：70</title></circle><circle class="chart__dot" cx="148.7" cy="110" r="4"><title>使用頻率｜Line：35</title></circle></g></svg><ul class="legend"><li><span class="legend__swatch s1"></span>使用頻率</li><li><span class="legend__swatch s2"></span>回應率</li></ul><p class="dash-verdict">最常使用 <strong>分行</strong>・最有回應 <strong>客服（電話）</strong></p></div>
+      </section>
+      <section class="card dash-card c360-m" data-area="M" aria-label="數位行為">
+        <header class="dash-card__head"><h2 class="dash-card__title">數位行為</h2><span class="dash-card__meta">近 6 個月・同客群比較</span></header>
+        <div class="dash-card__body"><svg class="chart chart--radar" viewBox="0 0 340 230" role="img" aria-label="數位行為：本顧客 與 同客群平均"><polygon class="chart__grid" points="170,97.5 189.5,117 170,136.5 150.5,117"/><polygon class="chart__grid" points="170,78 209,117 170,156 131,117"/><polygon class="chart__grid" points="170,58.5 228.5,117 170,175.5 111.5,117"/><polygon class="chart__grid" points="170,39 248,117 170,195 92,117"/><line class="chart__grid" x1="170" y1="117" x2="170" y2="39"/><text class="chart__tick" x="170" y="25" text-anchor="middle">數位活動響應率</text><line class="chart__grid" x1="170" y1="117" x2="248" y2="117"/><text class="chart__tick" x="260" y="121" text-anchor="start">線上登入次數</text><line class="chart__grid" x1="170" y1="117" x2="170" y2="195"/><text class="chart__tick" x="170" y="217" text-anchor="middle">線上交易次數</text><line class="chart__grid" x1="170" y1="117" x2="92" y2="117"/><text class="chart__tick" x="80" y="121" text-anchor="end">數位收入</text><g class="chart__series s2"><polygon class="chart__area" points="170,78 216.8,117 170,152.1 138.8,117"/><circle class="chart__dot" cx="170" cy="78" r="4"><title>同客群平均｜數位活動響應率：50</title></circle><circle class="chart__dot" cx="216.8" cy="117" r="4"><title>同客群平均｜線上登入次數：60</title></circle><circle class="chart__dot" cx="170" cy="152.1" r="4"><title>同客群平均｜線上交易次數：45</title></circle><circle class="chart__dot" cx="138.8" cy="117" r="4"><title>同客群平均｜數位收入：40</title></circle></g><g class="chart__series s1"><polygon class="chart__area" points="170,97.5 185.6,117 170,128.7 162.2,117"/><circle class="chart__dot" cx="170" cy="97.5" r="4"><title>本顧客｜數位活動響應率：25（1/4 檔）</title></circle><circle class="chart__dot" cx="185.6" cy="117" r="4"><title>本顧客｜線上登入次數：20（2 次/月）</title></circle><circle class="chart__dot" cx="170" cy="128.7" r="4"><title>本顧客｜線上交易次數：15（1 筆/月）</title></circle><circle class="chart__dot" cx="162.2" cy="117" r="4"><title>本顧客｜數位收入：10（0.2 萬/年）</title></circle></g></svg><ul class="legend"><li><span class="legend__swatch s1"></span>本顧客</li><li><span class="legend__swatch s2"></span>同客群平均</li></ul><p class="dash-verdict"><span class="badge badge--draft badge--plain">數位參與低</span>建議以電話與分行為主要接觸</p></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== 小幫手啟動按鈕  Vue: AssistantLauncher.vue ===== -->
+  <label class="ai-fab" for="ai-open">
+    <span class="ai-fab__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9L12 2.5zm6.5 11l.95 2.55L22 17l-2.55.95L18.5 20.5l-.95-2.55L15 17l2.55-.95.95-2.55z"/></svg>
+    </span>
+    <span class="ai-fab__label">顧問小幫手</span>
+  </label>
+
+  <!-- ===== 對話視窗  Vue: AssistantPanel.vue ===== -->
+  <section class="ai-panel" aria-label="顧問小幫手">
+
+    <!-- Header  Vue: AssistantHeader.vue -->
+    <header class="ai-header">
+      <div class="ai-header__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9L12 2.5zm6.5 11l.95 2.55L22 17l-2.55.95L18.5 20.5l-.95-2.55L15 17l2.55-.95.95-2.55z"/></svg>
+      </div>
+      <div class="ai-header__text">
+        <h2 class="ai-header__title">顧問小幫手</h2>
+        <p class="ai-header__sub"><span class="ai-header__live" aria-hidden="true"></span>正在檢視 C001 · 個人 360</p>
+      </div>
+      <div class="ai-header__actions">
+        <button class="ai-icon-btn" type="button" title="清除對話" aria-label="清除對話">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        </button>
+        <label class="ai-icon-btn" for="ai-open" title="縮小" aria-label="縮小對話視窗">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 12h12"/></svg>
+        </label>
+      </div>
+    </header>
+
+    <div class="ai-notice">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <span>對話只針對此顧客，切換顧客會清空；姓名等識別資料不會傳給 AI。</span>
+    </div>
+
+    <!-- 訊息區  Vue: MessageList.vue -->
+    <div class="ai-messages" role="log" aria-live="polite">
+
+      <!-- ===== 初始畫面（FULL）  Vue: WelcomeCard.vue + QuickQuestions.vue ===== -->
+      <div class="ai-welcome ai-state ai-state--welcome">
+        <div class="ai-welcome__hero">
+          <div class="ai-welcome__mark" aria-hidden="true">✦</div>
+          <h3 class="ai-welcome__title">您好，我可以協助您掌握本顧客</h3>
+          <p class="ai-welcome__desc">整理顧客概況、互動與經營機會，或查詢市場資訊。選一個問題開始，或直接輸入。</p>
+        </div>
+        <div class="ai-quick-groups">
+          <div class="ai-quick-group">
+            <h4 class="ai-quick-group__title"><span class="ai-cat ai-cat--1" aria-hidden="true"></span>顧客概況</h4>
+            <div class="ai-quick-group__chips">
+              <button class="chip" type="button">幫我整理這位顧客的概況</button>
+              <button class="chip" type="button">這位顧客有哪些標籤？</button>
+            </div>
+          </div>
+          <div class="ai-quick-group">
+            <h4 class="ai-quick-group__title"><span class="ai-cat ai-cat--2" aria-hidden="true"></span>經營機會</h4>
+            <div class="ai-quick-group__chips">
+              <button class="chip" type="button">這位顧客有哪些值得關注的經營機會？</button>
+            </div>
+          </div>
+          <div class="ai-quick-group">
+            <h4 class="ai-quick-group__title"><span class="ai-cat ai-cat--3" aria-hidden="true"></span>聯繫準備</h4>
+            <div class="ai-quick-group__chips">
+              <button class="chip" type="button">整理近期互動，幫我準備下次聯繫重點</button>
+              <button class="chip" type="button">上次跟這位顧客聊了什麼？</button>
+            </div>
+          </div>
+          <div class="ai-quick-group">
+            <h4 class="ai-quick-group__title"><span class="ai-cat ai-cat--4" aria-hidden="true"></span>聯繫話題</h4>
+            <div class="ai-quick-group__chips">
+              <button class="chip" type="button">這位顧客持有的股票最近有什麼可以聊的？</button>
+            </div>
+          </div>
+          <div class="ai-quick-group">
+            <h4 class="ai-quick-group__title"><span class="ai-cat ai-cat--5" aria-hidden="true"></span>市場快訊</h4>
+            <div class="ai-quick-group__chips">
+              <button class="chip" type="button">今天大盤收盤如何？</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 初始畫面（LIMITED：後台管理 / IT 管理） ===== -->
+      <div class="ai-welcome ai-state ai-state--limited">
+        <div class="ai-welcome__hero">
+          <div class="ai-welcome__mark" aria-hidden="true">✦</div>
+          <h3 class="ai-welcome__title">您好，我可以協助您掌握本顧客</h3>
+          <p class="ai-welcome__desc">選一個問題開始，或直接輸入。</p>
+        </div>
+        <div class="ai-limited-note">
+          <strong>目前身分僅能查看基本輪廓與市場資訊</strong>
+          互動紀錄、持有商品與活動回應不在可查詢範圍內。
+        </div>
+        <div class="ai-quick-groups">
+          <div class="ai-quick-group">
+            <h4 class="ai-quick-group__title"><span class="ai-cat ai-cat--1" aria-hidden="true"></span>顧客概況</h4>
+            <div class="ai-quick-group__chips">
+              <button class="chip" type="button">幫我整理這位顧客的概況</button>
+              <button class="chip" type="button">這位顧客有哪些標籤？</button>
+            </div>
+          </div>
+          <div class="ai-quick-group">
+            <h4 class="ai-quick-group__title"><span class="ai-cat ai-cat--5" aria-hidden="true"></span>市場快訊</h4>
+            <div class="ai-quick-group__chips">
+              <button class="chip" type="button">今天大盤收盤如何？</button>
+              <button class="chip" type="button">2330 最近收盤價和殖利率是多少？</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 對話中 ===== -->
+      <div class="ai-thread ai-state ai-state--chat">
+        <div class="ai-divider"><span>今天 14:03</span></div>
+
+        <!-- 使用者訊息  Vue: UserMessage.vue -->
+        <div class="ai-msg ai-msg--user">
+          <div class="ai-msg__bubble">幫我整理這位顧客的概況</div>
+        </div>
+
+        <!-- 助理回答  Vue: AssistantMessage.vue（內含 SafeMarkdown / ToolCallSummary / SourceList） -->
+        <article class="ai-msg ai-msg--assistant">
+          <div class="ai-msg__avatar" aria-hidden="true">✦</div>
+          <div class="ai-msg__content">
+            <div class="ai-msg__bubble md">
+              <h3>顧客概況</h3>
+              <ul>
+                <li>VIP 客群／55-64 歲／往來 8 年</li>
+                <li>資產級距 500萬-1000萬／風險屬性：穩健型</li>
+                <li>偏好電話聯繫，已同意行銷</li>
+              </ul>
+              <h3>既有標籤</h3>
+              <ul>
+                <li><strong>退休規劃</strong>：關注退休後的現金流安排</li>
+                <li><strong>月配息偏好</strong>：重視穩定的定期收入</li>
+                <li><strong>數位通路低使用</strong>：以電話、臨櫃接觸為主</li>
+              </ul>
+              <h3>經營提示</h3>
+              <ul>
+                <li>可從退休現金流規劃切入，搭配既有月配息需求。</li>
+              </ul>
+            </div>
+
+            <div class="ai-meta">
+              <details class="ai-tools">
+                <summary>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z"/></svg>
+                  使用 1 個工具 · 12 ms
+                </summary>
+                <ul class="ai-tools__list">
+                  <li><span class="ai-tools__purpose">查詢顧客概況與標籤</span><code>getCustomerProfile</code><span class="ai-status ai-status--ok">成功</span><span class="ai-tools__ms">12 ms</span></li>
+                </ul>
+              </details>
+              <div class="ai-sources">
+                <span class="ai-sources__label">來源</span>
+                <span class="ai-source">平台顧客資料（模擬）<span class="ai-source__time">查詢 14:03</span></span>
+              </div>
+            </div>
+            <div class="ai-msg__actions">
+              <button class="ai-mini-btn" type="button">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                複製
+              </button>
+              <span class="ai-msg__time">14:03</span>
+            </div>
+          </div>
+        </article>
+
+        <div class="ai-msg ai-msg--user">
+          <div class="ai-msg__bubble">這位顧客持有的股票最近有什麼可以聊的？</div>
+        </div>
+
+        <article class="ai-msg ai-msg--assistant">
+          <div class="ai-msg__avatar" aria-hidden="true">✦</div>
+          <div class="ai-msg__content">
+            <div class="ai-msg__bubble md">
+              <h3>持有標的近況</h3>
+              <ul>
+                <li><strong>台積電（2330）</strong>：收盤 1,085 元，+15 元（+1.40%），本益比 24.3、殖利率 1.4%（2026-10-19 收盤）</li>
+                <li>今日重大訊息：今日查無重大訊息</li>
+              </ul>
+              <h3>建議切入點</h3>
+              <ol>
+                <li>關心台積電近期走勢，順勢了解本顧客對持股比重的想法。</li>
+                <li>呼應 10 月下旬的面談，先確認希望討論的退休現金流目標。</li>
+                <li>分享近期市場概況，作為電話開場的輕鬆話題。</li>
+              </ol>
+            </div>
+
+            <p class="ai-disclaimer">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+              資訊僅供內部經營參考，不構成投資建議
+            </p>
+
+            <div class="ai-meta">
+              <details class="ai-tools" open>
+                <summary>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z"/></svg>
+                  使用 3 個工具 · 1.4 s
+                </summary>
+                <ul class="ai-tools__list">
+                  <li><span class="ai-tools__purpose">查詢顧客持有商品概況</span><code>getCustomerHoldings</code><span class="ai-status ai-status--ok">成功</span><span class="ai-tools__ms">9 ms</span></li>
+                  <li><span class="ai-tools__purpose">查詢上市個股行情</span><code>getStockQuote</code><span class="ai-status ai-status--ok">成功</span><span class="ai-tools__ms">842 ms</span></li>
+                  <li><span class="ai-tools__purpose">查詢上市公司重大訊息</span><code>getCompanyAnnouncements</code><span class="ai-status ai-status--ok">成功</span><span class="ai-tools__ms">566 ms</span></li>
+                </ul>
+              </details>
+              <div class="ai-sources">
+                <span class="ai-sources__label">來源</span>
+                <span class="ai-source">平台顧客資料（模擬）<span class="ai-source__time">查詢 14:05</span></span>
+                <a class="ai-source ai-source--link" href="https://openapi.twse.com.tw/" target="_blank" rel="noopener noreferrer">臺灣證券交易所 OpenAPI<span class="ai-source__time">2026-10-19 收盤</span></a>
+              </div>
+            </div>
+            <div class="ai-msg__actions">
+              <button class="ai-mini-btn" type="button">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                複製
+              </button>
+              <span class="ai-msg__time">14:05</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- ===== 查詢中（同步回應，無串流）  Vue: PendingMessage.vue ===== -->
+      <div class="ai-pending-wrap">
+        <div class="ai-msg ai-msg--user">
+          <div class="ai-msg__bubble">整理近期互動，幫我準備下次聯繫重點</div>
+        </div>
+        <div class="ai-msg ai-msg--assistant ai-msg--pending">
+          <div class="ai-msg__avatar" aria-hidden="true">✦</div>
+          <div class="ai-msg__content">
+            <div class="ai-msg__bubble">
+              <div class="ai-typing" aria-label="查詢中"><span></span><span></span><span></span></div>
+              <p class="ai-pending__text">正在查詢資料並整理回答…</p>
+              <button class="ai-mini-btn ai-pending__cancel" type="button">停止</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 錯誤  Vue: ErrorMessage.vue ===== -->
+      <div class="ai-error-wrap">
+        <div class="ai-msg ai-msg--user">
+          <div class="ai-msg__bubble">整理近期互動，幫我準備下次聯繫重點</div>
+        </div>
+        <div class="ai-error" role="alert">
+          <div class="ai-error__icon" aria-hidden="true">!</div>
+          <div class="ai-error__body">
+            <strong>目前提問次數較多</strong>
+            <p>請稍候 1 分鐘再試。</p>
+            <p class="ai-error__ref">AI_RATE_LIMITED · 追蹤碼 a1b2c3d4</p>
+          </div>
+          <button class="btn btn--secondary btn--sm" type="button">重試</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 輸入區  Vue: ChatComposer.vue -->
+    <footer class="ai-composer-wrap">
+      <details class="ai-quick-pop">
+        <summary>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg>
+          快捷問題
+        </summary>
+        <div class="ai-quick-pop__list">
+          <button class="chip" type="button">這位顧客有哪些值得關注的經營機會？</button>
+          <button class="chip" type="button">整理近期互動，幫我準備下次聯繫重點</button>
+          <button class="chip" type="button">今天大盤收盤如何？</button>
+        </div>
+      </details>
+
+      <div class="ai-composer">
+        <label class="sr-only" for="ai-input">輸入問題</label>
+        <textarea id="ai-input" class="ai-composer__input" rows="1" maxlength="1000" placeholder="詢問本顧客或市場資訊…"></textarea>
+        <button class="ai-send" type="button" aria-label="送出">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="ai-composer__foot">
+        <span>Enter 送出 · Shift + Enter 換行</span>
+        <span class="ai-composer__count">0 / 1000</span>
+      </div>
+      <p class="ai-footnote">AI 產生的內容可能有誤，請以系統資料為準。</p>
+    </footer>
+  </section>
+
+</body>
+</html>

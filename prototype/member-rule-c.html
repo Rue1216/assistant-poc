@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>計算引擎 C — 異動摘要</title>
+  <script src="scripts/theme.js"></script>
+  <script src="scripts/member-rule.js"></script>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/prototype-controls.css">
+  <link rel="stylesheet" href="styles/member-rule.css">
+  <style>
+    /* ---- C 版：分頁；覆核 / 放行先看「異動摘要」，完整設定在其他分頁 ---- */
+    .vc-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-5); }
+    .vc-head .mr-steps--compact { padding: 8px 16px; border-radius: var(--radius-pill); background: var(--color-surface); border: 1px solid var(--color-border); }
+
+    .vc-info summary { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 20px; padding: var(--space-4) var(--space-5); cursor: pointer; list-style: none; }
+    .vc-info summary::-webkit-details-marker { display: none; }
+    .vc-info summary::before { content: "▸"; color: var(--color-text-subtle); transition: transform var(--duration-fast); }
+    .vc-info[open] summary::before { transform: rotate(90deg); }
+    .vc-info summary h2 { font-size: var(--text-md); font-weight: 700; color: var(--color-text-strong); }
+    .vc-kv { font-size: var(--text-sm); color: var(--color-text-muted); }
+    .vc-kv b { margin-left: 4px; color: var(--color-text-strong); font-weight: 600; }
+    .vc-info[open] summary { border-bottom: 1px solid var(--color-border); }
+
+    .vc-tabs { display: flex; gap: var(--space-1); margin-bottom: -1px; padding: 0 var(--space-3); }
+    .vc-tabs button { display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; font-weight: 600; color: var(--color-text-muted); cursor: pointer; }
+    .vc-tabs button:hover { color: var(--color-text); }
+    .vc-tabs button[aria-selected="true"] { color: var(--green-700); border-bottom-color: var(--color-primary); }
+    .vc-tabpanel { border-top: 1px solid var(--color-border); }
+
+    .vc-seg { display: inline-flex; padding: 3px; border-radius: var(--radius-md); background: var(--gray-100); }
+    .vc-seg button { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 0; border-radius: var(--radius-sm); background: none; font: inherit; font-size: var(--text-sm); font-weight: 600; color: var(--color-text-muted); cursor: pointer; }
+    .vc-seg button[aria-pressed="true"] { background: var(--color-surface); color: var(--color-text-strong); box-shadow: var(--shadow-sm); }
+
+    .vc-intro { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-4); font-size: var(--text-sm); color: var(--color-text-muted); }
+
+    /* 設定分頁：改過的欄位只放一個琥珀點（細節看摘要） */
+    .vc-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: transparent; vertical-align: middle; }
+    [data-field].is-changed .vc-dot { background: var(--chg-strong); }
+    [data-field].is-changed .input:not(.is-invalid) { border-color: var(--chg-strong); }
+    .vc-was { display: none; margin-left: 6px; font-size: var(--text-xs); color: var(--chg-text); }
+    [data-field].is-changed .vc-was { display: inline; }
+    .mr-table td[data-field] { width: 1%; white-space: nowrap; }
+
+    .vc-weights { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--space-6); align-items: start; }
+    .vc-weights .mr-wts { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; }
+
+    @media (max-width: 1100px) { .vc-weights { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <!-- ===== 原型切換（不屬於正式 UI） ===== -->
+  <aside class="proto-controls" aria-label="原型狀態切換">
+    <span class="proto-controls__title">C 異動摘要</span>
+    <div class="proto-controls__group">
+      <span>階段</span>
+      <button type="button" data-set="stage=draft" data-default>申請</button>
+      <button type="button" data-set="stage=returned">退回補件</button>
+      <button type="button" data-set="stage=review">覆核</button>
+      <button type="button" data-set="stage=release">放行</button>
+      <button type="button" data-set="stage=done">待生效</button>
+      <button type="button" data-set="stage=live">已生效</button>
+    </div>
+    <div class="proto-controls__group" data-if="stage=draft">
+      <span>案件</span>
+      <button type="button" data-set="case=edit" data-default>已有異動</button>
+      <button type="button" data-set="case=new">新增（尚未修改）</button>
+      <button type="button" data-demo>填入錯誤權重</button>
+    </div>
+    <div class="proto-controls__group" data-if="stage=release">
+      <span>放行檢核</span>
+      <button type="button" data-set="rel=ok" data-default>可放行</button>
+      <button type="button" data-set="rel=late">生效日已過</button>
+    </div>
+    <div class="proto-controls__group">
+      <span>設計說明</span>
+      <button type="button" data-set="notes=on" data-default>顯示</button>
+      <button type="button" data-set="notes=off">隱藏</button>
+    </div>
+    <a class="proto-controls__link" href="member-rule-a.html">A 版 →</a>
+    <a class="proto-controls__link" href="member-rule-b.html">B 版 →</a>
+    <a class="proto-controls__link" href="member-rule.html">← 列表</a>
+    <button type="button" data-proto-collapse>收合</button>
+  </aside>
+
+  <!-- ===== 平台外殼 ===== -->
+  <header class="app-header">
+    <a class="app-header__brand" href="index.html"><span class="app-header__logo">✦</span>平台</a>
+    <div class="app-header__spacer"></div>
+    <button class="app-header__icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切換深色模式" aria-pressed="false">
+      <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <div class="app-header__user">
+      <span class="badge badge--info badge--plain">總行權責單位經辦</span>
+      <span class="app-header__user-name">王小明</span>
+      <span class="avatar">王</span>
+    </div>
+  </header>
+
+  <div class="app-shell">
+  <nav class="app-sidebar" aria-label="主選單">
+    <div class="app-sidebar__group">
+      <div class="app-sidebar__heading">會員經營</div>
+      <ul class="app-sidebar__items">
+        <li><a href="member-rule.html" aria-current="page">計算引擎</a></li>
+        <li><a href="#">名單上傳</a></li>
+        <li><a href="#">個人會員</a></li>
+        <li><a href="#">家庭會員</a></li>
+        <li><a href="#">異動歷程查詢</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="mr app-main">
+    <nav class="breadcrumb" aria-label="麵包屑"><a href="member-rule.html">計算引擎</a><span>/</span><span>案件內容</span></nav>
+    <div class="vc-head">
+      <h1 class="mr-head" style="margin:0"><span style="display:flex; align-items:center; gap:10px; font-size: var(--text-2xl); font-weight:700; color: var(--color-text-strong)">計算引擎參數調整
+        <span class="badge badge--draft" data-if="stage=draft">編輯中</span>
+        <span class="badge badge--error" data-if="stage=returned">退回補件</span>
+        <span class="badge badge--info" data-if="stage=review">待覆核</span>
+        <span class="badge badge--scheduled" data-if="stage=release">待放行</span>
+        <span class="badge badge--published" data-if="stage=done">已放行・待生效</span>
+        <span class="badge badge--published" data-if="stage=live">已生效</span></span>
+      </h1>
+      <!-- 0. 案件進度條（精簡） -->
+      <ol class="mr-steps mr-steps--compact" aria-label="案件進度">
+        <li class="mr-step" data-step="0"><span class="mr-step__dot"></span><span class="mr-step__label">申請</span></li>
+        <li class="mr-step" data-step="1"><span class="mr-step__dot"></span><span class="mr-step__label">覆核</span></li>
+        <li class="mr-step" data-step="2"><span class="mr-step__dot"></span><span class="mr-step__label">放行</span></li>
+        <li class="mr-step" data-step="3"><span class="mr-step__dot"></span><span class="mr-step__label">生效</span></li>
+      </ol>
+    </div>
+
+    <div class="mr-banner mr-banner--error" data-if="stage=returned">
+      <span class="mr-banner__icon">↩</span>
+      <div><strong>覆核退回（2026/11/26・陳志豪）：</strong><span data-opinion-out></span></div>
+    </div>
+    <div class="mr-banner mr-banner--error" data-if="stage=release&rel=late">
+      <span class="mr-banner__icon">⛔</span>
+      <div><strong>無法放行：</strong>預定生效日 2026/11/20 已早於或等於今日（2026/11/26）。請返回並通知申請人重新申請。</div>
+    </div>
+    <div class="mr-banner mr-banner--ok" data-if="stage=done">
+      <span class="mr-banner__icon">✓</span>
+      <div><strong>已放行</strong>（2026/11/26・李主管），將於 2027/01/01 自動生效。</div>
+    </div>
+
+    <!-- 1. 申請資訊（可收合；摘要列放關鍵欄位） -->
+    <details class="card mr-card vc-info" open>
+      <summary>
+        <h2>申請資訊</h2>
+        <span class="vc-kv">案件編號<b>
+          <span data-if="stage=draft&case=new" class="mr-muted">暫存後產生</span>
+          <span data-if="case=edit">MR-20261126-003</span>
+          <span data-if="case=new&stage=returned|review|release|done|live">MR-20261126-004</span></b></span>
+        <span class="vc-kv">申請<b>2026/11/26・王小明</b></span>
+        <span class="vc-kv">預定生效<b>2027/01/01</b></span>
+      </summary>
+      <div class="mr-card__body">
+        <dl class="mr-info">
+          <div><dt>覆核日期 / 人員</dt><dd>
+            <span data-if="stage=draft|review" class="mr-muted">—</span>
+            <span data-if="stage=returned|release|done|live">2026/11/26・陳志豪</span></dd></div>
+          <div><dt>案件狀態</dt><dd>
+            <span data-if="stage=draft">編輯中</span><span data-if="stage=returned">退回補件</span><span data-if="stage=review">待覆核</span>
+            <span data-if="stage=release">待放行</span><span data-if="stage=done">已放行・待生效</span><span data-if="stage=live">已生效</span></dd></div>
+          <div><dt><label for="c-eff">預定生效日</label></dt><dd>
+            <input class="input" id="c-eff" type="date" data-eff data-editable style="max-width: 200px">
+            <span class="mr-msg" data-eff-msg hidden></span>
+            <span class="field__hint" data-if="stage=draft|returned">需晚於申請日 2026/11/26</span></dd></div>
+          <div><dt>覆核結果</dt><dd>
+            <span data-if="stage=draft|review" class="mr-muted">—</span>
+            <span data-if="stage=returned" style="color: var(--red-700); font-weight: 600">退回</span>
+            <span data-if="stage=release|done|live" style="color: var(--green-700); font-weight: 600">核准</span></dd></div>
+          <div class="is-wide"><dt><label for="c-reason">申請原因</label></dt><dd>
+            <textarea class="textarea" id="c-reason" rows="2" data-reason data-editable placeholder="說明本次調整的原因與依據"></textarea></dd></div>
+          <div class="is-wide"><dt>覆核意見</dt><dd>
+            <span data-if="stage=draft|review" class="mr-muted">—</span>
+            <span data-if="stage=returned" data-opinion-out></span>
+            <span data-if="stage=release|done|live" data-approve-out></span></dd></div>
+        </dl>
+      </div>
+    </details>
+
+    <!-- 2. 設定（分頁） -->
+    <section class="card mr-card">
+      <div class="vc-tabs" role="tablist" aria-label="設定內容">
+        <button type="button" role="tab" data-set="tab=summary" data-default>異動摘要 <span class="mr-count" data-change-count>0</span></button>
+        <button type="button" role="tab" data-set="tab=weights">貢獻價值權重 <span class="mr-count" data-tab-count="#grp-weights" hidden></span></button>
+        <button type="button" role="tab" data-set="tab=matrix">AuM / LuM 權重 <span class="mr-count" data-tab-count="#vc-matrix" hidden></span></button>
+      </div>
+
+      <!-- 2-0 異動摘要 -->
+      <div class="vc-tabpanel mr-card__body" role="tabpanel" data-if="tab=summary">
+        <div class="vc-intro">
+          <span>與目前生效設定（2026/06/01 起）相比，共 <strong data-change-count>0</strong> 處異動。每張卡片列出前後數值與套用後的判斷條件。</span>
+          <span data-if="stage=draft|returned" class="mr-muted">到其他分頁修改，摘要會即時更新</span>
+        </div>
+        <div class="mr-diffs" data-change-list></div>
+      </div>
+
+      <!-- 2-1 貢獻價值 -->
+      <div class="vc-tabpanel mr-card__body" role="tabpanel" data-if="tab=weights" hidden>
+        <div class="vc-weights" id="grp-weights" data-group>
+          <div>
+            <div class="mr-wts">
+              <label class="field" data-field>
+                <span class="field__label"><span class="vc-dot"></span>T-37～T-26 個月</span>
+                <span class="mr-num"><input class="input" type="text" inputmode="decimal" data-w data-editable data-part="T-37～T-26"></span>
+                <span class="field__hint">初始值 30%<span class="vc-was">・已修改</span></span>
+              </label>
+              <label class="field" data-field>
+                <span class="field__label"><span class="vc-dot"></span>T-25～T-14 個月</span>
+                <span class="mr-num"><input class="input" type="text" inputmode="decimal" data-w data-editable data-part="T-25～T-14"></span>
+                <span class="field__hint">初始值 30%<span class="vc-was">・已修改</span></span>
+              </label>
+              <label class="field" data-field>
+                <span class="field__label"><span class="vc-dot"></span>T-13～T-2 個月</span>
+                <span class="mr-num"><input class="input" type="text" inputmode="decimal" data-w data-editable data-part="T-13～T-2"></span>
+                <span class="field__hint">初始值 40%<span class="vc-was">・已修改</span></span>
+              </label>
+              <div class="mr-sum" data-w-sumbox><small>合計</small><strong><span data-w-sum>—</span>%</strong></div>
+            </div>
+            <p class="mr-msg" data-w-msg hidden></p>
+            <div style="display:grid; gap: var(--space-3); margin-top: var(--space-4)">
+              <div><span class="mr-formula__label">原始公式（目前生效）</span><p class="mr-formula mr-formula--orig" data-w-formula-orig></p></div>
+              <div><span class="mr-formula__label">調整後預覽</span><p class="mr-formula" data-w-formula></p></div>
+            </div>
+          </div>
+          <div>
+            <span class="mr-formula__label">各區間權重（虛線 = 目前生效值）</span>
+            <div class="mr-wbars" role="img" aria-label="三段區間權重長條">
+              <div class="mr-wbar" data-w-bar="0"><span class="mr-wbar__val"></span><span class="mr-wbar__ghost"></span><span class="mr-wbar__fill"></span></div>
+              <div class="mr-wbar" data-w-bar="1"><span class="mr-wbar__val"></span><span class="mr-wbar__ghost"></span><span class="mr-wbar__fill"></span></div>
+              <div class="mr-wbar" data-w-bar="2"><span class="mr-wbar__val"></span><span class="mr-wbar__ghost"></span><span class="mr-wbar__fill"></span></div>
+            </div>
+            <div class="mr-wbars__axis"><span>T-37～T-26</span><span>T-25～T-14</span><span>T-13～T-2</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-2 AuM / LuM -->
+      <div class="vc-tabpanel" role="tabpanel" id="vc-matrix" data-if="tab=matrix" hidden>
+        <div class="mr-card__body" style="display:flex; justify-content: space-between; align-items:center; flex-wrap: wrap; gap: 12px; padding-bottom: var(--space-4)">
+          <div class="vc-seg" role="group" aria-label="會員類型">
+            <button type="button" data-set="who=p" data-default>個人會員 <span class="mr-count" data-tab-count="#vc-who-p" hidden></span></button>
+            <button type="button" data-set="who=f">家庭會員 <span class="mr-count" data-tab-count="#vc-who-f" hidden></span></button>
+          </div>
+          <span class="mr-foot" style="margin:0">往來 = AuM × AuM 權重 + LuM × LuM 權重；兩者皆 0～100，且不可同時為 0。</span>
+        </div>
+        <div class="mr-table-wrap" id="vc-who-p" data-if="who=p">
+          <table class="mr-table">
+            <thead><tr><th>情境</th><th>會員等級</th><th class="is-num">AuM 權重</th><th class="is-num">LuM 權重</th><th>判斷條件預覽</th></tr></thead>
+            <tbody data-matrix="p"></tbody>
+          </table>
+        </div>
+        <div class="mr-table-wrap" id="vc-who-f" data-if="who=f" hidden>
+          <table class="mr-table">
+            <thead><tr><th>情境</th><th>會員等級</th><th class="is-num">AuM 權重</th><th class="is-num">LuM 權重</th><th>判斷條件預覽</th></tr></thead>
+            <tbody data-matrix="f"></tbody>
+          </table>
+        </div>
+        <div class="mr-card__body" style="padding-top: var(--space-3)">
+          <p class="mr-foot" style="margin:0">會員 2、1 依 AuM 與卡存戶 / 行銀條件判斷，不套用 LuM 權重。個人「升等」列為示意值，規格待確認。</p>
+        </div>
+      </div>
+    </section>
+
+    <template data-row-tpl>
+      <tr id="{{id}}" data-group data-scene="{{sceneKey}}">
+        <td class="mr-scene">{{scene}}</td>
+        <td class="mr-level">{{level}}</td>
+        <td class="is-num" data-field><span class="vc-dot"></span><span class="mr-num mr-num--sm"><input class="input" type="text" inputmode="decimal" data-aum data-editable data-orig="{{aum}}" data-part="AuM 權重" aria-label="{{who}}{{scene}}{{level}} AuM 權重"></span><span class="vc-was">原 <span data-orig-out></span></span></td>
+        <td class="is-num" data-field><span class="vc-dot"></span><span class="mr-num mr-num--sm"><input class="input" type="text" inputmode="decimal" data-lum data-editable data-orig="{{lum}}" data-part="LuM 權重" aria-label="{{who}}{{scene}}{{level}} LuM 權重"></span><span class="vc-was">原 <span data-orig-out></span></span></td>
+        <td><span class="mr-preview" data-preview></span><span class="mr-msg" data-row-msg hidden></span></td>
+      </tr>
+    </template>
+
+    <!-- 3. 覆核意見 -->
+    <section class="card mr-card" data-if="stage=review" aria-labelledby="sec-op">
+      <div class="mr-card__head"><h2 id="sec-op">覆核意見</h2><p>退回時必填</p></div>
+      <div class="mr-card__body">
+        <textarea class="textarea" rows="3" data-opinion-input placeholder="核准可留空；退回請說明需要修改的地方"></textarea>
+        <p class="mr-msg" data-opinion-msg hidden>退回時請填寫覆核意見</p>
+      </div>
+    </section>
+
+    <aside class="mr-note" data-if="notes=on">
+      <h2>C 版設計說明：分頁・異動摘要優先</h2>
+      <ul>
+        <li>設定拆成「異動摘要 / 貢獻價值 / AuM・LuM」三個分頁，每個分頁標題帶異動數；AuM・LuM 再分個人 / 家庭，畫面一次只看一張短表。</li>
+        <li><strong>「這裡有改過」</strong>：覆核 / 放行者先看到「異動摘要」：每處異動一張卡，寫出原值 → 新值、增減幅度，以及套用後的判斷條件前後對照；「在設定中查看」會切到對應分頁並閃一下該列。設定分頁內只留琥珀點，避免重複。</li>
+        <li>申請資訊可收合，摘要列保留案件編號 / 申請人 / 生效日；進度條縮成頁首右側的精簡版。</li>
+        <li>優點：覆核只需讀摘要、最省時間；缺點：分頁多一層，申請人編輯時需在分頁間切換。</li>
+      </ul>
+    </aside>
+
+    <!-- 4. 動作列 -->
+    <div class="mr-actionbar">
+      <span class="mr-actionbar__hint is-error" data-invalid-hint hidden>有欄位未通過檢核，暫存與送出已停用</span>
+      <button class="btn btn--ghost" type="button" data-action="back">返回</button>
+      <button class="btn btn--secondary" type="button" data-action="save" data-if="stage=draft|returned">暫存</button>
+      <button class="btn btn--primary" type="button" data-action="submit" data-if="stage=draft|returned">送出</button>
+      <button class="btn btn--secondary" type="button" data-action="reject" data-if="stage=review">退回</button>
+      <button class="btn btn--primary" type="button" data-action="approve" data-if="stage=review">核准</button>
+      <button class="btn btn--primary" type="button" data-action="release" data-if="stage=release">放行</button>
+    </div>
+  </main>
+  </div>
+</body>
+</html>
