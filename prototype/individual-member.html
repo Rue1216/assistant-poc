@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>個人會員</title>
+  <script src="scripts/theme.js"></script>
+  <script src="scripts/membership.js"></script>
+  <script>MS.init({ page: 'individual', defaults: { screen: 'main', role: 'hq', cust: 'A', dtab: 'personal', drawer: 'none', fam: 'none', notes: 'on' } });</script>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/prototype-controls.css">
+  <link rel="stylesheet" href="styles/member-rule.css">
+  <link rel="stylesheet" href="styles/customer-360.css">
+  <link rel="stylesheet" href="styles/membership.css">
+</head>
+<body>
+
+  <!-- ===== 原型切換（不屬於正式 UI） ===== -->
+  <aside class="proto-controls" aria-label="原型狀態切換">
+    <span class="proto-controls__title">個人會員</span>
+    <div class="proto-controls__group">
+      <span>角色</span>
+      <button type="button" data-set="role=hq">總行</button>
+      <button type="button" data-set="role=branch">分行</button>
+    </div>
+    <div class="proto-controls__group">
+      <span>畫面</span>
+      <button type="button" data-set="screen=main">會員列表</button>
+      <button type="button" data-set="screen=detail;drawer=none">會員明細</button>
+    </div>
+    <div class="proto-controls__group" data-if="screen=detail">
+      <span>顧客</span>
+      <button type="button" data-set="cust=A">王大明・升等</button>
+      <button type="button" data-set="cust=E">林俊傑・體驗名單</button>
+      <button type="button" data-set="cust=B">陳美玲・降等</button>
+      <button type="button" data-set="cust=D">張雅婷・會員2</button>
+      <button type="button" data-set="cust=F">吳淑芬・卡控</button>
+    </div>
+    <div class="proto-controls__group">
+      <span>設計說明</span>
+      <button type="button" data-set="notes=on">顯示</button>
+      <button type="button" data-set="notes=off">隱藏</button>
+    </div>
+    <a class="proto-controls__link" href="family-member.html">家庭會員 →</a>
+    <a class="proto-controls__link" href="index.html">← 索引</a>
+    <button type="button" data-proto-collapse>收合</button>
+  </aside>
+
+  <!-- ===== 平台外殼 ===== -->
+  <header class="app-header">
+    <a class="app-header__brand" href="index.html"><span class="app-header__logo">✦</span>平台</a>
+    <div class="app-header__spacer"></div>
+    <button class="app-header__icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切換深色模式" aria-pressed="false">
+      <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <div class="app-header__user">
+      <span class="badge badge--info badge--plain" data-if="role=hq">總行</span>
+      <span class="badge badge--info badge--plain" data-if="role=branch">分行</span>
+      <span class="app-header__user-name">王小明</span>
+      <span class="avatar">王</span>
+    </div>
+  </header>
+
+  <div class="app-shell">
+  <nav class="app-sidebar" aria-label="主選單">
+    <div class="app-sidebar__group">
+      <div class="app-sidebar__heading">會員經營</div>
+      <ul class="app-sidebar__items">
+        <li><a href="member-rule.html">計算引擎</a></li>
+        <li data-if="role!=branch"><a href="member-upload.html">名單上傳</a></li>
+        <li><a href="individual-member.html" aria-current="page">個人會員</a></li>
+        <li><a href="family-member.html">家庭會員</a></li>
+        <li><a href="member-history.html">異動歷程查詢</a></li>
+        <li><a href="#">權益查詢</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="mr app-main">
+
+    <!-- ================= 會員列表 ================= -->
+    <div data-if="screen=main" data-screen-view>
+      <div class="mr-head">
+        <div>
+          <h1>個人會員</h1>
+          <p>查詢個人會員等級、資格與特殊名單；名單上傳與異動歷程請至左側獨立選單。</p>
+        </div>
+        <div style="display:flex;gap:var(--space-2)">
+          <button class="btn btn--secondary" type="button" data-open="dlg-export" data-if="role=hq">匯出報表</button>
+        </div>
+      </div>
+
+      <section class="card mr-card" aria-label="會員查詢">
+        <form class="mr-filter" style="grid-template-columns: minmax(0,1.2fr) repeat(3, minmax(0,1fr)) auto" onsubmit="return false">
+          <label class="field"><span class="field__label">顧客ID</span><input class="input" type="text" placeholder="輸入完整 ID"></label>
+          <label class="field"><span class="field__label">會員等級</span><select class="input select"><option>全部</option><option>會員5</option><option>會員4</option><option>會員3</option><option>會員2</option><option>會員1</option><option>極致理財會員</option><option>極致家庭成員</option><option>私銀會員</option><option>私銀關係戶</option><option>非會員</option></select></label>
+          <label class="field"><span class="field__label">本次異動</span><select class="input select"><option>全部</option><option>升等</option><option>降等</option><option>無異動</option></select></label>
+          <label class="field"><span class="field__label">特殊名單</span><select class="input select"><option>全部</option><option>體驗名單</option><option>卡控名單</option><option>無</option></select></label>
+          <div class="mr-filter__btns"><button class="btn btn--ghost" type="reset">清除</button><button class="btn btn--primary" type="submit">查詢</button></div>
+        </form>
+        <div class="ms-wide" style="border-top:1px solid var(--color-border)" data-render="memberTable"></div>
+        <div class="mr-pager"><span>共 9 筆・資料更新日期 2026/11/05</span><span>第 1 / 1 頁</span></div>
+      </section>
+    </div>
+
+    <!-- ================= 會員明細（個人／家庭會員頁共用） ================= -->
+    <div data-if="screen=detail" data-screen-view>
+      <div data-render="detailHead"></div>
+      <div class="ms-tabs" role="tablist" aria-label="會員類型">
+        <button type="button" role="tab" data-set="dtab=personal">個人會員</button>
+        <button type="button" role="tab" data-set="dtab=family;fam=none">家庭會員</button>
+      </div>
+      <div data-render="detail"></div>
+    </div>
+
+    <!-- ================= 設計說明 ================= -->
+    <aside class="mr-note" data-if="notes=on&screen=main">
+      <h2>個人會員・設計說明</h2>
+      <ul>
+        <li>12/02 改版：名單上傳、異動歷程查詢拆為獨立選單，本頁只保留會員查詢與明細，不再有頁內分頁。</li>
+        <li>完整欄位寬表：第一欄（顧客）與最後一欄（操作）固定，中間可橫向捲動；「匯出報表」可勾選欄位（僅總行）。</li>
+        <li>點整列或「明細」進會員明細頁（個人／家庭 tab，與家庭會員頁共用）。</li>
+        <li>匯出報表僅總行可用，分行隱藏此按鈕（左下角可切換分行）。</li>
+      </ul>
+    </aside>
+    <aside class="mr-note" data-if="notes=on&screen=detail">
+      <h2>會員明細說明</h2>
+      <ul>
+        <li>會員等級呈現：一句話說明等級與差距，下方是會員資訊、進度條（滑過看權益）與升降提醒。</li>
+        <li>下方左右兩卡：會員資格檢核｜異動歷程（精簡表，「查看完整異動歷程 →」帶著顧客 ID 開啟異動歷程查詢）。</li>
+        <li>家庭 tab：家庭合計放在成員表上方並放大；下方為家庭資格檢核｜家庭異動歷程（帶主戶 ID 開啟家庭戶查詢）。</li>
+      </ul>
+    </aside>
+  </main>
+  </div>
+</body>
+</html>
