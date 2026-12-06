@@ -619,3 +619,61 @@ select.ms-edit.input { padding-right: 28px; }
 
 .fa-sec.is-flash { animation: mr-flash 1.4s var(--ease-out); }
 .ms-wide .fa-members td:nth-child(2) { white-space: normal; min-width: 230px; }
+
+/* 第二層分頁（12/07）：卡片頂端的細底線分頁＋筆數，與第一層 pill（.ms-seg）區隔 */
+.ms-subtabs { display: flex; flex-wrap: wrap; gap: var(--space-1); padding: 0 var(--space-4); border-bottom: 1px solid var(--color-border); }
+.ms-subtabs > button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 12px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.ms-subtabs > button:hover { color: var(--color-text); }
+.ms-subtabs > button[aria-selected="true"] { color: var(--green-700); }
+.ms-subtabs > button[aria-selected="true"]::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; border-radius: 2px; background: var(--color-primary); }
+.ms-subtabs__count { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 6px; border-radius: var(--radius-pill); background: var(--gray-100); color: var(--color-text-muted); font-size: 11px; font-weight: 700; }
+.ms-subtabs > button[aria-selected="true"] .ms-subtabs__count { background: var(--green-50); color: var(--green-700); }
+
+/* 返回列表（12/07）：一律用 pill 按鈕 */
+.ms-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px 0 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color var(--duration-fast), color var(--duration-fast);
+}
+.ms-back::before { content: "←"; }
+.ms-back:hover { border-color: var(--color-primary); color: var(--green-700); }
+
+/* 分頁（12/07）：共 N 筆、每頁 10／20／50／100、頁碼 */
+.ms-pager { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2) var(--space-4); font-size: var(--text-sm); color: var(--color-text-muted); }
+.ms-pager__size { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.ms-pager__size .input { width: auto; height: 30px; padding: 2px 28px 2px 10px; font-size: var(--text-sm); }
+.ms-pager__nav { display: inline-flex; align-items: center; gap: 2px; }
+.ms-pager__nav button { min-width: 30px; height: 30px; padding: 0 8px; border: 1px solid transparent; border-radius: var(--radius-md); background: none; font: inherit; color: var(--color-text); cursor: pointer; font-variant-numeric: tabular-nums; }
+.ms-pager__nav button:hover:not(:disabled) { background: var(--gray-50); }
+.ms-pager__nav button.is-current { border-color: var(--color-primary); background: var(--green-50); color: var(--green-700); font-weight: 700; }
+.ms-pager__nav button:disabled { opacity: 0.4; cursor: default; }
+.ms-pager__gap { padding: 0 4px; }
+
+/* 名單上傳表單內搜尋（12/07） */
+.ms-tablesearch { display: flex; gap: var(--space-2); }
+.ms-tablesearch .input { max-width: 340px; }

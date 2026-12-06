@@ -62,15 +62,15 @@
 
   // 個人會員
   var PEOPLE = [
-    { key: 'A', name: '王大明', id: 'A123***789', lv: '會員4', join: '2025/01/01', last: '2026/10/01', chg: 'up', deal: [1250, 1280], contrib: 31.2, special: null, rm: '林怡君', aum: 1050, lum: 575 },
-    { key: 'B', name: '陳美玲', id: 'B223***456', lv: '會員3', join: '2025/01/01', last: '2026/11/01', chg: 'down', deal: [270, 260], contrib: 9.1, special: null, rm: '陳志豪', aum: 240, lum: 50 },
-    { key: 'C', name: '李志強', id: 'C101***321', lv: '會員5', join: '2025/01/01', last: '2025/01/01', chg: 'none', deal: [3380, 3450], contrib: 72.4, special: null, rm: '林怡君', aum: 3100, lum: 875 },
-    { key: 'D', name: '張雅婷', id: 'D202***654', lv: '會員2', join: '2025/04/01', last: '2025/04/01', chg: 'none', deal: [118, 120], contrib: null, special: null, rm: '黃建宏', aum: 120, lum: 0 },
-    { key: 'E', name: '林俊傑', id: 'E105***987', lv: '會員4', join: '2025/01/01', last: '2026/06/01', chg: 'none', deal: [940, 910], contrib: 19.8, special: { type: '體驗名單', from: '2026/06/01', until: '2027/11/30', grade: '2-僅可升等' }, rm: '陳志豪', aum: 850, lum: 150 },
-    { key: 'F', name: '吳淑芬', id: 'F208***147', lv: '非會員', join: '—', last: '2026/03/15', chg: 'none', deal: [840, 850], contrib: null, special: { type: '卡控名單', from: '2026/03/15', until: '9999/12/31' }, rm: '黃建宏', aum: 850, lum: 0 },
-    { key: 'G', name: '周子豪', id: 'G110***258', lv: '極致', join: '2025/01/01', last: '2025/01/01', chg: 'none', deal: [4150, 4200], contrib: 88.0, special: { type: '白名單', from: '2025/01/01', until: '2027/12/31', grade: '1-維持原等級' }, rm: '林怡君', aum: 3900, lum: 750 },
-    { key: 'H', name: '許文華', id: 'H221***369', lv: '會員1', join: '2025/01/01', last: '2026/11/01', chg: 'down', deal: [36, 32], contrib: null, special: null, rm: '陳志豪', aum: 32, lum: 0 },
-    { key: 'K', name: '鄭家豪', id: 'K103***741', lv: '會員3', join: '2025/02/01', last: '2026/11/01', chg: 'up', deal: [380, 410], contrib: 6.8, special: null, rm: '黃建宏', aum: 330, lum: 200 }
+    { key: 'A', name: '王大明', id: 'A123***789', lv: '會員4', join: '2025/01/01', last: '2026/10/01', chg: 'up', deal: [1250, 1280], contrib: 31.2, special: null, rm: '10533 林怡君', aum: 1050, lum: 575 },
+    { key: 'B', name: '陳美玲', id: 'B223***456', lv: '會員3', join: '2025/01/01', last: '2026/11/01', chg: 'down', deal: [270, 260], contrib: 9.1, special: null, rm: '10288 陳志豪', aum: 240, lum: 50 },
+    { key: 'C', name: '李志強', id: 'C101***321', lv: '會員5', join: '2025/01/01', last: '2025/01/01', chg: 'none', deal: [3380, 3450], contrib: 72.4, special: null, rm: '10533 林怡君', aum: 3100, lum: 875 },
+    { key: 'D', name: '張雅婷', id: 'D202***654', lv: '會員2', join: '2025/04/01', last: '2025/04/01', chg: 'none', deal: [118, 120], contrib: null, special: null, rm: '10471 黃建宏', aum: 120, lum: 0 },
+    { key: 'E', name: '林俊傑', id: 'E105***987', lv: '會員4', join: '2025/01/01', last: '2026/06/01', chg: 'none', deal: [940, 910], contrib: 19.8, special: { type: '體驗名單', from: '2026/06/01', until: '2027/11/30', grade: '2-僅可升等' }, rm: '10288 陳志豪', aum: 850, lum: 150 },
+    { key: 'F', name: '吳淑芬', id: 'F208***147', lv: '非會員', join: '—', last: '2026/03/15', chg: 'none', deal: [840, 850], contrib: null, special: { type: '卡控名單', from: '2026/03/15', until: '9999/12/31' }, rm: '10471 黃建宏', aum: 850, lum: 0 },
+    { key: 'G', name: '周子豪', id: 'G110***258', lv: '極致', join: '2025/01/01', last: '2025/01/01', chg: 'none', deal: [4150, 4200], contrib: 88.0, special: { type: '白名單', from: '2025/01/01', until: '2027/12/31', grade: '1-維持原等級' }, rm: '10533 林怡君', aum: 3900, lum: 750 },
+    { key: 'H', name: '許文華', id: 'H221***369', lv: '會員1', join: '2025/01/01', last: '2026/11/01', chg: 'down', deal: [36, 32], contrib: null, special: null, rm: '10288 陳志豪', aum: 32, lum: 0 },
+    { key: 'K', name: '鄭家豪', id: 'K103***741', lv: '會員3', join: '2025/02/01', last: '2026/11/01', chg: 'up', deal: [380, 410], contrib: 6.8, special: null, rm: '10471 黃建宏', aum: 330, lum: 200 }
   ];
   PEOPLE.forEach(function (p) {
     p.rate = p.contrib != null && CONTRIB_AVG[p.lv] ? pct(p.contrib, CONTRIB_AVG[p.lv]) : null;
@@ -79,30 +79,30 @@
 
   // 家庭會員（成員順序 = 主戶在前）
   var FAMILIES = [
-    { key: 'F1', no: 'FM-000123', head: 'A', lv: '家庭會員4', join: '2025/03/01', last: '2025/03/01', chg: 'none', deal: [2580, 2640], contrib: 58.4, rm: '林怡君',
+    { key: 'F1', no: 'FM-000123', head: 'A', lv: '家庭會員4', join: '2025/03/01', last: '2025/03/01', chg: 'none', deal: [2580, 2640], contrib: 58.4, rm: '10533 林怡君',
       members: [
         { name: '王大明', rel: '主戶', id: 'A123***789', birth: '1980/03/12', aum: 1050, deal: 1280, contrib: 31.2, lv: '會員4' },
         { name: '王林秀英', rel: '配偶', id: 'B220***135', birth: '1982/06/18', aum: 820, deal: 860, contrib: 18.1, lv: '會員3' },
         { name: '王小安', rel: '父子', id: 'A131***246', birth: '2008/01/09', aum: 480, deal: 500, contrib: 9.1, lv: '會員3' }
       ] },
-    { key: 'F2', no: 'FM-000087', head: 'C', lv: '家庭會員5', join: '2025/01/01', last: '2026/11/01', chg: 'up', deal: [7600, 7820], contrib: 168.5, rm: '林怡君',
+    { key: 'F2', no: 'FM-000087', head: 'C', lv: '家庭會員5', join: '2025/01/01', last: '2026/11/01', chg: 'up', deal: [7600, 7820], contrib: 168.5, rm: '10533 林怡君',
       members: [
         { name: '李志強', rel: '主戶', id: 'C101***321', birth: '1972/11/02', aum: 3100, deal: 3450, contrib: 72.4, lv: '會員5' },
         { name: '李黃美惠', rel: '配偶', id: 'D211***864', birth: '1974/05/20', aum: 2200, deal: 2400, contrib: 51.0, lv: '會員4' },
         { name: '李宗憲', rel: '父子', id: 'C120***975', birth: '1999/08/08', aum: 1100, deal: 1250, contrib: 30.6, lv: '會員4' },
         { name: '李宜庭', rel: '父女', id: 'C221***357', birth: '2002/12/12', aum: 650, deal: 720, contrib: 14.5, lv: '會員3' }
       ] },
-    { key: 'F3', no: 'FM-000140', head: 'G', lv: '極致家庭', join: '2025/01/01', last: '2025/01/01', chg: 'none', deal: [4850, 4900], contrib: 101.2, rm: '林怡君', protect: '2027/12/31',
+    { key: 'F3', no: 'FM-000140', head: 'G', lv: '極致家庭', join: '2025/01/01', last: '2025/01/01', chg: 'none', deal: [4850, 4900], contrib: 101.2, rm: '10533 林怡君', protect: '2027/12/31',
       members: [
         { name: '周子豪', rel: '主戶', id: 'G110***258', birth: '1975/12/01', aum: 3900, deal: 4200, contrib: 88.0, lv: '極致' },
         { name: '周李明珠', rel: '配偶', id: 'G220***147', birth: '1977/02/02', aum: 650, deal: 700, contrib: 13.2, lv: '會員3' }
       ] },
-    { key: 'F4', no: 'FM-000102', head: 'L', headName: '黃志明', headId: 'L104***852', lv: '家庭會員4', join: '2025/01/01', last: '2026/11/01', chg: 'down', deal: [1950, 1880], contrib: 49.0, rm: '陳志豪',
+    { key: 'F4', no: 'FM-000102', head: 'L', headName: '黃志明', headId: 'L104***852', lv: '家庭會員4', join: '2025/01/01', last: '2026/11/01', chg: 'down', deal: [1950, 1880], contrib: 49.0, rm: '10288 陳志豪',
       members: [
         { name: '黃志明', rel: '主戶', id: 'L104***852', birth: '1968/07/07', aum: 1100, deal: 1180, contrib: 30.5, lv: '會員4' },
         { name: '黃陳淑惠', rel: '配偶', id: 'L203***741', birth: '1970/10/10', aum: 640, deal: 700, contrib: 18.5, lv: '會員3' }
       ] },
-    { key: 'F5', no: 'FM-000156', head: 'M', headName: '蔡宜蓁', headId: 'M209***963', lv: '家庭會員4', join: '2025/06/01', last: '2025/06/01', chg: 'none', deal: [2300, 2350], contrib: 55.2, rm: '黃建宏',
+    { key: 'F5', no: 'FM-000156', head: 'M', headName: '蔡宜蓁', headId: 'M209***963', lv: '家庭會員4', join: '2025/06/01', last: '2025/06/01', chg: 'none', deal: [2300, 2350], contrib: 55.2, rm: '10471 黃建宏',
       members: [
         { name: '蔡宜蓁', rel: '主戶', id: 'M209***963', birth: '1979/09/19', aum: 900, deal: 980, contrib: 21.0, lv: '會員3' },
         { name: '蔡明哲', rel: '配偶', id: 'M108***258', birth: '1977/01/30', aum: 620, deal: 700, contrib: 16.2, lv: '會員3' },
@@ -181,6 +181,62 @@
   }
   MS.set = set;
   MS.state = state;
+
+  /* ------------------------------------------------------------ 分頁（12/07：每頁 10／20／50／100，預設 20） */
+
+  var PAGE_SIZES = [10, 20, 50, 100];
+  MS.pg = {};
+  MS.pageTotal = {};
+  function pgState(key) { return MS.pg[key] || (MS.pg[key] = { page: 1, size: 20 }); }
+
+  // 列表 renderer 先呼叫 paginate 取得目前頁的資料；同一個 key 的 pager 放在列表後面（DOM 順序在後）
+  MS.paginate = function (key, rows) {
+    var p = pgState(key);
+    MS.pageTotal[key] = rows.length;
+    var pages = Math.max(1, Math.ceil(rows.length / p.size));
+    if (p.page > pages) p.page = pages;
+    return rows.slice((p.page - 1) * p.size, p.page * p.size);
+  };
+  MS.resetPage = function (key) { pgState(key).page = 1; };
+
+  MS.R.pager = function (el) {
+    var key = el.getAttribute('data-key');
+    var p = pgState(key), total = MS.pageTotal[key] || 0;
+    var pages = Math.max(1, Math.ceil(total / p.size));
+    var from = total ? (p.page - 1) * p.size + 1 : 0, to = Math.min(total, p.page * p.size);
+    var nums = [];
+    for (var i = 1; i <= pages; i++) {
+      if (i === 1 || i === pages || Math.abs(i - p.page) <= 1) nums.push(i);
+      else if (nums[nums.length - 1] !== '…') nums.push('…');
+    }
+    var btn = function (label, page, cls, disabled, aria) {
+      return '<button type="button" class="' + (cls || '') + '" data-action="pg-go" data-key="' + key + '" data-page="' + page + '"' + (disabled ? ' disabled' : '') + (aria ? ' aria-label="' + aria + '"' : '') + (cls === 'is-current' ? ' aria-current="page"' : '') + '>' + label + '</button>';
+    };
+    return '<div class="ms-pager"><span class="ms-pager__info">共 ' + total + ' 筆' + (total ? '・第 ' + from + '–' + to + ' 筆' : '') + '</span>' +
+      '<label class="ms-pager__size">每頁 <select class="input select" data-pg-size="' + key + '" aria-label="每頁筆數">' +
+      PAGE_SIZES.map(function (n) { return '<option value="' + n + '"' + (n === p.size ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select> 筆</label>' +
+      '<nav class="ms-pager__nav" aria-label="分頁">' + btn('‹', p.page - 1, '', p.page <= 1, '上一頁') +
+      nums.map(function (n) { return n === '…' ? '<span class="ms-pager__gap">…</span>' : btn(n, n, n === p.page ? 'is-current' : '', false); }).join('') +
+      btn('›', p.page + 1, '', p.page >= pages, '下一頁') + '</nav></div>';
+  };
+
+  MS.actions['pg-go'] = function (t) {
+    var p = pgState(t.getAttribute('data-key'));
+    p.page = Math.max(1, Number(t.getAttribute('data-page')));
+    render();
+  };
+  document.addEventListener('change', function (e) {
+    var key = e.target.getAttribute && e.target.getAttribute('data-pg-size');
+    if (!key) return;
+    var p = pgState(key);
+    p.size = Number(e.target.value); p.page = 1;
+    render();
+  });
+  // 切換分頁、查詢對象時回到第 1 頁
+  MS.setHooks.push(function (key) {
+    if (key === 'tab1' || key === 'stab') { MS.resetPage('cases'); MS.resetPage('fam'); }
+    if (key === 'hmode' || key === 'cid' || key === 'head') MS.resetPage('history');
+  });
 
   /* ------------------------------------------------------------ 共用片段 */
 
@@ -288,7 +344,7 @@
   // 個人會員查詢列表（家庭會員頁 12/02 起改為申請案件列表，見 family-apply.js）
   MS.R.memberTable = function () {
     return '<table class="mr-table ms-sticky"><thead><tr><th>顧客</th><th>會員等級</th><th>入會日期</th><th>近一次升降等</th><th>本次異動</th><th class="is-num">近兩月往來總額</th><th class="is-num">近36月貢獻價值</th><th class="is-num">達成率</th><th>特殊名單</th><th>歸屬理專</th><th class="is-num">操作</th></tr></thead><tbody>' +
-      PEOPLE.map(function (p) {
+      MS.paginate('members', PEOPLE).map(function (p) {
         var open = 'screen=detail;cust=' + p.key + ';dtab=personal';
         return '<tr class="is-clickable" data-set="' + open + '" data-noactive><td>' + who(p.name, p.id) + '</td><td>' + lv(p.lv) + '</td><td>' + p.join + '</td><td>' + p.last + '</td><td>' + chg(p.chg) + '</td>' +
           '<td class="is-num">' + amt(p.deal[1]) + '</td><td class="is-num">' + amt(p.contrib) + '</td><td class="is-num">' + rate(p.rate) + '</td><td>' + special(p.special) + '</td><td>' + p.rm + '</td>' +
@@ -316,7 +372,7 @@
     var branch = state.role === 'branch';
     var mode = state.hmode;
     var fam = mode !== 'individual';
-    var rows = historyRows();
+    var rows = MS.paginate('history', historyRows());
     var hidden = function (k) { return branch && (k === 'app' || k === 'by' || k === 'rel'); };
     var cols = [['cid', '顧客'], fam ? ['head', '主戶ID'] : null, fam ? ['fno', '家庭系統編號'] : null, ['date', '異動日期'], ['src', '異動來源'], ['app', '上傳申請編號'], ['type', '異動類型'], ['lv', fam ? '家庭會員等級（前 → 後）' : '個人會員等級（前 → 後）'],
       ['aum', 'AuM (T-1)'], ['lum', 'LuM (T-1)'], ['contrib', '貢獻價值（前三年）'], ['deal', '往來總額 (T-1)'], ['list', '上傳名單類別'], ['reason', '異動原因'], ['until', '保護截止日'], ['note', '名單備註'], ['by', '名單上傳人員'], ['rel', '名單放行人員']]
@@ -341,7 +397,6 @@
       rows.map(function (r) { return '<tr>' + cols.map(function (c) { return '<td' + (isNum(c[0]) ? ' class="is-num"' : '') + '>' + cell(r, c[0]) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
   };
 
-  MS.R.historyCount = function () { return '共 ' + historyRows().length + ' 筆'; };
 
   MS.R.historyChip = function () {
     var v = state.hmode === 'household' ? state.head : state.cid;
@@ -364,7 +419,7 @@
 
   MS.R.detailHead = function () {
     var p = person(state.cust);
-    return '<nav class="breadcrumb" aria-label="麵包屑"><a href="#" data-set="screen=main" data-noactive>' + (cfg.page === 'family' ? '家庭會員' : '個人會員') + '</a><span>/</span><span>' + p.name + '</span></nav>' +
+    return '<div class="ms-toolbar"><button class="ms-back" type="button" data-set="screen=main" data-noactive>' + (cfg.page === 'family' ? '返回家庭會員' : '返回個人會員列表') + '</button></div>' +
       '<div class="ms-namecard"><span class="avatar">' + initial(p.name) + '</span><div><h1>' + p.name + '</h1><div class="ms-namecard__meta"><span style="font-family:var(--font-mono)">' + p.id + '</span><span>歸屬理專 ' + p.rm + '</span><span>資料更新日期 ' + DATA_DATE + '</span></div></div>' +
       '<div class="ms-namecard__actions"><a class="btn btn--secondary btn--sm" href="chatbot.html">個人 360 →</a></div></div>';
   };
@@ -429,13 +484,15 @@
   }
 
   // 家庭會員申請入口（12/02）：家庭會員頁直接開表單；其他頁連到家庭會員頁
+  // 12/07：加「補件」（補文件，見 family-supp.js）；極致家庭保護期內不提供編輯／取消，但可補件
   function familyActions(f) {
-    if (f.protect) return '';
     if (cfg.page === 'family') {
-      return '<div style="display:flex;gap:var(--space-2)"><button class="btn btn--secondary btn--sm" type="button" data-action="fa-edit-family" data-fam="' + f.key + '">編輯成員</button><button class="btn btn--ghost btn--sm" type="button" data-action="fa-cancel-family" data-fam="' + f.key + '">取消家庭會員</button></div>';
+      return '<div style="display:flex;gap:var(--space-2)"><button class="btn btn--secondary btn--sm" type="button" data-action="fs-new" data-fam="' + f.key + '">補件</button>' +
+        (f.protect ? '' : '<button class="btn btn--secondary btn--sm" type="button" data-action="fa-edit-family" data-fam="' + f.key + '">編輯成員</button><button class="btn btn--ghost btn--sm" type="button" data-action="fa-cancel-family" data-fam="' + f.key + '">取消家庭會員</button>') + '</div>';
     }
     var base = 'family-member.html?screen=form&fam=' + f.key + '&fmode=';
-    return '<div style="display:flex;gap:var(--space-2)"><a class="btn btn--secondary btn--sm" href="' + base + 'edit">編輯成員</a><a class="btn btn--ghost btn--sm" href="' + base + 'cancel">取消家庭會員</a></div>';
+    return '<div style="display:flex;gap:var(--space-2)"><a class="btn btn--secondary btn--sm" href="family-member.html?screen=supp&fam=' + f.key + '">補件</a>' +
+      (f.protect ? '' : '<a class="btn btn--secondary btn--sm" href="' + base + 'edit">編輯成員</a><a class="btn btn--ghost btn--sm" href="' + base + 'cancel">取消家庭會員</a>') + '</div>';
   }
 
   function familyDetailA(f) {

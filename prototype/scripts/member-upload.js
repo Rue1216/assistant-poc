@@ -13,7 +13,7 @@
   var MS = window.MS;
   var h = MS.h;
   var state = MS.state;
-  var U = (MS.U = { rows: [], removed: [], picked: {}, filter: 'all', editing: null, draft: null, selected: {}, seq: 100, ack: null });
+  var U = (MS.U = { rows: [], removed: [], picked: {}, filter: 'all', search: '', editing: null, draft: null, selected: {}, seq: 100, ack: null });
   var TODAY = '2026/12/02';
 
   /* ------------------------------------------------------------ 代碼 */
@@ -37,45 +37,41 @@
   /* ------------------------------------------------------------ 主機資料（示意） */
 
   var CUST = {
-    'A123***789': { birth: '1980/03/12', name: '王大明', lv: '會員4', rm: '林怡君' },
-    'B223***456': { birth: '1985/07/30', name: '陳美玲', lv: '會員3', rm: '陳志豪', otherWL: true },
-    'C101***321': { birth: '1972/11/02', name: '李志強', lv: '會員5', rm: '林怡君' },
-    'D202***654': { birth: '1990/01/15', name: '張雅婷', lv: '會員2', rm: '黃建宏' },
-    'F208***147': { birth: '1979/05/21', name: '吳淑芬', lv: '非會員', rm: '黃建宏' },
-    'Q211***666': { birth: '1966/02/14', name: '趙子龍', lv: '會員1', rm: '陳志豪', block: '死亡' },
-    'R102***777': { birth: '1993/09/09', name: '錢佳蓉', lv: '會員2', rm: '陳志豪' },
-    'G110***258': { birth: '1975/12/01', name: '周子豪', lv: '極致', rm: '林怡君' },
-    'S203***888': { birth: '1982/03/04', name: '孫立人', lv: '會員2', rm: '陳志豪' },
-    'T106***999': { birth: '1991/04/04', name: '李小華', lv: '會員3', rm: '黃建宏', openCase: true },
-    'U115***111': { birth: '1987/10/10', name: '林志明／林志銘', lv: '會員2', rm: '陳志豪',
+    'A123***789': { birth: '1980/03/12', name: '王大明', lv: '會員4', rm: '10533 林怡君' },
+    'B223***456': { birth: '1985/07/30', name: '陳美玲', lv: '會員3', rm: '10288 陳志豪', otherWL: true },
+    'C101***321': { birth: '1972/11/02', name: '李志強', lv: '會員5', rm: '10533 林怡君' },
+    'D202***654': { birth: '1990/01/15', name: '張雅婷', lv: '會員2', rm: '10471 黃建宏' },
+    'F208***147': { birth: '1979/05/21', name: '吳淑芬', lv: '非會員', rm: '10471 黃建宏' },
+    'Q211***666': { birth: '1966/02/14', name: '趙子龍', lv: '會員1', rm: '10288 陳志豪', block: '死亡' },
+    'R102***777': { birth: '1993/09/09', name: '錢佳蓉', lv: '會員2', rm: '10288 陳志豪' },
+    'G110***258': { birth: '1975/12/01', name: '周子豪', lv: '極致', rm: '10533 林怡君' },
+    'S203***888': { birth: '1982/03/04', name: '孫立人', lv: '會員2', rm: '10288 陳志豪' },
+    'T106***999': { birth: '1991/04/04', name: '李小華', lv: '會員3', rm: '10471 黃建宏', openCase: true },
+    'U115***111': { birth: '1987/10/10', name: '林志明／林志銘', lv: '會員2', rm: '10288 陳志豪',
       cip: [{ v: 'U1', label: '林志明', sub: 'CIP 00182736・會員2・信義分行' }, { v: 'U2', label: '林志銘', sub: 'CIP 00918273・會員1・板橋分行' }] },
-    'V208***222': { birth: '1995/06/06', name: '黃美華', lv: '會員2', rm: '林怡君' },
-    'H221***369': { birth: '1971/08/08', name: '許文華', lv: '會員1', rm: '陳志豪' },
-    'J310***246': { birth: '1977/07/17', name: '馮雅琪', lv: '會員3', rm: '黃建宏', pb: '私銀會員' },
+    'V208***222': { birth: '1995/06/06', name: '黃美華', lv: '會員2', rm: '10533 林怡君' },
+    'H221***369': { birth: '1971/08/08', name: '許文華', lv: '會員1', rm: '10288 陳志豪' },
+    'J310***246': { birth: '1977/07/17', name: '馮雅琪', lv: '會員3', rm: '10471 黃建宏', pb: '私銀會員' },
     // 家庭成員
-    'B220***135': { birth: '1982/06/18', name: '王林秀英', lv: '會員3', rm: '林怡君', otherWL: true },
-    'A131***246': { birth: '2008/01/09', name: '王小安', lv: '會員3', rm: '林怡君' },
-    'N104***333': { birth: '1970/09/01', name: '何俊宏', lv: '會員2', rm: '陳志豪' },
-    'N205***444': { birth: '1972/02/27', name: '何陳雅文', lv: '會員2', rm: '陳志豪' },
-    'N130***555': { birth: '2001/11/30', name: '何柏翰', lv: '會員1', rm: '黃建宏' },
-    'P118***666': { birth: '1965/04/04', name: '高志遠', lv: '會員4', rm: '林怡君' },
-    'P219***777': { birth: '1967/08/15', name: '高林玉珍', lv: '會員3', rm: '林怡君' },
-    'K103***741': { birth: '1984/05/05', name: '鄭家豪', lv: '會員3', rm: '黃建宏' },
-    'K230***852': { birth: '1986/02/02', name: '鄭林美玲', lv: '會員2', rm: '黃建宏' },
-    'Q106***888': { birth: '1978/10/21', name: '游文彬', lv: '會員3', rm: '黃建宏' },
-    'Q207***999': { birth: '1980/12/12', name: '游林佩君／游林佩珺', lv: '會員3', rm: '黃建宏',
+    'B220***135': { birth: '1982/06/18', name: '王林秀英', lv: '會員3', rm: '10533 林怡君', otherWL: true },
+    'A131***246': { birth: '2008/01/09', name: '王小安', lv: '會員3', rm: '10533 林怡君' },
+    'N104***333': { birth: '1970/09/01', name: '何俊宏', lv: '會員2', rm: '10288 陳志豪' },
+    'N205***444': { birth: '1972/02/27', name: '何陳雅文', lv: '會員2', rm: '10288 陳志豪' },
+    'N130***555': { birth: '2001/11/30', name: '何柏翰', lv: '會員1', rm: '10471 黃建宏' },
+    'P118***666': { birth: '1965/04/04', name: '高志遠', lv: '會員4', rm: '10533 林怡君' },
+    'P219***777': { birth: '1967/08/15', name: '高林玉珍', lv: '會員3', rm: '10533 林怡君' },
+    'K103***741': { birth: '1984/05/05', name: '鄭家豪', lv: '會員3', rm: '10471 黃建宏' },
+    'K230***852': { birth: '1986/02/02', name: '鄭林美玲', lv: '會員2', rm: '10471 黃建宏' },
+    'Q106***888': { birth: '1978/10/21', name: '游文彬', lv: '會員3', rm: '10471 黃建宏' },
+    'Q207***999': { birth: '1980/12/12', name: '游林佩君／游林佩珺', lv: '會員3', rm: '10471 黃建宏',
       cip: [{ v: 'Q1', label: '游林佩君', sub: 'CIP 00456123・會員3・東門分行' }, { v: 'Q2', label: '游林佩珺', sub: 'CIP 00789456・非會員・中壢分行' }] },
-    'Q130***111': { birth: '2005/03/03', name: '游承翰', lv: '會員1', rm: '黃建宏' },
-    'A232***468': { birth: '2010/09/18', name: '王小晴', lv: '會員1', rm: '林怡君' },
-    'C133***579': { birth: '2003/02/11', name: '李宗翰', lv: '會員2', rm: '黃建宏' },
-    'Y288***135': { birth: '1999/07/07', name: '江佩玲', lv: '會員2', rm: '陳志豪' }
+    'Q130***111': { birth: '2005/03/03', name: '游承翰', lv: '會員1', rm: '10471 黃建宏' },
   };
   function lookup(r) {
     var c = CUST[r.cid];
     return c && c.birth === r.birth ? c : null;
   }
   function familyByHead(id) { return MS.data.FAMILIES.filter(function (f) { return f.headId === id; })[0]; }
-  function familyOfMember(id) { return MS.data.FAMILIES.filter(function (f) { return f.members.some(function (m) { return m.id === id; }); })[0]; }
 
   /* ------------------------------------------------------------ 範例檔案 */
 
@@ -113,17 +109,9 @@
       { no: '0005', cid: 'Q130***111', birth: '2005/03/03', code: 'H', rel: '父子', grade: '2', until: '2027/12/31', note: '' }
     ];
   }
-  function suppFile() {
-    return [
-      { head: 'A123***789', cid: 'A232***468', birth: '2010/09/18', rel: '父女', note: '新增成員' },
-      { head: 'C101***321', cid: 'C133***579', birth: '2003/02/11', rel: '父子', note: '' },
-      { head: 'X999***000', cid: 'Y288***135', birth: '1999/07/07', rel: '配偶', note: '' }
-    ];
-  }
   var FIELDS = {
     individual: ['cid', 'birth', 'code', 'list', 'grade', 'until', 'note'],
-    family: ['no', 'cid', 'birth', 'code', 'rel', 'grade', 'until', 'note'],
-    supp: ['head', 'cid', 'birth', 'rel', 'note']
+    family: ['no', 'cid', 'birth', 'code', 'rel', 'grade', 'until', 'note']
   };
   function ut() { return state.ut || 'individual'; }
   function isFam() { return ut() !== 'individual'; }
@@ -139,7 +127,7 @@
   // 「已修正」示範：從錯誤檔案出發，模擬經辦在線上修改、新增、移除後的結果（覆核頁也用這份）
   function fixedData() {
     var kind = ut();
-    var rows = fromFile(kind === 'individual' ? indFile() : kind === 'family' ? famFile() : suppFile());
+    var rows = fromFile(kind === 'individual' ? indFile() : famFile());
     var removed = [];
     var byId = function (id) { return rows.filter(function (r) { return r.id === id; })[0]; };
     var drop = function (id) { var r = byId(id); rows.splice(rows.indexOf(r), 1); removed.push(r); };
@@ -160,17 +148,17 @@
       edit('r8', { until: '2027/12/31' });
       rows.push({ id: 'n1', line: null, status: 'added', orig: null, no: '0004', cid: 'K230***852', birth: '1986/02/02', code: 'H', rel: '配偶', grade: '2', until: '2027/12/31', note: '' });
       picked.r11 = 'Q1';
-    } else {
-      drop('r2'); drop('r3');
     }
     return { rows: rows, removed: removed, picked: picked };
   }
 
   function load(kind) {
-    U.editing = null; U.draft = null; U.selected = {}; U.filter = 'all'; U.lastKind = kind;
+    U.editing = null; U.draft = null; U.selected = {}; U.filter = 'all'; U.lastKind = kind; U.search = '';
+    MS.resetPage('upload');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-upload-search]'), function (i) { i.value = ''; });
     if (kind === 'empty') { U.rows = []; U.removed = []; U.picked = {}; return; }
     if (kind === 'fixed') { var d = fixedData(); U.rows = d.rows; U.removed = d.removed; U.picked = d.picked; return; }
-    U.rows = fromFile(ut() === 'individual' ? indFile() : ut() === 'family' ? famFile() : suppFile());
+    U.rows = fromFile(ut() === 'individual' ? indFile() : famFile());
     U.removed = []; U.picked = {};
   }
   MS.loadUpload = load;
@@ -209,8 +197,6 @@
       if (xt && !r.until) err('極致會員/極致家庭成員須設定會員資格保護截止日', 'until');
       if ((r.code === 'V' && r.rel && r.rel !== '主戶') || (r.code === 'W' && r.rel === '主戶')) err('「親屬關係」註記有誤，僅有會員註記=V-極致理財會員可為主戶', 'rel');
       if (!xt && !r.until) warn('請確認是否設定會員資格保護截止日', 'until');
-    } else {
-      if (r.rel === '主戶') err('補件成員之親屬關係不得為主戶（訊息待提供）', 'rel');
     }
 
     // 主機資料（ID ＋生日格式正確才查）
@@ -227,11 +213,6 @@
           if (U.picked[r.id]) warn('重號顧客');
           else c.push({ sev: 'pick', msg: '對應多筆 CIP 顧客資料，請選擇本次要修改之顧客', pick: 'cip' });
         }
-        if (kind === 'supp') {
-          var other = familyOfMember(r.cid);
-          if (other && other.headId === r.head) err('補件成員已是該家庭戶成員（訊息待提供）', 'cid');
-          else if (other) err('同一顧客不可同時存在於不同家庭', 'cid');
-        }
       }
     }
     // 同檔重複（個人）：比照重號顧客，選一筆生效
@@ -244,7 +225,7 @@
     return { checks: c };
   }
 
-  function groupKey(r) { return ut() === 'family' ? (r.no || '（未填家庭編號）') : ut() === 'supp' ? (r.head || '（未填主戶ID）') : null; }
+  function groupKey(r) { return ut() === 'family' ? (r.no || '（未填家庭編號）') : null; }
 
   function groupChecks(key, rows) {
     var c = [];
@@ -264,10 +245,6 @@
       if (Object.keys(rms).length > 1) err('同一家庭之家庭成員須歸屬同一理專', 'rm');
       var head = rows.filter(function (r) { return r.rel === '主戶'; })[0];
       if (head && familyByHead(head.cid)) c.push({ sev: 'warn', msg: '提醒：更新既有家庭戶須上傳完整家庭成員資料' });
-    } else if (ut() === 'supp') {
-      var fam = familyByHead(key);
-      if (!fam) err('主戶ID查無已生效之家庭戶（訊息待提供）', 'head');
-      else if (rows.some(function (r) { var cu = lookup(r); return cu && cu.rm !== fam.rm; })) err('同一家庭之家庭成員須歸屬同一理專', 'rm');
     }
     return c;
   }
@@ -315,6 +292,14 @@
     return c;
   }
   MS.uploadCounts = counts;
+  function passSearch(it) {
+    var q = U.search.trim().toLowerCase();
+    if (!q) return true;
+    var r = it.r, cu = lookup(r);
+    var name = cu ? (cu.cip && U.picked[r.id] ? cu.cip.filter(function (o) { return o.v === U.picked[r.id]; })[0].label : cu.name) : '';
+    return [r.cid, r.birth, name].some(function (v) { return (v || '').toLowerCase().indexOf(q) !== -1; });
+  }
+
   function passFilter(it) {
     var f = U.filter;
     if (f === 'all') return true;
@@ -436,19 +421,13 @@
   }
 
   function famRow(it) {
-    var r = it.r, s = sevOf(it), supp = ut() === 'supp';
+    var r = it.r, s = sevOf(it);
     if (inlineEdit() && U.editing === r.id) {
       var d = U.draft;
-      return supp
-        ? '<tr class="is-editing" data-edit-row="' + r.id + '"><td></td><td>' + control('head', d) + '</td>' + custCell(it, true) + '<td>' + checkCell(it) + '</td><td>' + control('birth', d) + '</td><td>' + control('rel', d) + '</td><td class="mr-muted">系統帶出</td><td>' + control('note', d) + '</td>' + opsCell(r) + '</tr>'
-        : '<tr class="is-editing" data-edit-row="' + r.id + '"><td></td><td>' + control('no', d) + '</td>' + custCell(it, true) + '<td>' + checkCell(it) + '</td><td>' + control('birth', d) + '</td><td>' + control('rel', d) + '</td><td>' + control('code', d) + '</td><td>' + control('grade', d) + '</td><td>' + control('until', d) + '</td><td class="mr-muted">系統帶出</td>' + opsCell(r) + '</tr>';
+      return '<tr class="is-editing" data-edit-row="' + r.id + '"><td></td><td>' + control('no', d) + '</td>' + custCell(it, true) + '<td>' + checkCell(it) + '</td><td>' + control('birth', d) + '</td><td>' + control('rel', d) + '</td><td>' + control('code', d) + '</td><td>' + control('grade', d) + '</td><td>' + control('until', d) + '</td><td class="mr-muted">系統帶出</td>' + opsCell(r) + '</tr>';
     }
     var click = '';
     var cls = 'sev-' + s + ' ms-fam-row' + (r.status === 'added' ? ' is-new' : '') + (U.editing === r.id ? ' is-active' : '') + (click ? ' is-clickable' : '');
-    if (supp) {
-      return '<tr class="' + cls + '"' + click + '>' + selCell(r) + '<td' + bad(it, 'head') + ' style="font-family:var(--font-mono)">' + val(r.head) + was(r, 'head') + '</td>' + custCell(it) + '<td>' + checkCell(it) + '</td><td' + bad(it, 'birth') + '>' + val(r.birth) + was(r, 'birth') + '</td>' +
-        '<td' + bad(it, 'rel') + '>' + val(r.rel) + was(r, 'rel') + '</td><td' + bad(it, 'rm') + '>' + sysRm(r) + '</td><td class="ms-notecell">' + (r.note || '<span class="mr-muted">—</span>') + '</td>' + opsCell(r) + '</tr>';
-    }
     return '<tr class="' + cls + '"' + click + '>' + selCell(r) + '<td style="font-family:var(--font-mono)">' + val(r.no) + was(r, 'no') + '</td>' + custCell(it) + '<td>' + checkCell(it) + '</td><td' + bad(it, 'birth') + '>' + val(r.birth) + was(r, 'birth') + '</td>' +
       '<td' + bad(it, 'rel') + '>' + val(r.rel) + was(r, 'rel') + '</td><td' + bad(it, 'code') + '>' + (r.code ? h.lv(codeName(r.code, true)) + (r.code === 'V' || r.code === 'W' ? ' <span class="mr-muted">' + r.code + '</span>' : '') : val('')) + was(r, 'code', function (v) { return codeName(v, true); }) + '</td>' +
       '<td' + bad(it, 'grade') + '>' + val(optLabel(GRADES, r.grade)) + was(r, 'grade', function (v) { return optLabel(GRADES, v); }) + '</td><td' + bad(it, 'until') + '>' + val(r.until) + was(r, 'until') + '</td>' +
@@ -458,20 +437,11 @@
   function groupHead(g, ncol) {
     var errs = g.checks.filter(function (c) { return c.sev === 'err'; });
     var warns = g.checks.filter(function (c) { return c.sev === 'warn'; });
-    var fam = ut() === 'supp' ? familyByHead(g.key) : null;
-    var title = ut() === 'supp' ? '主戶 ' + g.key + (fam ? '・' + fam.headName + ' 家・' + fam.lv + '・既有 ' + fam.members.length + ' 人＋補件 ' + g.rows.length + ' 人' : '') : '家庭編號 ' + g.key + '・' + g.rows.length + ' 人';
+    var title = '家庭編號 ' + g.key + '・' + g.rows.length + ' 人';
     var msgs = errs.map(function (c) { return '<span class="ms-check__line ms-check--err"><span class="ms-check__icon">✕</span>' + c.msg + '</span>'; })
       .concat(warns.map(function (c) { return '<span class="ms-check__line ms-check--warn"><span class="ms-check__icon">!</span>' + c.msg + '</span>'; })).join('');
     var html = '<tr class="ms-fam-head' + (errs.length ? ' sev-err' : '') + '"><td colspan="' + ncol + '"><div style="display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center"><span>' + title + '</span>' +
       (msgs || '<span class="ms-check__line ms-check--ok"><span class="ms-check__icon">✓</span>家庭結構檢核通過</span>') + '</div></td></tr>';
-    // 補件：既有成員逐欄列出（系統帶入、唯讀），與本次補件同一套欄位方便比對
-    if (fam) {
-      html += fam.members.map(function (m) {
-        return '<tr class="is-existing">' + (readonly() ? '' : '<td></td>') + '<td style="font-family:var(--font-mono)">' + g.key + '</td>' +
-          '<td><small class="ms-rowno">既有 <span class="ms-mark fa-mark--existing">系統帶入</span></small><span class="ms-who"><strong>' + m.name + '</strong><small>' + m.id + '</small></span></td>' +
-          '<td><span class="mr-muted">既有成員・不可修改</span></td><td>' + (m.birth || '—') + '</td><td>' + m.rel + '</td><td>' + fam.rm + '</td><td><span class="mr-muted">—</span></td>' + (readonly() ? '' : '<td></td>') + '</tr>';
-      }).join('');
-    }
     return html;
   }
 
@@ -479,20 +449,19 @@
     var sel0 = readonly() ? '' : '<th class="ms-selcell"><input class="check" type="checkbox" data-action="select-all" aria-label="全選"' + (U.rows.length && U.rows.every(function (r) { return U.selected[r.id]; }) ? ' checked' : '') + '></th>';
     var ops = readonly() ? '' : '<th class="ms-opscell"></th>';
     if (ut() === 'individual') return '<tr>' + sel0 + '<th>序號／顧客</th><th>檢核結果</th><th>顧客生日</th><th>保障會員等級（目前 → 上傳）</th><th>名單類別</th><th>升降等資格</th><th>保護截止日</th><th>備註</th>' + ops + '</tr>';
-    if (ut() === 'supp') return '<tr>' + sel0 + '<th>主戶ID</th><th>序號／顧客</th><th>檢核結果</th><th>顧客生日</th><th>親屬關係</th><th>理專</th><th>備註</th>' + ops + '</tr>';
     return '<tr>' + sel0 + '<th>家庭編號</th><th>序號／顧客</th><th>檢核結果</th><th>顧客生日</th><th>親屬關係</th><th>會員註記</th><th>升降等資格</th><th>保護截止日</th><th>理專</th>' + ops + '</tr>';
   }
-  function ncols() { return (ut() === 'individual' ? 8 : ut() === 'supp' ? 7 : 9) + (readonly() ? 0 : 2); }
+  function ncols() { return (ut() === 'individual' ? 8 : 9) + (readonly() ? 0 : 2); }
 
   MS.R.uploadTable = function () {
     if (!hasData()) return '';
     var ev = evaluate();
-    var items = ev.items.filter(passFilter);
+    var items = MS.paginate('upload', ev.items.filter(passFilter).filter(passSearch));
     if (inlineEdit() && U.editing && !items.some(function (it) { return it.r.id === U.editing; })) {
       var cur = ev.items.filter(function (it) { return it.r.id === U.editing; })[0];
       if (cur) items.unshift(cur);
     }
-    var hint = U.filter !== 'all' ? '<div class="ms-filterhint">篩選中：' + (U.filter === 'changed' ? '本次修改／新增' : U.filter.indexOf('msg:') === 0 ? U.filter.slice(4) : SEV_LABEL[U.filter]) + '（' + items.length + ' 筆）<button class="mr-link" type="button" data-action="filter" data-f="all">清除篩選</button></div>' : '';
+    var hint = (U.search.trim() ? '<div class="ms-filterhint">搜尋「' + U.search.trim() + '」：共 ' + MS.pageTotal.upload + ' 筆<button class="mr-link" type="button" data-action="upload-search-clear">清除搜尋</button></div>' : '') + (U.filter !== 'all' ? '<div class="ms-filterhint">篩選中：' + (U.filter === 'changed' ? '本次修改／新增' : U.filter.indexOf('msg:') === 0 ? U.filter.slice(4) : SEV_LABEL[U.filter]) + '（' + items.length + ' 筆）<button class="mr-link" type="button" data-action="filter" data-f="all">清除篩選</button></div>' : '');
     var body = '';
     var last = null;
     items.forEach(function (it) {
@@ -562,7 +531,7 @@
   };
 
   MS.R.fileCard = function () {
-    var name = { individual: '個人會員名單_202612.xlsx', family: '家庭會員名單_202612.xlsx', supp: '家庭補件_202612.xlsx' }[ut()];
+    var name = { individual: '個人會員名單_202612.xlsx', family: '家庭會員名單_202612.xlsx' }[ut()];
     if (U.manual) return '<div class="ms-file"><span class="ms-file__icon">✎</span><div><div class="ms-file__name">手動建立（未上傳檔案）</div><div class="ms-file__meta">逐筆新增資料；也可隨時改為上傳檔案（會覆蓋目前資料）</div></div><div class="ms-file__actions"><button class="btn btn--secondary btn--sm" type="button" data-action="choose-file">上傳檔案</button></div></div>';
     return '<div class="ms-file"><span class="ms-file__icon">XLSX</span><div><div class="ms-file__name">' + name + '</div><div class="ms-file__meta">2026/12/02 10:42 上傳・檔案 ' + (U.rows.filter(function (r) { return r.line; }).length + U.removed.filter(function (r) { return r.line; }).length) + ' 筆</div></div>' +
       '<div class="ms-file__actions"><button class="btn btn--ghost btn--sm" type="button" data-action="toast" data-msg="已下載檢核結果（含目前修改與錯誤訊息）">下載檢核結果</button><button class="btn btn--secondary btn--sm" type="button" data-action="choose-file">重新上傳</button></div></div>';
@@ -570,50 +539,62 @@
 
   /* ------------------------------------------------------------ 名單上傳：案件列表 */
 
+  // 第一層 tab1：list（名單上傳）｜unlock（卡控解控）；第二層 stab：ongoing｜review｜closed｜voided
   var CASES = [
     { no: 'APP-202612-004', type: '個人會員', ut: 'individual', date: '2026/12/02', by: '10512 王小明', n: 14, status: '暫存中', rel: '—', ds: 'err' },
-    { no: 'APP-202612-003', type: '家庭會員補件', ut: 'supp', date: '2026/12/02', by: '10512 王小明', n: 3, status: '暫存中', rel: '—', ds: 'err' },
     { no: 'APP-202612-002', type: '家庭會員', ut: 'family', date: '2026/12/01', by: '10512 王小明', n: 12, status: '退回經辦', rel: '—', ds: 'fixed' },
     { no: 'APP-202611-010', type: '個人會員', ut: 'individual', date: '2026/11/28', by: '10512 王小明', n: 12, status: '覆核中', rel: '—' },
     { no: 'APP-202611-007', type: '家庭會員', ut: 'family', date: '2026/11/25', by: '10533 林怡君', n: 12, status: '覆核中', rel: '—' },
     { no: 'APP-202611-005', type: '個人會員', ut: 'individual', date: '2026/11/20', by: '10533 林怡君', n: 120, status: '已生效', rel: '2026/11/21' },
-    { no: 'APP-202607-009', type: '家庭會員補件', ut: 'supp', date: '2026/07/28', by: '10533 林怡君', n: 1, status: '已生效', rel: '2026/08/01' },
-    { no: 'APP-202611-002', type: '個人會員', ut: 'individual', date: '2026/11/05', by: '10512 王小明', n: 2, status: '取消', rel: '—' }
+    { no: 'APP-202611-004', type: '家庭會員', ut: 'family', date: '2026/11/18', by: '10533 林怡君', n: 8, status: '已生效', rel: '2026/11/19' },
+    { no: 'APP-202611-002', type: '個人會員', ut: 'individual', date: '2026/11/05', by: '10512 王小明', n: 2, status: '已銷案', rel: '—' },
+    { no: 'APP-202610-006', type: '家庭會員', ut: 'family', date: '2026/10/22', by: '10533 林怡君', n: 4, status: '已銷案', rel: '—' }
   ];
-  var STATUS_BADGE = { '暫存中': 'draft', '覆核中': 'info', '退回經辦': 'error', '已生效': 'published', '取消': 'archived' };
+  var UNLOCKS = [
+    { no: 'UNL-202612-001', unit: '個人金融部', by: '10512 王小明', n: 2, time: '2026/12/01 14:20', status: '暫存中' },
+    { no: 'UNL-202612-002', unit: '個人金融部', by: '10533 林怡君', n: 1, time: '2026/12/02 09:15', status: '覆核中' },
+    { no: 'UNL-202611-001', unit: '個人金融部', by: '10533 林怡君', n: 1, time: '2026/11/12 09:05', status: '已生效' },
+    { no: 'UNL-202610-003', unit: '個人金融部', by: '10512 王小明', n: 3, time: '2026/10/08 16:40', status: '已銷案' }
+  ];
+  var STATUS_BADGE = { '暫存中': 'draft', '覆核中': 'info', '退回經辦': 'error', '已生效': 'published', '已銷案': 'archived' };
+  var STAB_OF = { '暫存中': 'ongoing', '退回經辦': 'ongoing', '覆核中': 'review', '已生效': 'closed', '已銷案': 'voided' };
   MS.uploadCases = CASES;
 
+  function stab() { return state.stab || 'ongoing'; }
+  function inTab(list) { return list.filter(function (c) { return STAB_OF[c.status] === stab(); }); }
+  function badge(s) { return '<span class="badge badge--' + STATUS_BADGE[s] + '">' + s + '</span>'; }
+
+  MS.R.caseCount = function (el) {
+    var list = state.tab1 === 'unlock' ? UNLOCKS : CASES;
+    var n = list.filter(function (c) { return STAB_OF[c.status] === el.getAttribute('data-tab'); }).length;
+    return n ? '<span class="ms-subtabs__count">' + n + '</span>' : '';
+  };
+
   MS.R.caseTable = function () {
-    var sub = state.sub;
-    var badge = function (s) { return '<span class="badge badge--' + STATUS_BADGE[s] + '">' + s + '</span>'; };
-    if (sub === 'unlock') {
-      var rows = [
-        { no: 'UNL-202612-001', unit: '個人金融部', by: '10512 王小明', n: 2, time: '2026/12/01 14:20', status: '暫存中' },
-        { no: 'UNL-202611-001', unit: '個人金融部', by: '10533 林怡君', n: 1, time: '2026/11/12 09:05', status: '已生效' }
-      ];
+    var maker = state.role === 'maker', checker = state.role === 'checker';
+    var empty = function (n) { return '<div class="mr-empty">沒有' + { ongoing: '進行中', review: '待放行', closed: '已結案', voided: '已銷案' }[stab()] + '的' + n + '</div>'; };
+    if (state.tab1 === 'unlock') {
+      var rows = MS.paginate('cases', inTab(UNLOCKS));
+      if (!rows.length) return empty('解控申請');
       return '<table class="mr-table"><thead><tr><th>系統編號</th><th>申請單位</th><th>經辦人</th><th class="is-num">申請筆數</th><th>申請時間</th><th>狀態</th><th class="is-num">操作</th></tr></thead><tbody>' +
         rows.map(function (r) {
+          var label = r.status === '暫存中' && maker ? '編輯' : r.status === '覆核中' && checker ? '覆核' : '查看';
           return '<tr><td>' + r.no + '</td><td>' + r.unit + '</td><td>' + r.by + '</td><td class="is-num">' + r.n + '</td><td>' + r.time + '</td><td>' + badge(r.status) + '</td>' +
-            '<td class="is-num"><button class="btn btn--secondary btn--sm" type="button" data-set="screen=doc;doc=unlock;found=none" data-noactive>查看明細</button></td></tr>';
+            '<td class="is-num"><button class="btn btn--secondary btn--sm" type="button" data-set="screen=doc;doc=unlock;found=none" data-noactive>' + label + '</button></td></tr>';
         }).join('') + '</tbody></table>';
     }
-    var list = CASES.filter(function (c) {
-      if (sub === 'review') return c.status === '覆核中' || c.status === '已生效';
-      return true;
-    });
-    if (sub === 'review') {
-      return '<table class="mr-table"><thead><tr><th>系統編號</th><th>申請類型</th><th>申請單位</th><th>經辦人</th><th class="is-num">申請筆數</th><th>上傳時間</th><th>狀態</th><th class="is-num">操作</th></tr></thead><tbody>' +
-        list.map(function (c) {
-          return '<tr><td>' + c.no + '</td><td>' + c.type + '</td><td>個人金融部</td><td>' + c.by + '</td><td class="is-num">' + c.n + '</td><td>' + c.date + ' 10:12</td><td>' + badge(c.status) + '</td>' +
-            '<td class="is-num"><button class="btn btn--secondary btn--sm" type="button" data-action="open-case" data-ut="' + c.ut + '" data-doc="review" data-ds="fixed">查看明細</button></td></tr>';
-        }).join('') + '</tbody></table>';
-    }
+    var list = MS.paginate('cases', inTab(CASES));
+    if (!list.length) return empty('案件');
     return '<table class="mr-table"><thead><tr><th>申請編號</th><th>上傳類型</th><th>申請日期</th><th>上傳人員</th><th class="is-num">筆數</th><th>狀態</th><th>放行日期</th><th class="is-num">操作</th></tr></thead><tbody>' +
       list.map(function (c) {
-        var editable = c.status === '暫存中' || c.status === '退回經辦';
-        var ops = editable
-          ? '<button class="btn btn--secondary btn--sm" type="button" data-action="open-case" data-ut="' + c.ut + '" data-doc="upload" data-ds="' + c.ds + '" data-returned="' + (c.status === '退回經辦' ? 'y' : 'n') + '">編輯</button>' + (c.status === '暫存中' ? ' <button class="btn btn--ghost btn--sm" type="button" data-action="toast" data-msg="已刪除暫存案件（示意）">刪除</button>' : '')
-          : '<button class="btn btn--secondary btn--sm" type="button" data-action="open-case" data-ut="' + c.ut + '" data-doc="review" data-ds="fixed">查看</button>';
+        var editable = (c.status === '暫存中' || c.status === '退回經辦') && maker;
+        var ops;
+        if (editable) {
+          ops = '<button class="btn btn--secondary btn--sm" type="button" data-action="open-case" data-ut="' + c.ut + '" data-doc="upload" data-ds="' + c.ds + '" data-returned="' + (c.status === '退回經辦' ? 'y' : 'n') + '">編輯</button>' +
+            ' <button class="btn btn--ghost btn--sm" type="button" data-action="toast" data-msg="已銷案，案件移至「已銷案」（示意）">銷案</button>';
+        } else {
+          ops = '<button class="btn btn--secondary btn--sm" type="button" data-action="open-case" data-ut="' + c.ut + '" data-doc="review" data-ds="fixed">' + (c.status === '覆核中' && checker ? '覆核' : '查看') + '</button>';
+        }
         return '<tr' + (c.status === '退回經辦' ? ' class="sev-err"' : '') + '><td>' + c.no + '</td><td>' + c.type + '</td><td>' + c.date + '</td><td>' + c.by + '</td><td class="is-num">' + c.n + '</td><td>' + badge(c.status) + '</td><td>' + c.rel + '</td><td class="is-num">' + ops + '</td></tr>';
       }).join('') + '</tbody></table>';
   };
@@ -631,9 +612,9 @@
     }
     var list = [{ id: 'B310***864', birth: '1969/04/30', name: '曾國雄', reason: '顧客來電申請恢復' }];
     if (found === 'added') list.push({ id: 'F208***147', birth: '1979/05/21', name: '吳淑芬', reason: '顧客 11/28 臨櫃申請恢復會員資格' });
-    return '<div class="ms-toolbar"><button class="mr-link" type="button" data-set="screen=main;sub=unlock" data-noactive>← 返回卡控解控</button></div>' +
+    return '<div class="ms-toolbar"><button class="ms-back" type="button" data-set="screen=main;tab1=unlock" data-noactive>返回卡控解控</button></div>' +
       '<div class="mr-head"><div><h1>卡控名單解控 <span class="badge badge--draft">暫存中</span></h1><p>解控後顧客回到會員資格計算範圍，次月初依升降等規則判斷。</p></div></div>' +
-      '<section class="card mr-card" style="padding:var(--space-5) var(--space-4)"><ol class="mr-steps" style="grid-template-columns:repeat(3,1fr)"><li class="mr-step is-current"><span class="mr-step__dot"></span><span class="mr-step__label">建立名單</span><span class="mr-step__meta">2026/12/01・王小明</span></li><li class="mr-step"><span class="mr-step__dot"></span><span class="mr-step__label">系統檢核</span></li><li class="mr-step"><span class="mr-step__dot"></span><span class="mr-step__label">送出放行</span></li></ol></section>' +
+      '<section class="card mr-card" style="padding:var(--space-5) var(--space-4)"><ol class="mr-steps" style="grid-template-columns:repeat(3,1fr)"><li class="mr-step is-current"><span class="mr-step__dot"></span><span class="mr-step__label">建立名單</span><span class="mr-step__meta">2026/12/01・10512 王小明</span></li><li class="mr-step"><span class="mr-step__dot"></span><span class="mr-step__label">系統檢核</span></li><li class="mr-step"><span class="mr-step__dot"></span><span class="mr-step__label">送出放行</span></li></ol></section>' +
       '<section class="card mr-card"><div class="mr-card__head"><h2>申請資訊</h2></div><div class="mr-card__body"><dl class="mr-info"><div><dt>申請編號</dt><dd>UNL-202612-001</dd></div><div><dt>申請單位</dt><dd>個人金融部</dd></div><div><dt>經辦人員</dt><dd>10512 王小明</dd></div><div class="is-full"><dt>本案解控原因</dt><dd><textarea class="textarea" rows="2">顧客主動申請恢復大個金會員資格</textarea></dd></div></dl></div></section>' +
       '<section class="card mr-card"><div class="mr-card__head"><h2>查詢顧客</h2><p>以顧客 ID ＋生日單筆查詢；無卡控名單者不可加入</p></div><div class="mr-card__body" style="display:grid;gap:var(--space-4)">' +
       '<div class="mr-filter" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;padding:0"><label class="field"><span class="field__label">顧客ID</span><input class="input" type="text" value="F208***147" data-unlock-id></label><label class="field"><span class="field__label">顧客生日</span><input class="input" type="text" value="1979/05/21"></label><div class="mr-filter__btns"><button class="btn btn--primary" type="button" data-action="unlock-search">查詢</button></div></div>' +
@@ -641,7 +622,7 @@
       '<section class="card mr-card"><div class="mr-card__head"><h2>本次解控名單（' + list.length + '）</h2></div><table class="mr-table"><thead><tr><th>顧客</th><th>顧客生日</th><th>目前名單類別</th><th>會員註記</th><th>解控原因</th><th class="is-num"></th></tr></thead><tbody>' +
       list.map(function (r) { return '<tr><td>' + h.who(r.name, r.id) + '</td><td>' + r.birth + '</td><td>' + h.special({ type: '卡控名單', until: '9999/12/31' }) + '</td><td>Z-非大個金會員</td><td>' + r.reason + '</td><td class="is-num"><button class="btn btn--ghost btn--sm" type="button" data-action="toast" data-msg="已移除（示意）">移除</button></td></tr>'; }).join('') +
       '</tbody></table></section>' +
-      '<div class="mr-actionbar"><span class="mr-actionbar__hint">共 ' + list.length + ' 筆</span><button class="btn btn--ghost" type="button" data-set="screen=main;sub=unlock" data-noactive>取消</button><button class="btn btn--secondary" type="button" data-action="toast" data-msg="已暫存">暫存</button><button class="btn btn--primary" type="button" data-action="toast" data-msg="已送出放行（示意）">送出放行</button></div>';
+      '<div class="mr-actionbar"><span class="mr-actionbar__hint">共 ' + list.length + ' 筆</span><button class="btn btn--ghost" type="button" data-set="screen=main;tab1=unlock" data-noactive>取消</button><button class="btn btn--secondary" type="button" data-action="toast" data-msg="已暫存">暫存</button><button class="btn btn--primary" type="button" data-action="toast" data-msg="已送出放行（示意）">送出放行</button></div>';
   };
 
   /* ------------------------------------------------------------ 動作 */
@@ -726,7 +707,7 @@
     if (ut() === 'individual') { r.list = '2'; r.grade = '2'; }
     if (ut() === 'family') { r.grade = '2'; }
     U.rows.unshift(r);
-    U.filter = 'all';
+    U.filter = 'all'; U.search = ''; MS.resetPage('upload');
     startEdit(r.id);
   };
   A.remove = function (t) {
@@ -776,7 +757,8 @@
     });
     d.close(); U.selected = {}; MS.render(); toast('已批次設定 ' + n + ' 筆並重新檢核');
   };
-  A.filter = function (t) { U.filter = t.getAttribute('data-f'); MS.render(); };
+  A.filter = function (t) { U.filter = t.getAttribute('data-f'); MS.resetPage('upload'); MS.render(); };
+  A['upload-search-clear'] = function () { U.search = ''; MS.resetPage('upload'); Array.prototype.forEach.call(document.querySelectorAll('[data-upload-search]'), function (i) { i.value = ''; }); MS.render(); };
   A.recheck = function () { MS.render(); toast('已重新檢核全部 ' + counts().all + ' 筆（主機資料為最新）'); };
 
   A.pick = function (t) {
@@ -862,7 +844,7 @@
     if (c.err || c.pick) { toast(c.err ? '尚有 ' + c.err + ' 筆錯誤，請修改或移除' : '尚有 ' + c.pick + ' 筆待選擇', true); return true; }
     return false;
   }
-  function done() { toast('已送出覆核（示意）'); setTimeout(function () { MS.set('screen=main;sub=mine'); }, 600); }
+  function done() { toast('已送出覆核（示意）'); setTimeout(function () { MS.set('screen=main;tab1=list;stab=ongoing'); }, 600); }
   A.submit = function () { if (blockSubmit()) return; if (counts().warn) { MS.render(); document.getElementById('dlg-ack').showModal(); return; } done(); };
   A['ack-confirm'] = function () { document.getElementById('dlg-ack').close(); done(); };
   A.save = function () {
@@ -874,14 +856,20 @@
     var op = document.querySelector('[data-opinion]:not([hidden])');
     op = Array.prototype.slice.call(document.querySelectorAll('[data-opinion]')).filter(function (x) { return x.offsetParent; })[0] || op;
     if (!op.value.trim()) { op.classList.add('is-invalid'); op.focus(); toast('退回經辦時須填寫覆核意見', true); return; }
-    op.classList.remove('is-invalid'); toast('已退回經辦（示意）'); setTimeout(function () { MS.set('screen=main;sub=review'); }, 600);
+    op.classList.remove('is-invalid'); toast('已退回經辦（示意）'); setTimeout(function () { MS.set('screen=main;tab1=list;stab=review'); }, 600);
   };
   A.approve = function () {
     if (state.rel === 'fail') { MS.set('relresult=fail'); toast('再次檢核未通過，已退回經辦', true); return; }
-    toast('覆核通過，會員資格生效（示意）'); setTimeout(function () { MS.set('screen=main;sub=review'); }, 600);
+    toast('覆核通過，會員資格生效（示意）'); setTimeout(function () { MS.set('screen=main;tab1=list;stab=review'); }, 600);
   };
   A['unlock-search'] = function () { MS.set('found=' + (document.querySelector('[data-unlock-id]').value.indexOf('F208') === 0 ? 'yes' : 'no')); };
   A['unlock-add'] = function () { MS.set('found=added'); toast('已加入本次解控名單'); };
+
+  // 表單內搜尋（輸入框不在 data-render 裡，重繪時不會失去焦點）
+  document.addEventListener('input', function (e) {
+    if (!e.target.hasAttribute || !e.target.hasAttribute('data-upload-search')) return;
+    U.search = e.target.value; MS.resetPage('upload'); MS.render();
+  });
 
   // 編輯中欄位即時寫回草稿（重新繪製時不會遺失輸入）
   document.addEventListener('input', function (e) {
@@ -945,7 +933,7 @@
       '<dialog class="ms-dialog" id="dlg-bulk"><div class="ms-dialog__head"><h2>批次設定</h2><p>套用到勾選的資料；套用後逐筆重新檢核。</p></div><div class="ms-dialog__body">' +
       '<label class="field"><span class="field__label"><input class="check" type="checkbox" data-bulk-on="until" checked> 會員資格保護截止日</span><input class="input" data-bulk="until" value="2027/12/31" placeholder="YYYY/MM/DD，留空代表不設定"></label>' +
       '<label class="field"><span class="field__label"><input class="check" type="checkbox" data-bulk-on="grade"> 會員升降等資格</span><select class="input select" data-bulk="grade"><option value="1">1-維持原等級</option><option value="2" selected>2-僅可升等</option></select></label>' +
-      '<p class="mr-muted" style="font-size:var(--text-xs)">家庭會員須整戶一致；只勾部分成員可能造成「須一致」錯誤。補件不適用（沿用家庭戶設定）。</p></div>' +
+      '<p class="mr-muted" style="font-size:var(--text-xs)">家庭會員須整戶一致；只勾部分成員可能造成「須一致」錯誤。</p></div>' +
       '<div class="ms-dialog__foot"><button class="btn btn--ghost" type="button" data-close>取消</button><button class="btn btn--primary" type="button" data-action="bulk-apply">套用</button></div></dialog>');
   });
 })();

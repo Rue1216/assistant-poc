@@ -3,7 +3,7 @@
    依賴 membership.js（MS 狀態機與 MS.h），須在其後載入。
    規格：docs/member/會員經營/3_家庭會員.md「家庭會員申請」「介面需求」。
 
-   - 列表＝家庭會員查詢（申請案件），12/02 起不分頁，以申請狀態篩選
+   - 列表＝家庭會員查詢（申請案件），12/07 起分「進行中｜待放行｜已結案｜已銷案」；補件（補文件）見 family-supp.js
    - 表單三種模式：new（新申請）／edit（編輯成員：可同時新增與刪除）／cancel（取消家庭會員）
    - 角色：rm 分行理專｜bm 營業單位主管｜hqm 總行經辦｜hqc 總行主管
    - 12/02 決議採 A 版「送出時檢核」：直式單頁，按送出後於頁首列出所有阻擋項目（規格「送出時一起檢核顯示」）
@@ -13,26 +13,26 @@
   var MS = window.MS;
   var h = MS.h;
   var state = MS.state;
-  var ME = '林怡君';         // 原型：分行理專登入者
+  var ME = '10533 林怡君';         // 原型：分行理專登入者
   var MY_BRANCH = '信義分行'; // 原型：營業單位主管所屬分行
   var TODAY = '2026/12/02';
 
   /* ------------------------------------------------------------ 主機資料（示意） */
 
   var C = {
-    'M310***246': { birth: '1975/04/12', name: '吳志偉', lv: '會員4', rm: '林怡君', aum: [1500, 1480] },
-    'M311***357': { birth: '1977/08/03', name: '吳林淑芬', lv: '會員3', rm: '林怡君', aum: [560, 540] },
-    'M330***468': { birth: '2003/02/14', name: '吳承恩', lv: '會員2', rm: '林怡君', aum: [80, 75] },
-    'M331***579': { birth: '2005/09/09', name: '吳佳穎', lv: '會員1', rm: '陳志豪', aum: [30, 30] },
-    'Z901***112': { birth: '1990/01/01', name: '許志宏', lv: '非會員', rm: '林怡君', aum: [5, 5] },
-    'T106***999': { birth: '1991/04/04', name: '李小華', lv: '會員3', rm: '林怡君', aum: [200, 190], pending: '個人卡控/白名單申請中' },
+    'M310***246': { birth: '1975/04/12', name: '吳志偉', lv: '會員4', rm: '10533 林怡君', aum: [1500, 1480] },
+    'M311***357': { birth: '1977/08/03', name: '吳林淑芬', lv: '會員3', rm: '10533 林怡君', aum: [560, 540] },
+    'M330***468': { birth: '2003/02/14', name: '吳承恩', lv: '會員2', rm: '10533 林怡君', aum: [80, 75] },
+    'M331***579': { birth: '2005/09/09', name: '吳佳穎', lv: '會員1', rm: '10288 陳志豪', aum: [30, 30] },
+    'Z901***112': { birth: '1990/01/01', name: '許志宏', lv: '非會員', rm: '10533 林怡君', aum: [5, 5] },
+    'T106***999': { birth: '1991/04/04', name: '李小華', lv: '會員3', rm: '10533 林怡君', aum: [200, 190], pending: '個人卡控/白名單申請中' },
     'N501***234': { birth: '1983/03/03', name: '蘇文傑', lv: '會員2', rm: '', aum: [60, 60] },
-    'R512***333': { birth: '1969/06/06', name: '周美君', lv: '會員4', rm: '黃建宏', aum: [1200, 1180] },
-    'Q106***888': { birth: '1978/10/21', name: '游文彬', lv: '會員3', rm: '林怡君', aum: [1400, 1350] },
-    'Q130***111': { birth: '2005/03/03', name: '游承翰', lv: '會員1', rm: '林怡君', aum: [700, 690] },
-    'A232***468': { birth: '2010/09/18', name: '王小晴', lv: '會員1', rm: '林怡君', aum: [20, 20] }
+    'R512***333': { birth: '1969/06/06', name: '周美君', lv: '會員4', rm: '10471 黃建宏', aum: [1200, 1180] },
+    'Q106***888': { birth: '1978/10/21', name: '游文彬', lv: '會員3', rm: '10533 林怡君', aum: [1400, 1350] },
+    'Q130***111': { birth: '2005/03/03', name: '游承翰', lv: '會員1', rm: '10533 林怡君', aum: [700, 690] },
+    'A232***468': { birth: '2010/09/18', name: '王小晴', lv: '會員1', rm: '10533 林怡君', aum: [20, 20] }
   };
-  var BRANCH = { '林怡君': '信義分行', '陳志豪': '板橋分行', '黃建宏': '東門分行' };
+  var BRANCH = { '10533 林怡君': '信義分行', '10288 陳志豪': '板橋分行', '10471 黃建宏': '東門分行' };
 
   // 既有家庭成員也當成可查到的顧客
   MS.data.FAMILIES.forEach(function (f) {
@@ -47,14 +47,17 @@
   /* ------------------------------------------------------------ 申請案件 */
 
   var CASES = [
-    { no: 'FA-202612-006', date: '2026/12/02', upd: '2026/12/02', head: 'M310***246', name: '吳志偉', plv: '會員4', flv: '', branch: '信義分行', rm: '林怡君', status: '理專處理中', mode: 'new' },
-    { no: 'FA-202612-004', date: '2026/12/01', upd: '2026/12/01', head: 'A123***789', name: '王大明', plv: '會員4', flv: '家庭會員4', branch: '信義分行', rm: '林怡君', status: '主管覆核中', mode: 'edit', fam: 'F1' },
-    { no: 'FA-202611-012', date: '2026/11/28', upd: '2026/11/29', head: 'Q106***888', name: '游文彬', plv: '會員3', flv: '', branch: '信義分行', rm: '林怡君', status: '主管退回', mode: 'new' },
-    { no: 'FA-202611-008', date: '2026/11/25', upd: '2026/11/25', head: 'M209***963', name: '蔡宜蓁', plv: '會員3', flv: '家庭會員4', branch: '東門分行', rm: '黃建宏', status: '主管覆核中', mode: 'cancel', fam: 'F5' },
-    { no: 'FA-202611-003', date: '2026/11/05', upd: '2026/11/06', head: 'C101***321', name: '李志強', plv: '會員5', flv: '家庭會員5', branch: '信義分行', rm: '林怡君', status: '已結案', mode: 'new', fam: 'F2' },
-    { no: 'FA-202503-001', date: '2025/03/01', upd: '2025/03/03', head: 'A123***789', name: '王大明', plv: '會員4', flv: '家庭會員4', branch: '信義分行', rm: '林怡君', status: '已結案', mode: 'new', fam: 'F1' }
+    { no: 'FA-202612-006', date: '2026/12/02', upd: '2026/12/02', head: 'M310***246', name: '吳志偉', plv: '會員4', flv: '', branch: '信義分行', rm: '10533 林怡君', status: '理專處理中', mode: 'new' },
+    { no: 'FA-202612-004', date: '2026/12/01', upd: '2026/12/01', head: 'A123***789', name: '王大明', plv: '會員4', flv: '家庭會員4', branch: '信義分行', rm: '10533 林怡君', status: '主管覆核中', mode: 'edit', fam: 'F1' },
+    { no: 'FA-202611-012', date: '2026/11/28', upd: '2026/11/29', head: 'Q106***888', name: '游文彬', plv: '會員3', flv: '', branch: '信義分行', rm: '10533 林怡君', status: '主管退回', mode: 'new' },
+    { no: 'FA-202611-008', date: '2026/11/25', upd: '2026/11/25', head: 'M209***963', name: '蔡宜蓁', plv: '會員3', flv: '家庭會員4', branch: '東門分行', rm: '10471 黃建宏', status: '主管覆核中', mode: 'cancel', fam: 'F5' },
+    { no: 'FA-202611-003', date: '2026/11/05', upd: '2026/11/06', head: 'C101***321', name: '李志強', plv: '會員5', flv: '家庭會員5', branch: '信義分行', rm: '10533 林怡君', status: '已結案', mode: 'new', fam: 'F2' },
+    { no: 'FA-202503-001', date: '2025/03/01', upd: '2025/03/03', head: 'A123***789', name: '王大明', plv: '會員4', flv: '家庭會員4', branch: '信義分行', rm: '10533 林怡君', status: '已結案', mode: 'new', fam: 'F1' },
+    { no: 'FA-202611-001', date: '2026/11/02', upd: '2026/11/04', head: 'R512***333', name: '周美君', plv: '會員4', flv: '', branch: '東門分行', rm: '10471 黃建宏', status: '已銷案', mode: 'new' },
+    { no: 'FA-202610-005', date: '2026/10/15', upd: '2026/10/16', head: 'M310***246', name: '吳志偉', plv: '會員4', flv: '', branch: '信義分行', rm: '10533 林怡君', status: '已銷案', mode: 'new' }
   ];
-  var STATUS_BADGE = { '理專處理中': 'draft', '主管覆核中': 'info', '主管退回': 'error', '已結案': 'published' };
+  var STATUS_BADGE = { '理專處理中': 'draft', '主管覆核中': 'info', '主管退回': 'error', '已結案': 'published', '已銷案': 'archived' };
+  var STAB_OF = { '理專處理中': 'ongoing', '主管退回': 'ongoing', '主管覆核中': 'review', '已結案': 'closed', '已銷案': 'voided' };
   var MODE_LABEL = { new: '新申請', edit: '編輯成員', cancel: '取消家庭會員' };
 
   function role() { return state.role || 'rm'; }
@@ -69,8 +72,9 @@
   }
 
   MS.R.applyCases = function () {
-    var list = visibleCases();
-    if (!list.length) return '<div class="mr-empty">沒有符合的案件</div>';
+    var tab = state.stab || 'ongoing';
+    var list = MS.paginate('fam', visibleCases().filter(function (c) { return STAB_OF[c.status] === tab; }));
+    if (!list.length) return '<div class="mr-empty">沒有' + { ongoing: '進行中', review: '待放行', closed: '已結案', voided: '已銷案' }[tab] + '的申請案件</div>';
     return '<table class="mr-table ms-sticky"><thead><tr><th>操作</th><th>案件編號</th><th>申請日期</th><th>資料更新日期</th><th>主戶</th><th>個人會員等級</th><th>家庭會員等級</th><th>所屬分行</th><th>所屬理專</th><th>申請狀態</th></tr></thead><tbody>' +
       list.map(function (c) {
         var ops = '<button class="btn btn--secondary btn--sm" type="button" data-action="fa-open" data-no="' + c.no + '">' + ((c.status === '理專處理中' || c.status === '主管退回') && isMaker() ? '編輯' : c.status === '主管覆核中' && isChecker() ? '覆核' : '查看') + '</button>';
@@ -78,6 +82,12 @@
         return '<tr' + (c.status === '主管退回' ? ' class="sev-err"' : '') + '><td>' + ops + '</td><td>' + c.no + '</td><td>' + c.date + '</td><td>' + c.upd + '</td><td>' + h.who(c.name, c.head) + '</td><td>' + h.lv(c.plv) + '</td><td>' + (c.flv ? h.lv(c.flv) : '<span class="mr-muted">—</span>') + '</td><td>' + c.branch + '</td><td>' + c.rm + '</td>' +
           '<td><span class="badge badge--' + STATUS_BADGE[c.status] + '">' + c.status + '</span></td></tr>';
       }).join('') + '</tbody></table>';
+  };
+
+  MS.R.famCount = function (el) {
+    var t = el.getAttribute('data-tab');
+    var n = state.tab1 === 'supp' ? (MS.suppCount ? MS.suppCount(t) : 0) : visibleCases().filter(function (c) { return STAB_OF[c.status] === t; }).length;
+    return n ? '<span class="ms-subtabs__count">' + n + '</span>' : '';
   };
 
   /* ------------------------------------------------------------ 表單模型 */
@@ -106,20 +116,20 @@
     if (c.no === 'FA-202612-006') {
       x = blank('new'); x.headId = c.head; x.headBirth = '1975/04/12'; x.head = C[c.head]; x.queried = true;
       x.members = [member('M310***246', 'head', '主戶'), member('M311***357', 'new', '配偶'), member('M330***468', 'new', '父子'), member('M331***579', 'new', '父女')];
-      x.files = [{ name: '家庭會員申請書_吳志偉.pdf', desc: '申請書（親簽）', by: '林怡君', time: '2026/12/02 09:40' }];
+      x.files = [{ name: '家庭會員申請書_吳志偉.pdf', desc: '申請書（親簽）', by: '10533 林怡君', time: '2026/12/02 09:40' }];
     } else if (c.no === 'FA-202611-012') {
       x = blank('new'); x.headId = c.head; x.headBirth = '1978/10/21'; x.head = C[c.head]; x.queried = true;
       x.members = [member('Q106***888', 'head', '主戶'), member('Q130***111', 'new', '父子')];
-      x.files = [{ name: '家庭會員申請書_游文彬.pdf', desc: '申請書（親簽）', by: '林怡君', time: '2026/11/28 14:02' }];
+      x.files = [{ name: '家庭會員申請書_游文彬.pdf', desc: '申請書（親簽）', by: '10533 林怡君', time: '2026/11/28 14:02' }];
       x.calc = calc(x);
-      x.returnedNote = '親屬關係佐證文件未上傳（戶籍謄本），請補件後重送。—— 2026/11/29・營業單位主管 張經理';
+      x.returnedNote = '親屬關係佐證文件未上傳（戶籍謄本），請補件後重送。—— 2026/11/29・營業單位主管 10305 張雅惠';
     } else if (c.mode === 'edit') {
       x = fromFamily(c.fam, 'edit');
       x.members.push(member('A232***468', 'new', '父女'));
-      x.files = [{ name: '家庭會員變更申請書_王大明.pdf', desc: '變更申請書（親簽）', by: '林怡君', time: '2026/12/01 16:20' }, { name: '戶籍謄本_王小晴.pdf', desc: '親屬關係佐證', by: '林怡君', time: '2026/12/01 16:21' }];
+      x.files = [{ name: '家庭會員變更申請書_王大明.pdf', desc: '變更申請書（親簽）', by: '10533 林怡君', time: '2026/12/01 16:20' }, { name: '戶籍謄本_王小晴.pdf', desc: '親屬關係佐證', by: '10533 林怡君', time: '2026/12/01 16:21' }];
     } else if (c.mode === 'cancel') {
       x = fromFamily(c.fam, 'cancel');
-      x.files = [{ name: '家庭會員取消申請書_蔡宜蓁.pdf', desc: '取消申請書（親簽）', by: '黃建宏', time: '2026/11/25 11:05' }];
+      x.files = [{ name: '家庭會員取消申請書_蔡宜蓁.pdf', desc: '取消申請書（親簽）', by: '10471 黃建宏', time: '2026/11/25 11:05' }];
     } else {
       x = fromFamily(c.fam, 'new');
       x.files = [{ name: '家庭會員申請書.pdf', desc: '申請書（親簽）', by: c.rm, time: c.date + ' 10:00' }];
@@ -283,9 +293,9 @@
     var title = MODE_LABEL[F.mode] + (F.mode === 'new' ? '' : '・' + (F.head ? F.head.name : '') + ' 家');
     var tools = '';
     if (F.status === 'closed' && isMaker() && F.fam && family(F.fam)) {
-      tools = '<div style="display:flex;gap:var(--space-2)"><button class="btn btn--secondary" type="button" data-action="fa-edit-family" data-fam="' + F.fam + '">編輯成員</button><button class="btn btn--danger" type="button" data-action="fa-cancel-family" data-fam="' + F.fam + '">取消家庭會員</button></div>';
+      tools = '<div style="display:flex;gap:var(--space-2)"><button class="btn btn--secondary" type="button" data-action="fs-new" data-fam="' + F.fam + '">補件</button><button class="btn btn--secondary" type="button" data-action="fa-edit-family" data-fam="' + F.fam + '">編輯成員</button><button class="btn btn--danger" type="button" data-action="fa-cancel-family" data-fam="' + F.fam + '">取消家庭會員</button></div>';
     }
-    return '<div class="ms-toolbar"><button class="mr-link" type="button" data-set="screen=main" data-noactive>← 返回家庭會員查詢</button></div>' +
+    return '<div class="ms-toolbar"><button class="ms-back" type="button" data-set="screen=main" data-noactive>返回家庭會員查詢</button></div>' +
       '<div class="mr-head"><div><h1>家庭會員' + title + ' <span class="badge badge--' + badge[0] + '">' + badge[1] + '</span></h1><p>' + F.no + '・建檔 ' + (F.caseRm || (role() === 'rm' ? ME : '10512 王小明')) + '・' + (F.caseBranch || '信義分行') + '</p></div>' + tools + '</div>' + stepsBar() +
       (F.status === 'returned' ? '<div class="mr-banner mr-banner--error"><span class="mr-banner__icon">↩</span><div><strong>主管退回：</strong>' + F.returnedNote + '<br><span class="mr-muted">可「編輯」調整後重新送出，或「銷案」刪除本次申請。</span></div></div>' : '') +
       (F.mode === 'edit' && F.fam === 'F1' ? '<div class="mr-banner mr-banner--info"><span class="mr-banner__icon">i</span><div>此家庭目前有<strong>家庭體驗名單</strong>（名單上傳強押，至 2027/12/31）。透過申請新增成員且檢核通過時，將取消體驗名單效期。</div></div>' : '') +
@@ -367,7 +377,8 @@
     var name = d.querySelector('[data-fafile="name"]').value.trim() || '家庭會員申請書.pdf';
     var desc = d.querySelector('[data-fafile="desc"]').value.trim();
     if (!desc) { toast('請輸入檔案說明', true); return; }
-    F.files.push({ name: name, desc: desc, by: role() === 'rm' ? ME : '王小明', time: TODAY + ' 10:30' });
+    var target = state.screen === 'supp' && MS.S ? MS.S : F;
+    target.files.push({ name: name, desc: desc, by: role() === 'rm' ? ME : '10512 王小明', time: TODAY + ' 10:30' });
     d.close(); MS.render(); toast('已上傳檔案');
   };
   A['fa-file-del'] = function (t) { F.files.splice(Number(t.getAttribute('data-idx')), 1); MS.render(); };
@@ -376,7 +387,7 @@
     if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); el.classList.remove('is-flash'); void el.offsetWidth; el.classList.add('is-flash'); }
   };
   A['fa-save'] = function () { toast('已暫存'); };
-  function done(msg) { toast(msg); setTimeout(function () { F = MS.F = null; MS.set('screen=main'); }, 700); }
+  function done(msg) { toast(msg); setTimeout(function () { F = MS.F = null; MS.set('screen=main;tab1=apply'); }, 700); }
   A['fa-submit'] = function () {
     F.tried = true;
     var errs = checks();
@@ -412,6 +423,8 @@
   document.addEventListener('input', bind);
   document.addEventListener('change', bind);
 
+  MS.FA = { family: family, role: role, isMaker: isMaker, isChecker: isChecker, ME: ME, MY_BRANCH: MY_BRANCH, BRANCH: BRANCH, TODAY: TODAY };
+
   /* ------------------------------------------------------------ 初始化、對話框 */
 
   MS.setHooks.push(function (key, value, st) {
@@ -425,7 +438,7 @@
 
   MS.initHooks.push(function () {
     MS.injectHtml(
-      '<dialog class="ms-dialog" id="dlg-fafile"><div class="ms-dialog__head"><h2>上傳檔案</h2><p>申請書（親簽）或親屬關係佐證文件，支援 PDF／JPG／PNG。</p></div><div class="ms-dialog__body">' +
+      '<dialog class="ms-dialog" id="dlg-fafile"><div class="ms-dialog__head"><h2>上傳檔案</h2><p>申請書（親簽）、親屬關係佐證或補件文件，支援 PDF／JPG／PNG。</p></div><div class="ms-dialog__body">' +
       '<div class="ms-drop" style="padding:var(--space-5)"><span class="ms-drop__icon">⇪</span><strong>拖曳檔案到這裡，或選擇檔案</strong><input class="input" data-fafile="name" value="戶籍謄本.pdf" style="max-width:260px" aria-label="檔案名稱（原型）"></div>' +
       '<label class="field"><span class="field__label">檔案說明 <span style="color:var(--red-700)">*</span></span><input class="input" data-fafile="desc" placeholder="例：親屬關係佐證（戶籍謄本）"></label></div>' +
       '<div class="ms-dialog__foot"><button class="btn btn--ghost" type="button" data-close>取消</button><button class="btn btn--primary" type="button" data-action="fa-file-save">上傳</button></div></dialog>' +

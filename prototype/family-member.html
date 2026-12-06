@@ -7,7 +7,8 @@
   <script src="scripts/theme.js"></script>
   <script src="scripts/membership.js"></script>
   <script src="scripts/family-apply.js"></script>
-  <script>MS.init({ page: 'family', defaults: { screen: 'main', role: 'hqm', filters: 'basic', cust: 'A', dtab: 'family', drawer: 'none', fam: 'F1', facalc: 'idle', notes: 'on' } });</script>
+  <script src="scripts/family-supp.js"></script>
+  <script>MS.init({ page: 'family', defaults: { screen: 'main', tab1: 'apply', stab: 'ongoing', role: 'hqm', filters: 'basic', cust: 'A', dtab: 'family', drawer: 'none', fam: 'F1', facalc: 'idle', notes: 'on' } });</script>
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/prototype-controls.css">
@@ -22,20 +23,28 @@
     <span class="proto-controls__title">家庭會員</span>
     <div class="proto-controls__group">
       <span>角色</span>
-      <button type="button" data-set="role=rm">分行理專</button>
-      <button type="button" data-set="role=bm">營業單位主管</button>
-      <button type="button" data-set="role=hqm">總行經辦</button>
-      <button type="button" data-set="role=hqc">總行主管</button>
+      <button type="button" data-set="role=rm;stab=ongoing">分行經辦（理專）</button>
+      <button type="button" data-set="role=bm;stab=review">營業單位主管</button>
+      <button type="button" data-set="role=hqm;stab=ongoing">總行經辦</button>
+      <button type="button" data-set="role=hqc;stab=review">總行主管</button>
     </div>
     <div class="proto-controls__group">
       <span>畫面</span>
-      <button type="button" data-set="screen=main">案件查詢</button>
+      <button type="button" data-set="screen=main;tab1=apply">一般申請</button>
+      <button type="button" data-set="screen=main;tab1=supp">補件查詢</button>
       <button type="button" data-action="fa-new">新申請</button>
       <button type="button" data-action="fa-open" data-no="FA-202612-006">新申請（有錯）</button>
       <button type="button" data-action="fa-open" data-no="FA-202611-012">主管退回</button>
       <button type="button" data-action="fa-edit-family" data-fam="F1">編輯成員</button>
       <button type="button" data-action="fa-cancel-family" data-fam="F1">取消家庭會員</button>
       <button type="button" data-set="screen=detail;cust=A;fam=F1;dtab=family">家庭明細</button>
+    </div>
+    <div class="proto-controls__group">
+      <span>補件</span>
+      <button type="button" data-action="fs-new">上傳補件（新）</button>
+      <button type="button" data-action="fs-open" data-no="SU-202612-003">經辦處理中</button>
+      <button type="button" data-action="fs-open" data-no="SU-202611-006">主管退回</button>
+      <button type="button" data-action="fs-open" data-no="SU-202612-001">待放行</button>
     </div>
     <div class="proto-controls__group">
       <span>設計說明</span>
@@ -59,8 +68,8 @@
       <span class="badge badge--info badge--plain" data-if="role=bm">營業單位主管・信義分行</span>
       <span class="badge badge--info badge--plain" data-if="role=hqm">總行經辦</span>
       <span class="badge badge--info badge--plain" data-if="role=hqc">總行主管</span>
-      <span class="app-header__user-name" data-if="role=rm">林怡君</span>
-      <span class="app-header__user-name" data-if="role!=rm">王小明</span>
+      <span class="app-header__user-name" data-if="role=rm">10533 林怡君</span>
+      <span class="app-header__user-name" data-if="role!=rm">10512 王小明</span>
       <span class="avatar">王</span>
     </div>
   </header>
@@ -82,45 +91,80 @@
 
   <main class="mr app-main">
 
-    <!-- ================= 家庭會員查詢（申請案件） ================= -->
+    <!-- ================= 家庭會員：第一層 一般申請｜補件查詢；第二層 進行中｜待放行｜已結案｜已銷案 ================= -->
     <div data-if="screen=main" data-screen-view>
       <div class="mr-head">
         <div>
           <h1>家庭會員</h1>
-          <p>查詢家庭會員申請案件（新申請、編輯成員、取消家庭會員）；已生效的家庭可開啟「家庭會員明細」。</p>
+          <p>家庭會員申請（新申請、編輯成員、取消家庭會員）與補件（替已生效的家庭補上文件）。</p>
         </div>
         <div style="display:flex;gap:var(--space-2)">
           <button class="btn btn--secondary" type="button" data-action="toast" data-msg="已匯出名單（示意）" data-if="role=hqm|hqc">匯出名單</button>
-          <button class="btn btn--primary" type="button" data-action="fa-new" data-if="role=rm|hqm">＋ 家庭會員新申請</button>
+          <button class="btn btn--primary" type="button" data-action="fa-new" data-if="tab1=apply&role=rm|hqm">＋ 家庭會員新申請</button>
+          <button class="btn btn--primary" type="button" data-action="fs-new" data-if="tab1=supp&role=rm|hqm">＋ 上傳補件</button>
         </div>
       </div>
 
+      <div class="ms-toolbar">
+        <div class="ms-seg" role="tablist" aria-label="功能">
+          <button type="button" role="tab" data-set="tab1=apply">一般申請</button>
+          <button type="button" role="tab" data-set="tab1=supp">補件查詢</button>
+        </div>
+      </div>
 
-      <section class="card mr-card" aria-label="家庭會員查詢">
-        <form class="mr-filter" style="grid-template-columns: minmax(0,1.3fr) repeat(2, minmax(0,1fr)) minmax(0,1.6fr) auto" onsubmit="return false">
+      <section class="card mr-card" aria-label="案件查詢">
+        <div class="ms-subtabs" role="tablist" aria-label="案件狀態">
+          <button type="button" role="tab" data-set="stab=ongoing">進行中 <span data-render="famCount" data-tab="ongoing"></span></button>
+          <button type="button" role="tab" data-set="stab=review">待放行 <span data-render="famCount" data-tab="review"></span></button>
+          <button type="button" role="tab" data-set="stab=closed">已結案 <span data-render="famCount" data-tab="closed"></span></button>
+          <button type="button" role="tab" data-set="stab=voided">已銷案 <span data-render="famCount" data-tab="voided"></span></button>
+        </div>
+
+        <!-- 一般申請 -->
+        <form class="mr-filter" data-if="tab1=apply" style="grid-template-columns: minmax(0,1.3fr) repeat(2, minmax(0,1fr)) minmax(0,1.6fr) auto" onsubmit="return false">
           <label class="field"><span class="field__label">主戶／家庭成員身分證號</span><input class="input" type="text" placeholder="任一成員皆可查到案件"></label>
-          <label class="field"><span class="field__label">申請狀態</span><select class="input select"><option>全部</option><option>理專處理中</option><option>主管覆核中</option><option>主管退回</option><option>已結案</option></select></label>
+          <label class="field"><span class="field__label">申請狀態</span><select class="input select"><option>全部</option><option>理專處理中</option><option>主管退回</option></select></label>
           <label class="field"><span class="field__label">所屬理專</span><input class="input" type="text" placeholder="姓名"></label>
-          <div class="field"><span class="field__label">申請日期</span><div class="mr-range"><input class="input" type="date" value="2025-01-01" aria-label="起"><span>～</span><input class="input" type="date" value="2026-12-02" aria-label="迄"></div></div>
+          <div class="field"><span class="field__label">申請日期</span><div class="mr-range"><input class="input" type="date" value="2025-01-01" aria-label="起"><span>～</span><input class="input" type="date" value="2026-12-07" aria-label="迄"></div></div>
           <div class="mr-filter__btns"><button class="btn btn--ghost" type="button" data-set="filters=more" data-if="filters=basic" data-noactive>更多條件</button><button class="btn btn--ghost" type="button" data-set="filters=basic" data-if="filters=more" data-noactive>收合條件</button><button class="btn btn--primary" type="submit">查詢</button></div>
         </form>
-        <form class="mr-filter" data-if="filters=more" style="grid-template-columns: repeat(4, minmax(0,1fr)) minmax(0,1.6fr); padding-top:0" onsubmit="return false">
+        <form class="mr-filter" data-if="tab1=apply&filters=more" style="grid-template-columns: repeat(3, minmax(0,1fr)) minmax(0,1.6fr); padding-top:0" onsubmit="return false">
           <label class="field"><span class="field__label">分行名稱</span><select class="input select"><option>全部</option><option>信義分行</option><option>板橋分行</option><option>東門分行</option></select></label>
           <label class="field"><span class="field__label">顧客姓名</span><input class="input" type="text"></label>
           <label class="field"><span class="field__label">家庭成員姓名</span><input class="input" type="text"></label>
-          <label class="field"><span class="field__label">結案狀態</span><select class="input select"><option>全部</option><option>未結案</option><option>已結案</option></select></label>
           <div class="field"><span class="field__label">資料更新日期</span><div class="mr-range"><input class="input" type="date" aria-label="起"><span>～</span><input class="input" type="date" aria-label="迄"></div></div>
         </form>
-        <div class="ms-filterhint" data-if="role=rm">分行理專：只顯示本人管戶案件。</div>
-        <div class="ms-filterhint" data-if="role=bm">營業單位主管：顯示所屬分行（信義分行）案件。</div>
-        <div class="ms-filterhint" data-if="role=hqm|hqc">總行：顯示全部分行案件；總行主管可代為放行分行案件。</div>
-        <div class="ms-wide" data-render="applyCases"></div>
-        <div class="mr-pager"><span>主管退回的案件以紅底標示</span><span>第 1 / 1 頁</span></div>
+
+        <!-- 補件查詢 -->
+        <form class="mr-filter" data-if="tab1=supp" style="grid-template-columns: repeat(4, minmax(0,1fr)) minmax(0,1.6fr) auto" onsubmit="return false">
+          <label class="field"><span class="field__label">家庭編號</span><input class="input" type="text" placeholder="FM-"></label>
+          <label class="field"><span class="field__label">顧客身分證號</span><input class="input" type="text"></label>
+          <label class="field"><span class="field__label">顧客姓名</span><input class="input" type="text"></label>
+          <label class="field"><span class="field__label">異動類別</span><select class="input select"><option>全部</option><option>一般申請</option><option>人工上傳</option></select></label>
+          <div class="field"><span class="field__label">原案件申請日期</span><div class="mr-range"><input class="input" type="date" value="2024-01-01" aria-label="起"><span>～</span><input class="input" type="date" value="2026-12-07" aria-label="迄"></div></div>
+          <div class="mr-filter__btns"><button class="btn btn--primary" type="submit">查詢</button></div>
+        </form>
+
+        <div class="ms-filterhint" data-if="role=rm">分行理專：只顯示本人管戶的案件。</div>
+        <div class="ms-filterhint" data-if="role=bm">營業單位主管：顯示所屬分行（信義分行）的案件。</div>
+        <div class="ms-filterhint" data-if="role=hqm|hqc">總行：顯示全部分行的案件；總行主管可代為放行分行案件。</div>
+        <div class="ms-wide" data-if="tab1=apply" data-render="applyCases"></div>
+        <div class="ms-wide" data-if="tab1=supp" data-render="suppCases"></div>
+        <div class="mr-pager">
+          <span data-if="stab=ongoing">建檔中與被主管退回的案件；退回以紅底標示</span>
+          <span data-if="stab=review">已送出、待主管覆核放行</span>
+          <span data-if="stab=closed">已放行生效</span>
+          <span data-if="stab=voided">已銷案，僅供查詢</span>
+          <span data-render="pager" data-key="fam"></span>
+        </div>
       </section>
     </div>
 
     <!-- ================= 申請表單 ================= -->
     <div data-if="screen=form" data-screen-view data-render="applyForm"></div>
+
+    <!-- ================= 補件表單 ================= -->
+    <div data-if="screen=supp" data-screen-view data-render="suppForm"></div>
 
     <!-- ================= 會員明細（個人／家庭會員頁共用） ================= -->
     <div data-if="screen=detail" data-screen-view>
@@ -134,13 +178,12 @@
 
     <!-- ================= 設計說明 ================= -->
     <aside class="mr-note" data-if="notes=on&screen=main">
-      <h2>家庭會員查詢（申請案件）設計說明</h2>
+      <h2>家庭會員（一般申請／補件查詢）設計說明</h2>
       <ul>
-        <li>12/02 決議：申請案件列表直接取代原本的家庭會員列表，不另開頁面；已結案（已生效）的家庭另有「家庭會員明細」連結。</li>
-        <li>12/02 決議：不分頁，一張列表呈現所有案件，以「申請狀態」篩選；主管退回以紅底標示。</li>
-        <li>欄位照規格並補「案件編號」；不另列申請情境，在表單標題呈現（新申請／編輯成員／取消家庭會員）。</li>
-        <li>規格 10 個篩選條件先顯示 4 個常用，其餘收在「更多條件」。匯出名單僅總行。</li>
-        <li>左下角切換 4 種角色：分行理專（本人管戶）、營業單位主管（所屬分行）、總行經辦、總行主管（可代為放行）。</li>
+        <li>12/07 更新：第一層 pill 分頁「一般申請｜補件查詢」，兩邊都有第二層「進行中｜待放行｜已結案｜已銷案」並顯示筆數；角色切到主管時預設停在待放行。</li>
+        <li>一般申請：維持建檔、覆核、放行；已結案的家庭可「補件」「編輯成員」「取消家庭會員」，另有「家庭會員明細」連結。</li>
+        <li>補件＝替已結案（已生效）的家庭補上文件，不異動成員與等級。資料來源為已結案的「一般申請」與「人工上傳」，以「異動類別」區分。入口：補件查詢「＋上傳補件」、已結案案件與家庭會員明細上的「補件」。</li>
+        <li>角色：分行／總行經辦建檔送出，分行（營業單位）／總行主管覆核放行；分行只看得到本人管戶或所屬分行的案件。匯出名單僅總行。</li>
       </ul>
     </aside>
     <aside class="mr-note" data-if="notes=on&screen=form">
@@ -153,10 +196,18 @@
         <li>取消家庭會員、銷案都會跳確認視窗（文字照規格）。檢核訊息規格只列條件，原型先放占位文字。</li>
       </ul>
     </aside>
+    <aside class="mr-note" data-if="notes=on&screen=supp">
+      <h2>補件表單說明</h2>
+      <ul>
+        <li>由上而下：家庭資料（未選家庭時以家庭編號／主戶ID 查詢）→ 原檔案附件（唯讀）→ 補件檔案（必填）→ 補件說明 → 動作列；送出時檢核，未通過的項目列在頁首。</li>
+        <li>人工上傳生效的家庭沒有申請表單，原檔案附件顯示當時的上傳名單檔案，並提示可透過補件補齊申請書與親屬關係佐證。</li>
+        <li>同一家庭有進行中（含待放行）的補件時，不可再建立新的補件（訊息待提供）。</li>
+      </ul>
+    </aside>
     <aside class="mr-note" data-if="notes=on&screen=detail">
       <h2>家庭會員明細</h2>
       <ul>
-        <li>家庭成員資產概況右上角新增「編輯成員」「取消家庭會員」，開啟申請表單並帶入這個家庭；從個人會員明細的家庭 tab 也能進入。</li>
+        <li>家庭成員資產概況右上角：「補件」「編輯成員」「取消家庭會員」，開啟對應表單並帶入這個家庭；從個人會員明細的家庭 tab 也能進入。極致家庭保護期內只提供補件。</li>
       </ul>
     </aside>
   </main>
