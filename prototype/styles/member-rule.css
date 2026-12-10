@@ -1,5 +1,5 @@
 /* ==========================================================================
-   計算引擎（/member-rule）原型共用樣式：列表頁 + A / B / C 三版單據頁
+   計算公式設定（/member-rule）原型共用樣式：列表頁 + 單據頁；會員經營其他頁也共用
    只用 tokens.css / base.css 的色票與元件；深色模式由色票覆蓋，不另寫規則。
    「有改過」一律用琥珀色（amber）標示，與錯誤（紅）、成功（綠）分開。
    ========================================================================== */
@@ -160,27 +160,7 @@ body[data-changes="none"] [data-changes-only] { display: none !important; }
 .mr-step.is-current .mr-step__label { color: var(--color-text-strong); }
 .mr-step__meta { font-size: var(--text-xs); color: var(--color-text-subtle); }
 
-/* 直式（B 版側欄） */
-.mr-steps--vertical { grid-template-columns: 1fr; gap: 0; }
-.mr-steps--vertical .mr-step {
-  flex-direction: row;
-  align-items: flex-start;
-  gap: 12px;
-  padding-bottom: 18px;
-  text-align: left;
-}
-.mr-steps--vertical .mr-step + .mr-step::before {
-  top: auto;
-  bottom: calc(100% - 4px);
-  right: auto;
-  left: 11px;
-  width: 2px;
-  height: calc(100% - 8px);
-}
-.mr-steps--vertical .mr-step:last-child { padding-bottom: 0; }
-.mr-steps--vertical .mr-step__text { display: flex; flex-direction: column; padding-top: 2px; }
-
-/* 精簡（C 版頁首） */
+/* 精簡（家庭會員申請 / 補件） */
 .mr-steps--compact { display: flex; gap: 0; }
 .mr-steps--compact .mr-step { flex-direction: row; gap: 6px; padding-right: 28px; }
 .mr-steps--compact .mr-step + .mr-step::before { top: 50%; right: auto; left: -24px; width: 16px; }
@@ -203,9 +183,6 @@ body[data-changes="none"] [data-changes-only] { display: none !important; }
 .mr-info .input, .mr-info .textarea { margin-top: 2px; }
 .mr-info dd .field__hint { display: block; margin-top: 4px; }
 .mr-muted { color: var(--color-text-subtle); }
-
-.mr-info--stack { grid-template-columns: 1fr; gap: var(--space-3); }
-.mr-info--stack .is-wide { grid-column: auto; }
 
 /* ---- 數字輸入（帶 % 後綴） ---- */
 
@@ -316,7 +293,6 @@ body[data-changes="none"] [data-changes-only] { display: none !important; }
   color: var(--color-text-strong);
   font-variant-numeric: tabular-nums;
 }
-.mr-wbars--muted .mr-wbar__fill { background: var(--gray-200); }
 .mr-wbars__axis {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -340,7 +316,7 @@ body[data-changes="none"] [data-changes-only] { display: none !important; }
   overflow-wrap: anywhere;
 }
 .mr-formula sub, .mr-preview sub { font-size: 0.78em; color: var(--color-text-muted); }
-.mr-formula mark, .mr-preview mark, .mr-diff mark {
+.mr-formula mark, .mr-preview mark {
   padding: 0 3px;
   border-radius: 3px;
   background: var(--chg-bg);
@@ -417,6 +393,30 @@ td.mr-group-title { display: table-cell; }
   color: var(--color-text-muted);
 }
 
+/* 情境合併列：一列代表多個等級，門檻列在公式下方 */
+.mr-table .mr-split { display: block; margin-top: 2px; font-size: var(--text-xs); }
+.mr-limits { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 2px; font-size: var(--text-xs); color: var(--color-text-muted); }
+.mr-limits b { font-weight: 600; color: var(--color-text); }
+
+/* ---- LuM 組成（唯讀；產品顏色沿用 customer-360.css 的 .c1～.c5） ---- */
+
+.mr-lum__head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 10px; font-size: var(--text-xs); }
+.mr-lum__head h3 { margin: 0; font-size: var(--text-sm); font-weight: 700; color: var(--color-text-strong); }
+.mr-lum__head .mr-link { margin-left: auto; }
+.mr-lum__note { margin-bottom: var(--space-3); padding: 8px 12px; border: 1px solid var(--blue-200); border-radius: var(--radius-md); background: var(--blue-50); color: var(--blue-700); font-size: var(--text-sm); }
+.mr-lum__body { display: grid; grid-template-columns: max-content minmax(0, 640px); justify-content: start; align-items: center; gap: var(--space-4) var(--space-6); }
+.mr-lum__charts { display: flex; gap: var(--space-5); }
+.mr-lum__body .mr-table td, .mr-lum__body .mr-table th { padding: 5px 10px; }
+.mr-lum__swatch { display: inline-block; margin-right: 8px; vertical-align: -1px; }
+.mr-donut { margin: 0; text-align: center; }
+.mr-donut svg { display: block; width: 156px; height: 156px; }
+.mr-donut__arc { fill: none; stroke: var(--c); stroke-width: 18; transition: stroke-width var(--duration-fast); }
+.mr-donut__arc:hover { stroke-width: 22; }
+.mr-donut__name { fill: var(--color-text-strong); font-size: 15px; font-weight: 700; }
+.mr-donut__sum { fill: var(--color-text-muted); font-size: 10px; }
+.mr-donut figcaption { margin-top: 4px; font-size: var(--text-xs); font-weight: 600; color: var(--color-text-muted); }
+.mr-lum--current { border-top: 1px solid var(--color-border); }
+
 /* ---- 跳轉時閃一下 ---- */
 
 @keyframes mr-flash {
@@ -448,18 +448,6 @@ tr.is-flash td { animation: mr-flash-row 1.4s var(--ease-out); }
 .mr-banner--info { background: var(--blue-50); border-color: var(--blue-200); color: var(--blue-700); }
 .mr-banner--ok { background: var(--green-50); border-color: var(--green-100); color: var(--green-700); }
 
-/* 覆核意見引用 */
-.mr-quote {
-  padding: 10px 14px;
-  border-left: 3px solid var(--red-600);
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  background: var(--red-50);
-  color: var(--color-text);
-  font-size: var(--text-sm);
-}
-.mr-quote small { display: block; margin-bottom: 2px; color: var(--color-text-muted); font-size: var(--text-xs); }
-.mr-quote--ok { border-left-color: var(--color-primary); background: var(--green-50); }
-
 /* ---- 動作列 ---- */
 
 .mr-actionbar {
@@ -484,45 +472,6 @@ tr.is-flash td { animation: mr-flash-row 1.4s var(--ease-out); }
 }
 .mr-actionbar__hint.is-error { color: var(--red-700); font-weight: 600; }
 
-/* ---- 異動摘要卡（C 版為主，A / B 可共用） ---- */
-
-.mr-diffs { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: var(--space-4); }
-.mr-diff {
-  padding: var(--space-4);
-  border: 1px solid var(--chg-border);
-  border-left: 4px solid var(--chg-strong);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-}
-.mr-diff__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
-.mr-diff__scope { font-size: var(--text-xs); color: var(--color-text-muted); }
-.mr-diff h4 { margin: 0; font-size: var(--text-md); color: var(--color-text-strong); }
-.mr-diff__vals { list-style: none; margin: var(--space-3) 0; padding: 0; }
-.mr-diff__vals li {
-  display: grid;
-  grid-template-columns: minmax(110px, auto) auto auto auto 1fr;
-  align-items: baseline;
-  gap: 8px;
-  padding: 4px 0;
-  font-variant-numeric: tabular-nums;
-}
-.mr-diff__part { font-size: var(--text-sm); color: var(--color-text-muted); }
-.mr-diff__vals s { color: var(--color-text-subtle); }
-.mr-diff__vals b { font-size: var(--text-lg); color: var(--color-text-strong); }
-.mr-delta {
-  justify-self: start;
-  padding: 1px 7px;
-  border-radius: var(--radius-pill);
-  background: var(--chg-bg);
-  color: var(--chg-text);
-  font-size: var(--text-xs);
-  font-weight: 700;
-}
-.mr-diff__formula { margin: 0; display: grid; gap: 4px; font-family: var(--font-mono); font-size: var(--text-xs); }
-.mr-diff__formula > div { display: grid; grid-template-columns: 22px 1fr; gap: 6px; }
-.mr-diff__formula dt { font-family: var(--font-sans); color: var(--color-text-subtle); }
-.mr-diff__formula dd { margin: 0; color: var(--color-text); overflow-wrap: anywhere; }
-.mr-diff__formula > div:first-child dd { color: var(--color-text-muted); }
 .mr-empty { padding: var(--space-5); text-align: center; color: var(--color-text-muted); }
 
 /* ---- Toast ---- */
@@ -600,8 +549,23 @@ tr.is-flash td { animation: mr-flash-row 1.4s var(--ease-out); }
 .mr-range span { color: var(--color-text-subtle); }
 .mr-range .input { min-width: 0; }
 .mr-filter__btns { display: flex; gap: var(--space-2); }
+.mr-filter--cases { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; }
 
-.mr-list td { padding: 12px; }
+.mr-list td { padding: 10px 12px; white-space: nowrap; }
+.mr-iconbtn {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+.mr-iconbtn:hover { border-color: var(--color-primary); color: var(--color-primary-active); }
+button.mr-iconbtn { padding: 0; cursor: pointer; }
+.mr-iconbtn--danger:hover { border-color: var(--red-600); color: var(--red-700); }
+.mr-iconbtns { display: inline-flex; gap: 6px; }
 .mr-list tbody tr:hover td { background: var(--color-surface-alt); }
 .mr-list .mr-case { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--color-text-strong); }
 .mr-pager {
@@ -620,7 +584,7 @@ tr.is-flash td { animation: mr-flash-row 1.4s var(--ease-out); }
   .mr-info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mr-current { grid-template-columns: 1fr; }
   .mr-current > section + section { border-left: 0; border-top: 1px solid var(--color-border); }
-  .mr-filter { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mr-filter, .mr-filter--cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mr-filter__btns { grid-column: 1 / -1; justify-content: flex-end; }
 }
 @media (max-width: 720px) {
@@ -630,7 +594,9 @@ tr.is-flash td { animation: mr-flash-row 1.4s var(--ease-out); }
   .mr-info .is-wide { grid-column: auto; }
   .mr-wts { grid-template-columns: 1fr; }
   .mr-sum { align-items: flex-start; }
-  .mr-filter { grid-template-columns: 1fr; }
+  .mr-filter, .mr-filter--cases { grid-template-columns: 1fr; }
+  .mr-lum__body { grid-template-columns: minmax(0, 1fr); }
+  .mr-lum__charts { justify-content: center; }
+  .mr-donut svg { width: 136px; height: 136px; }
   .mr-steps__meta, .mr-step__meta { display: none; }
-  .mr-diffs { grid-template-columns: 1fr; }
 }

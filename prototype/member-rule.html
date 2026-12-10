@@ -3,29 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>計算引擎 — 列表</title>
+  <title>計算公式設定</title>
   <script src="scripts/theme.js"></script>
   <script src="scripts/member-rule.js"></script>
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/prototype-controls.css">
   <link rel="stylesheet" href="styles/member-rule.css">
+  <link rel="stylesheet" href="styles/customer-360.css">
+  <link rel="stylesheet" href="styles/membership.css">
 </head>
 <body>
 
   <!-- ===== 原型切換（不屬於正式 UI） ===== -->
   <aside class="proto-controls" aria-label="原型狀態切換">
-    <span class="proto-controls__title">計算引擎・列表</span>
-    <div class="proto-controls__group">
-      <span>「內容」開啟</span>
-      <button type="button" data-set="v=a" data-default>A 單頁直式</button>
-      <button type="button" data-set="v=b">B 左右對照</button>
-      <button type="button" data-set="v=c">C 異動摘要</button>
-    </div>
-    <div class="proto-controls__group">
-      <span>排程中案件</span>
+    <span class="proto-controls__title">計算公式設定・列表</span>
+    <div class="proto-controls__group" data-if="tab=current">
+      <span>排程中單據</span>
       <button type="button" data-set="pending=on" data-default>有</button>
       <button type="button" data-set="pending=off">無</button>
+    </div>
+    <div class="proto-controls__group" data-if="tab=current">
+      <span>LuM 占比</span>
+      <button type="button" data-set="mix=now" data-default>無變動</button>
+      <button type="button" data-set="mix=next">即將變動</button>
+    </div>
+    <div class="proto-controls__group" data-if="tab=query">
+      <button type="button" data-void-reset>還原示範資料</button>
     </div>
     <a class="proto-controls__link" href="index.html">← 回目錄</a>
     <button type="button" data-proto-collapse>收合</button>
@@ -41,7 +45,7 @@
     </button>
     <div class="app-header__user">
       <span class="badge badge--info badge--plain">總行權責單位經辦</span>
-      <span class="app-header__user-name">王小明</span>
+      <span class="app-header__user-name">10512 王小明</span>
       <span class="avatar">王</span>
     </div>
   </header>
@@ -51,11 +55,12 @@
     <div class="app-sidebar__group">
       <div class="app-sidebar__heading">會員經營</div>
       <ul class="app-sidebar__items">
-        <li><a href="member-rule.html" aria-current="page">計算引擎</a></li>
-        <li><a href="#">名單上傳</a></li>
-        <li><a href="#">個人會員</a></li>
-        <li><a href="#">家庭會員</a></li>
-        <li><a href="#">異動歷程查詢</a></li>
+        <li><a href="member-rule.html" aria-current="page">計算公式設定</a></li>
+        <li><a href="member-upload.html">名單上傳</a></li>
+        <li><a href="individual-member.html">個人會員</a></li>
+        <li><a href="family-member.html">家庭會員</a></li>
+        <li><a href="member-history.html">異動歷程查詢</a></li>
+        <li><a href="#">權益查詢</a></li>
       </ul>
     </div>
   </nav>
@@ -63,25 +68,35 @@
   <main class="mr app-main">
     <div class="mr-head">
       <div>
-        <h1>計算引擎</h1>
+        <h1>計算公式設定</h1>
         <p>設定個人 / 家庭會員入會、升降等與退會判斷使用的貢獻價值權重與 AuM / LuM 權重。調整需經申請、覆核、放行三關。</p>
       </div>
-      <a class="btn btn--primary" href="#" data-case-link="stage=draft&case=new">＋ 新增調整申請</a>
+      <a class="btn btn--primary" href="member-rule-a.html?stage=draft&case=new">＋ 新增調整申請</a>
     </div>
 
-    <!-- ===== 目前的計算設定 ===== -->
-    <section class="card mr-card" aria-labelledby="cur-title">
+    <div class="ms-toolbar">
+      <div class="ms-seg" role="tablist" aria-label="功能">
+        <button type="button" role="tab" data-set="tab=current" data-default>目前生效</button>
+        <button type="button" role="tab" data-set="tab=query">單據查詢</button>
+      </div>
+    </div>
+
+    <!-- ===== 第一層 tab 1：目前生效 ===== -->
+    <section class="card mr-card" aria-labelledby="cur-title" data-if="tab=current">
       <div class="mr-card__head">
         <div>
           <h2 id="cur-title">目前生效設定 <span class="badge badge--published">生效中</span></h2>
-          <p>2026/06/01 起生效・來源案件 <a href="#" data-case-link="stage=live">MR-20260520-001</a></p>
+          <p>2026/06/01 起生效・來源單據 MR-20260520-001</p>
         </div>
+        <a class="btn btn--secondary" href="member-rule-a.html?no=MR-20260520-001" target="_blank" rel="noopener" title="在新分頁開啟">查看單據明細
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+        </a>
       </div>
 
       <div class="mr-banner mr-banner--info" data-if="pending=on" style="margin: var(--space-4) var(--space-5) 0">
         <span class="mr-banner__icon">i</span>
         <div><strong>有一筆已放行的調整將於 2026/12/01 生效</strong>（MR-20261120-001：貢獻價值權重 30 / 30 / 40 → 20 / 30 / 50）。生效前此處仍顯示目前設定。
-          <a class="mr-link" href="#" data-case-link="stage=done">查看內容</a></div>
+          <a class="mr-link" href="member-rule-a.html?no=MR-20261120-001" target="_blank" rel="noopener" title="在新分頁開啟">查看單據明細</a></div>
       </div>
 
       <div class="mr-current">
@@ -104,96 +119,64 @@
                 <tr><td rowspan="3" class="mr-scene">個人會員</td><td>入會</td><td>會員5・4・3</td><td class="is-num">100%</td><td class="is-num">0%</td></tr>
                 <tr><td>升等</td><td>會員5・4・3</td><td class="is-num">100%</td><td class="is-num">40%</td></tr>
                 <tr><td>降等</td><td>會員5・4・3</td><td class="is-num">100%</td><td class="is-num">40%</td></tr>
-                <tr data-scene="first"><td rowspan="3" class="mr-scene">家庭會員</td><td>升等</td><td>家庭會員5</td><td class="is-num">100%</td><td class="is-num">40%</td></tr>
+                <tr data-scene="first"><td rowspan="4" class="mr-scene">家庭會員</td><td>入會</td><td>家庭會員5・4</td><td class="is-num">100%</td><td class="is-num">0%</td></tr>
+                <tr><td>升等</td><td>家庭會員5</td><td class="is-num">100%</td><td class="is-num">40%</td></tr>
                 <tr><td>降等</td><td>家庭會員5・4</td><td class="is-num">100%</td><td class="is-num">40%</td></tr>
                 <tr><td>退會</td><td>家庭會員4</td><td class="is-num">100%</td><td class="is-num">40%</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="mr-foot">同一情境各等級權重相同時合併顯示；各等級的判斷門檻請開啟案件內容查看。會員 2、1 依 AuM 與卡存戶 / 行銀條件判斷，不套用 LuM 權重。</p>
+          <p class="mr-foot">同一情境各等級權重相同時合併顯示；各等級的判斷門檻請查看單據明細。會員 2、1 依 AuM 與卡存戶 / 行銀條件判斷，不套用 LuM 權重。</p>
         </section>
       </div>
+      <div class="mr-card__body mr-lum mr-lum--current" data-lum-mix></div>
     </section>
 
-    <!-- ===== 搜尋 + 單據歷程 ===== -->
-    <section class="card mr-card" aria-labelledby="list-title">
-      <div class="mr-card__head">
-        <h2 id="list-title">單據歷程</h2>
+    <!-- ===== 第一層 tab 2：單據查詢；第二層 進行中｜已結案｜已銷案 ===== -->
+    <section class="card mr-card" aria-label="單據查詢" data-if="tab=query">
+      <div class="ms-subtabs" role="tablist" aria-label="單據狀態">
+        <button type="button" role="tab" data-set="stab=ongoing" data-default>進行中 <span data-case-count="ongoing"></span></button>
+        <button type="button" role="tab" data-set="stab=closed">已結案 <span data-case-count="closed"></span></button>
+        <button type="button" role="tab" data-set="stab=voided">已銷案 <span data-case-count="voided"></span></button>
       </div>
-      <form class="mr-filter" onsubmit="return false">
-        <label class="field"><span class="field__label">案件編號</span><input class="input" type="text" placeholder="MR-"></label>
-        <label class="field"><span class="field__label">案件狀態</span>
-          <select class="input select">
-            <option>全部</option><option>編輯中</option><option>退回補件</option><option>待覆核</option><option>待放行</option><option>已放行（待生效）</option><option>已生效</option><option>已失效</option>
-          </select>
-        </label>
-        <div class="field"><span class="field__label">申請日期</span>
-          <div class="mr-range"><input class="input" type="date" value="2026-05-01" aria-label="起"><span>～</span><input class="input" type="date" value="2026-11-26" aria-label="迄"></div>
-        </div>
-        <label class="field"><span class="field__label">申請人員</span><input class="input" type="text" placeholder="姓名或員編"></label>
+      <form class="mr-filter mr-filter--cases" data-case-filter>
+        <label class="field"><span class="field__label">單據編號</span><input class="input" type="text" name="no" placeholder="MR-"></label>
+        <label class="field"><span class="field__label">申請日(起)</span><input class="input" type="date" name="from"></label>
+        <label class="field"><span class="field__label">申請日(訖)</span><input class="input" type="date" name="to"></label>
+        <label class="field"><span class="field__label">申請人員</span><input class="input" type="text" name="by" placeholder="姓名或員編"></label>
         <div class="mr-filter__btns">
-          <button class="btn btn--ghost" type="reset">清除</button>
           <button class="btn btn--primary" type="submit">查詢</button>
+          <button class="btn btn--ghost" type="reset">清除</button>
         </div>
       </form>
 
-      <div class="mr-table-wrap" style="border-top: 1px solid var(--color-border)">
-        <table class="mr-table mr-list">
-          <thead>
-            <tr><th>案件編號</th><th>申請日期 / 人員</th><th>覆核日期 / 人員</th><th>預定生效日</th><th>異動項目</th><th>案件狀態</th><th class="is-num">動作</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="mr-case">MR-20261126-003</td><td>2026/11/26・王小明</td><td class="mr-muted">—</td><td>2027/01/01</td>
-              <td>貢獻價值權重、LuM 權重（5）</td><td><span class="badge badge--draft">編輯中</span></td>
-              <td class="is-num"><a class="btn btn--secondary btn--sm" href="#" data-case-link="stage=draft">內容</a></td>
-            </tr>
-            <tr>
-              <td class="mr-case">MR-20261125-002</td><td>2026/11/25・林怡君</td><td class="mr-muted">—</td><td>2027/01/01</td>
-              <td>貢獻價值權重、LuM 權重（5）</td><td><span class="badge badge--info">待覆核</span></td>
-              <td class="is-num"><a class="btn btn--secondary btn--sm" href="#" data-case-link="stage=review">內容</a></td>
-            </tr>
-            <tr>
-              <td class="mr-case">MR-20261122-001</td><td>2026/11/22・王小明</td><td>2026/11/24・陳志豪</td><td>2027/01/01</td>
-              <td>貢獻價值權重、LuM 權重（5）</td><td><span class="badge badge--error">退回補件</span></td>
-              <td class="is-num"><a class="btn btn--secondary btn--sm" href="#" data-case-link="stage=returned">內容</a></td>
-            </tr>
-            <tr>
-              <td class="mr-case">MR-20261121-004</td><td>2026/11/21・林怡君</td><td>2026/11/25・陳志豪</td><td>2027/01/01</td>
-              <td>貢獻價值權重、LuM 權重（5）</td><td><span class="badge badge--scheduled">待放行</span></td>
-              <td class="is-num"><a class="btn btn--secondary btn--sm" href="#" data-case-link="stage=release">內容</a></td>
-            </tr>
-            <tr>
-              <td class="mr-case">MR-20261120-001</td><td>2026/11/20・王小明</td><td>2026/11/21・陳志豪</td><td>2026/12/01</td>
-              <td>貢獻價值權重（3）</td><td><span class="badge badge--published">已放行・待生效</span></td>
-              <td class="is-num"><a class="btn btn--secondary btn--sm" href="#" data-case-link="stage=done">內容</a></td>
-            </tr>
-            <tr>
-              <td class="mr-case">MR-20260520-001</td><td>2026/05/20・林怡君</td><td>2026/05/22・陳志豪</td><td>2026/06/01</td>
-              <td>LuM 權重（6）</td><td><span class="badge badge--published">已生效</span></td>
-              <td class="is-num"><a class="btn btn--secondary btn--sm" href="#" data-case-link="stage=live">內容</a></td>
-            </tr>
-            <tr>
-              <td class="mr-case">MR-20251110-002</td><td>2025/11/10・王小明</td><td>2025/11/12・陳志豪</td><td>2026/01/01</td>
-              <td>貢獻價值權重（3）</td><td><span class="badge badge--archived">已失效</span></td>
-              <td class="is-num"><a class="btn btn--secondary btn--sm" href="#" data-case-link="stage=live">內容</a></td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="mr-table-wrap" style="border-top: 1px solid var(--color-border)" data-case-table></div>
+      <div class="mr-pager">
+        <span data-if="stab=ongoing">編輯中、退回經辦、待覆核、待放行的單據</span>
+        <span data-if="stab=closed">已放行的單據，含待生效與已失效</span>
+        <span data-if="stab=voided">已銷案，僅供查詢</span>
+        <span data-case-pager></span>
       </div>
-      <div class="mr-pager"><span>共 7 筆</span><span>第 1 / 1 頁</span></div>
     </section>
 
     <aside class="mr-note">
       <h2>列表頁設計說明</h2>
       <ul>
-        <li>「目前生效設定」放最上面：經辦先看到現況再決定要不要申請；有已放行但未生效的案件時，用藍色提示告知「哪天會換掉」。</li>
-        <li>列表多一欄「異動項目（筆數）」，覆核 / 放行人員不用點進去就知道這張單改了什麼。</li>
-        <li>案件狀態多一個「已放行・待生效」，對應進度條的「放行 → 生效」之間的空窗。</li>
-        <li>「內容」會依左下角選的版本開啟 A / B / C 單據頁，並帶入該列的階段。</li>
+        <li>第一層分頁「目前生效｜單據查詢」：先看現在用哪套公式，要找單據再切過去；「新增調整申請」兩邊都看得到。</li>
+        <li><strong>目前生效</strong>：公式、權重與 LuM 組成；「查看單據明細」在新分頁開啟這套設定的來源單據。有已放行但未生效的單據時，用藍色提示告知「哪天會換掉」。</li>
+        <li><strong>單據查詢</strong>：第二層「進行中｜已結案｜已銷案」，放行前（含待放行）都在進行中；分頁上的筆數跟著查詢條件走。</li>
+        <li>操作用圖示按鈕：本人申請、且狀態為編輯中或退回經辦的單據顯示鉛筆（編輯），其餘顯示眼睛（查看）；滑鼠停留時顯示文字說明。</li>
+        <li><strong>銷案</strong>（垃圾桶）：與編輯的條件相同；確認後轉為已銷案，不可復原。示範資料中 10533 林怡君的編輯中單據，10512 王小明只能查看。</li>
+        <li>「異動項目（筆數）」讓覆核 / 放行人員不用點進去就知道這張單改了什麼。</li>
       </ul>
     </aside>
   </main>
   </div>
+
+  <dialog class="ms-dialog" id="dlg-void" aria-labelledby="dlg-void-title">
+    <div class="ms-dialog__head"><h2 id="dlg-void-title">確認銷案？</h2><p data-void-info></p></div>
+    <div class="ms-dialog__body"><p>銷案後單據會移至「已銷案」，只能查看，無法復原或修改。</p></div>
+    <div class="ms-dialog__foot"><button class="btn btn--ghost" type="button" data-close>返回</button><button class="btn btn--danger" type="button" data-void-confirm>確認銷案</button></div>
+  </dialog>
 </body>
 </html>
